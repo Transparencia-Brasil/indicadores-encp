@@ -1,0 +1,35 @@
+# Dados brutos (CSVs grandes — até 3.8 GB cada)
+dados/raw_csv/
+
+# Parquet normalizado (cópia com nomes de colunas padronizados — redundante se parquet/ já está versionado)
+dados/parquet_normalizado/
+
+# Bases finais consolidadas
+dados/bdncp_raw.parquet
+dados/bdncp_tratado.parquet
+dados/bdncp.duckdb
+dados/bdncp.duckdb.wal
+
+# Cache do RStudio (gerado automaticamente)
+.Rproj.user/
+*.Rhistory
+*.RData
+
+# Arquivos temporários do Excel (abertos)
+~$*.xlsx
+
+# Guia do pipeline em PDF — versões mantidas são o .md e o .html
+GUIA_PIPELINE_BDNCP.pdf
+
+# Configuração local do Claude Code
+.claude/
+
+# Clone local do repositório remoto (criado pelo VS Code)
+cp/
+
+# Arquivos de sistema
+Thumbs.db
+.DS_Store
+dados/parquet/*
+dados/bdncp_executivo_federal.parquet
+dados/parquet_familia/*
