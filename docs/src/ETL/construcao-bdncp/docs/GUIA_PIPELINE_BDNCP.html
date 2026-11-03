@@ -244,7 +244,7 @@ h1, h2, h3 { page-break-after: avoid; }
 </header>
 <p><strong>Projeto:</strong> Análise de Compras Públicas (Lei
 14.133/2021)<br />
-<strong>Scripts:</strong> <code>R/</code><br />
+<strong>Scripts:</strong> <code>src/ETL/construcao-bdncp/src/R/</code> (01–06c) e <code>tasks/*/src/</code> (07–10)<br />
 <strong>Última atualização:</strong> agosto de 2026</p>
 <hr />
 <h2 id="sumário">Sumário</h2>
@@ -452,7 +452,7 @@ CSV → Parquet</h2>
 <strong>Saída:</strong>
 <code>dados/parquet/{familia}/ano={ano}/dados.parquet</code><br />
 <strong>Diagnóstico:</strong>
-<code>dados/diagnosticos/diagnostico_linhas_descartadas.xlsx</code></p>
+<code>src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_linhas_descartadas.xlsx</code></p>
 <h3 id="o-que-faz-1">O que faz</h3>
 <p>Converte cada CSV em Parquet particionado por ano usando DuckDB em
 modo streaming (sem carregar tudo na RAM). Adiciona uma coluna
@@ -532,7 +532,7 @@ Normalização de colunas</h2>
 <strong>Saída:</strong>
 <code>dados/parquet_normalizado/{familia}/ano=*/dados.parquet</code><br />
 <strong>Diagnóstico:</strong>
-<code>dados/diagnosticos/diagnostico_colunas.xlsx</code></p>
+<code>src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_colunas.xlsx</code></p>
 <h3 id="problema-que-resolve">Problema que resolve</h3>
 <p>O SEGES renomeou colunas entre anos (ex.: <code>coluna</code> em anos
 anteriores passou a se chamar <code>coluna_pncp</code> em anos
@@ -646,7 +646,7 @@ BDNCP</h2>
 <code>dados/bdncp.duckdb</code> +
 <code>dados/parquet_familia/</code><br />
 <strong>Diagnóstico:</strong>
-<code>dados/diagnosticos/diagnostico_bdncp_raw.xlsx</code></p>
+<code>src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_bdncp_raw.xlsx</code></p>
 <h3 id="estratégia-de-join">Estratégia de JOIN</h3>
 <p>A tabela de <strong>itens</strong> é a tabela principal (fato).
 Contratações, resultados e fornecedores são dimensões que se juntam a
@@ -959,7 +959,7 @@ de qualidade</h2>
 <strong>Entrada:</strong> <code>dados/bdncp_raw.parquet</code><br />
 <strong>Saída:</strong> <code>dados/bdncp_tratado.parquet</code><br />
 <strong>Diagnóstico:</strong>
-<code>dados/diagnosticos/diagnostico_duplicatas.xlsx</code></p>
+<code>src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_duplicatas.xlsx</code></p>
 <h3 id="configurações-de-memória-do-duckdb">Configurações de memória do
 DuckDB</h3>
 <p>Para bases grandes (&gt; 10 GB), a operação de janela
@@ -1298,7 +1298,7 @@ Reclassificação de duplicatas</h2>
 <strong>Entrada:</strong> <code>dados/bdncp_tratado.parquet</code><br />
 <strong>Saída:</strong> <code>dados/bdncp_tratado.parquet</code>
 (sobrescreve) +
-<code>dados/diagnosticos/diagnostico_duplicatas_v2.xlsx</code></p>
+<code>src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_duplicatas_v2.xlsx</code></p>
 <h3 id="o-que-faz-3">O que faz</h3>
 <p>Recalcula as colunas <code>ObsMGI</code> e <code>OutMGI</code> sobre
 o <code>bdncp_tratado.parquet</code> com critérios de desempate
@@ -1385,7 +1385,7 @@ Executivo Federal</h2>
 <strong>Entrada:</strong> <code>dados/bdncp_tratado.parquet</code><br />
 <strong>Saída:</strong>
 <code>dados/bdncp_executivo_federal.parquet</code> +
-<code>dados/diagnosticos/diagnostico_exec_federal.xlsx</code></p>
+<code>src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_exec_federal.xlsx</code></p>
 <h3 id="o-que-faz-4">O que faz</h3>
 <p>Filtra o <code>bdncp_tratado.parquet</code> para manter apenas os
 registros do <strong>Poder Executivo Federal</strong>, identificados
@@ -1450,14 +1450,14 @@ Tabulações preliminares simples</h2>
 <code>07_tabulacoes_preliminares_simples.R</code><br />
 <strong>Entrada:</strong> <code>dados/bdncp_tratado.parquet</code><br />
 <strong>Saída:</strong>
-<code>dados/diagnosticos/tabulacoes_preliminares_simples_2025.xlsx</code><br />
+<code>tasks/tabulacoes-preliminares/outputs/tabulacoes_preliminares_simples_2025.xlsx</code><br />
 <strong>Filtro temporal:</strong>
 <code>YEAR(r_data_resultado) = 2025</code></p>
 <blockquote>
 <p><strong>Script irmão.</strong> Existe também
-<code>R/07 tabulacoes_data_resultado.R</code>, que gera as mesmas
+<code>tasks/tabulacoes-preliminares/src/07_tabulacoes_data_resultado.R</code>, que gera as mesmas
 tabulações com <code>ANO_REF &lt;- 2024</code> e grava em
-<code>dados/diagnosticos/tabulacoes_preliminares_data_resultado_2024.xlsx</code>.
+<code>tasks/tabulacoes-preliminares/outputs/tabulacoes_preliminares_data_resultado_2024.xlsx</code>.
 Os dois scripts compartilham a metodologia; diferem apenas no ano de
 referência e no formato de saída (<code>writexl</code> vs.
 <code>openxlsx</code>, este último com colunas de % do total e % do
@@ -1922,7 +1922,7 @@ ordem.</p>
 </tr>
 <tr>
 <td>07</td>
-<td><code>dados/diagnosticos/tabulacoes_preliminares_simples_2025.xlsx</code></td>
+<td><code>tasks/tabulacoes-preliminares/outputs/tabulacoes_preliminares_simples_2025.xlsx</code></td>
 </tr>
 </tbody>
 </table>

@@ -1,0 +1,7 @@
+# O GitHub Pages deste repositório é PÚBLICO (plano Team), mesmo com o repo privado.
+# referencias/ guarda PDFs de acesso restrito (contrato, capítulo de livro):
+# ficam no repositório, mas não são publicados no site.
+exclude:
+  - referencias/
+  - '*.Rmd'
+  - '*.md'

@@ -1,16 +1,16 @@
-# Relatório Final e planilhas — Projeto MGI/CEPAL
+# Insumos dos indicadores — Projeto MGI/CEPAL
 
-Essa subpasta reúne o Relatório Final, assim como a Base final com os 67
-indicadores; planilhas de consolidação e apoio direto à leitura dos resultados
-apresentados no documento; e planilhas utilizadas em curadoria para construção
-de indicadores.
+Essa pasta reúne a Base final com os 67 indicadores; planilhas de consolidação e
+apoio direto à leitura dos resultados apresentados no Relatório Final; e
+planilhas utilizadas em curadoria para construção de indicadores.
+
+O Relatório Final (**`Produto_3_JO_267665_final_assinado.pdf`**) fica em
+[`docs/referencias/`](../../../docs/referencias/): o documento incorpora os
+comentários das diretorias, descreve o processo metodológico realizado,
+apresenta o conjunto final de 67 indicadores e suas respectivas fichas técnicas,
+além da construção e análise do BDNCP.
 
 ## Descrição dos arquivos
-
-- **`Produto_3_JO_267665_final_assinado.pdf`** — Relatório: o documento incorpora
-  os comentários das diretorias, descreve o processo metodológico realizado,
-  apresenta o conjunto final de 67 indicadores e suas respectivas fichas
-  técnicas, além da construção e análise do BDNCP.
 
 - **`Base_Final_67_Indicadores_ENCP.xlsx`** — constitui o arquivo principal de
   consolidação dos indicadores. Cada linha corresponde a um indicador e reúne os
@@ -43,8 +43,9 @@ de indicadores.
   agregados dessa análise são apresentados no Relatório Final, enquanto o arquivo
   preserva a rastreabilidade completa das 161 iniciativas.
 
-- **`Planilhas de apoio_curadoria/`** — subpasta contendo as planilhas de apoio
-  ou curadoria para cálculo de alguns dos indicadores, e que constam nos scripts
+- **Planilhas de apoio e curadoria** — as demais planilhas desta pasta (até a
+  reorganização do repositório, ficavam na subpasta `Planilhas de apoio_curadoria/`)
+  servem ao cálculo de alguns dos indicadores e constam nos scripts
   de cálculo de indicadores. Reúne dois conjuntos: as planilhas de **curadoria**,
   elaboradas no âmbito da consultoria para classificar itens, códigos CATMAT/CATSER,
   NCM e termos textuais; e as **bases de referência externa** do IBGE, necessárias

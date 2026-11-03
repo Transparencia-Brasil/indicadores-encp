@@ -5,7 +5,7 @@ output:
 ---
 # Guia do Pipeline BDNCP — MGI/CEPAL
 **Projeto:** Análise de Compras Públicas (Lei 14.133/2021)  
-**Scripts:** `R/`  
+**Scripts:** `src/ETL/construcao-bdncp/src/R/` (01–06c) e `tasks/*/src/` (07–10)  
 **Última atualização:** agosto de 2026
 
 ---
@@ -167,7 +167,7 @@ options(timeout = 60 * 60)                 # timeout de 1 hora por arquivo
 **Arquivo:** `02_csv_para_parquet.R`  
 **Entrada:** `dados/raw_csv/*.csv`  
 **Saída:** `dados/parquet/{familia}/ano={ano}/dados.parquet`  
-**Diagnóstico:** `dados/diagnosticos/diagnostico_linhas_descartadas.xlsx`
+**Diagnóstico:** `src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_linhas_descartadas.xlsx`
 
 ### O que faz
 
@@ -213,7 +213,7 @@ Extrai o cadastro de fornecedores ativos via API paginada (até 500 registros po
 **Arquivo:** `04_normalizacao_nomes.R`  
 **Entrada:** `dados/parquet/{familia}/ano=*/dados.parquet`  
 **Saída:** `dados/parquet_normalizado/{familia}/ano=*/dados.parquet`  
-**Diagnóstico:** `dados/diagnosticos/diagnostico_colunas.xlsx`
+**Diagnóstico:** `src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_colunas.xlsx`
 
 ### Problema que resolve
 
@@ -257,7 +257,7 @@ Aplica apenas as renomeações de **alta confiança** (sufixos confirmados). A f
 **Arquivo:** `05_construir_bdncp.R`  
 **Entrada:** `dados/parquet_normalizado/` + `dados/parquet/fornecedores/`  
 **Saída:** `dados/bdncp_raw.parquet` + `dados/bdncp.duckdb` + `dados/parquet_familia/`  
-**Diagnóstico:** `dados/diagnosticos/diagnostico_bdncp_raw.xlsx`
+**Diagnóstico:** `src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_bdncp_raw.xlsx`
 
 ### Estratégia de JOIN
 
@@ -384,7 +384,7 @@ Esses arquivos são partições por família sem o JOIN — úteis para inspecio
 **Arquivo:** `06_tratamento_bdncp.R`  
 **Entrada:** `dados/bdncp_raw.parquet`  
 **Saída:** `dados/bdncp_tratado.parquet`  
-**Diagnóstico:** `dados/diagnosticos/diagnostico_duplicatas.xlsx`
+**Diagnóstico:** `src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_duplicatas.xlsx`
 
 ### Configurações de memória do DuckDB
 
@@ -520,7 +520,7 @@ Os 75% de exclusão parecem drásticos, mas 65,8 pontos percentuais vêm do crit
 
 **Arquivo:** `06b_reclassificacao_duplicatas.R`  
 **Entrada:** `dados/bdncp_tratado.parquet`  
-**Saída:** `dados/bdncp_tratado.parquet` (sobrescreve) + `dados/diagnosticos/diagnostico_duplicatas_v2.xlsx`
+**Saída:** `dados/bdncp_tratado.parquet` (sobrescreve) + `src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_duplicatas_v2.xlsx`
 
 ### O que faz
 
@@ -561,7 +561,7 @@ Mesmas do script 06: `threads=2`, `memory_limit='10GB'`, `preserve_insertion_ord
 
 **Arquivo:** `06c_base_executivo_federal.R`  
 **Entrada:** `dados/bdncp_tratado.parquet`  
-**Saída:** `dados/bdncp_executivo_federal.parquet` + `dados/diagnosticos/diagnostico_exec_federal.xlsx`
+**Saída:** `dados/bdncp_executivo_federal.parquet` + `src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_exec_federal.xlsx`
 
 ### O que faz
 
@@ -596,10 +596,10 @@ Ou seja: o Executivo Federal responde por 70,7% das linhas do universo nacional,
 
 **Arquivo:** `07_tabulacoes_preliminares_simples.R`  
 **Entrada:** `dados/bdncp_tratado.parquet`  
-**Saída:** `dados/diagnosticos/tabulacoes_preliminares_simples_2025.xlsx`  
+**Saída:** `tasks/tabulacoes-preliminares/outputs/tabulacoes_preliminares_simples_2025.xlsx`  
 **Filtro temporal:** `YEAR(r_data_resultado) = 2025`
 
-> **Script irmão.** Existe também `R/07 tabulacoes_data_resultado.R`, que gera as mesmas tabulações com `ANO_REF <- 2024` e grava em `dados/diagnosticos/tabulacoes_preliminares_data_resultado_2024.xlsx`. Os dois scripts compartilham a metodologia; diferem apenas no ano de referência e no formato de saída (`writexl` vs. `openxlsx`, este último com colunas de % do total e % do PIB).
+> **Script irmão.** Existe também `tasks/tabulacoes-preliminares/src/07_tabulacoes_data_resultado.R`, que gera as mesmas tabulações com `ANO_REF <- 2024` e grava em `tasks/tabulacoes-preliminares/outputs/tabulacoes_preliminares_data_resultado_2024.xlsx`. Os dois scripts compartilham a metodologia; diferem apenas no ano de referência e no formato de saída (`writexl` vs. `openxlsx`, este último com colunas de % do total e % do PIB).
 
 ### Filtro temporal
 
@@ -802,7 +802,7 @@ Para **reprocessar um estágio**, delete os arquivos de saída daquele script e 
 | 06 | `dados/bdncp_tratado.parquet` |
 | 06b | `dados/bdncp_tratado.parquet` (sobrescreve — reprocessar 06b requer apenas re-rodar 06b) |
 | 06c | `dados/bdncp_executivo_federal.parquet` |
-| 07 | `dados/diagnosticos/tabulacoes_preliminares_simples_2025.xlsx` |
+| 07 | `tasks/tabulacoes-preliminares/outputs/tabulacoes_preliminares_simples_2025.xlsx` |
 
 > **Cuidado com o 06b.** Ele lê e grava o **mesmo arquivo** (`bdncp_tratado.parquet`). É idempotente — a query descarta `ObsMGI`/`OutMGI` antigos (`SELECT * EXCLUDE (ObsMGI, OutMGI)`) e recalcula do zero, então rodá-lo duas vezes dá o mesmo resultado. Mas se ele falhar no meio da FASE 4, o `bdncp_tratado.parquet` pode ficar corrompido e será preciso re-rodar o 06 a partir do `bdncp_raw.parquet`.
 

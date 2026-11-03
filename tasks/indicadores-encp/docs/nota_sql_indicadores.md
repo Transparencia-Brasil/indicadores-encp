@@ -1,6 +1,6 @@
 # Nota SQL — Fórmulas de Cálculo dos Indicadores BDNCP
 
-Levantamento de todos os scripts `R/08_*` do pipeline de indicadores. Para cada
+Levantamento de todos os scripts `tasks/indicadores-encp/src/08_*` do pipeline de indicadores. Para cada
 indicador: uma **fórmula geral** (resumo da lógica, sem detalhes de construção de
 tabelas auxiliares/consultas de diagnóstico) e a **fórmula SQL completa** (a query
 que efetivamente produz o valor do indicador).

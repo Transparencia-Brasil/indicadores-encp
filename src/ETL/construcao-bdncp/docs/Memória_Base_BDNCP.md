@@ -42,7 +42,7 @@ Registro do processo de construção da base analítica **BDNCP** (Banco de Dado
 
 6. **Enriquecimento de fornecedores só com cadastros ATIVOS** (`ativo=true` na API) — decisão que gera um **viés de cobertura conhecido** (ver script 03), relevante para os indicadores geográficos (UF e município do fornecedor).
 
-Cada script grava também um **arquivo de diagnóstico** em `dados/diagnosticos/`, para rastreabilidade.
+Cada script grava também um **arquivo de diagnóstico** em `src/ETL/construcao-bdncp/outputs/diagnosticos/`, para rastreabilidade.
 
 ---
 

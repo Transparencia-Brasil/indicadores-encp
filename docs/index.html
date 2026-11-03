@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indicadores ENCP — Transparência Brasil</title>
+  <style>
+    :root {
+      --texto: #1f2328;
+      --texto-suave: #59636e;
+      --link: #0366d6;
+      --borda: #d1d9e0;
+      --destaque: #F6A323;
+      --fundo-aviso: #fff8e6;
+      --borda-aviso: #e5b100;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--texto);
+      max-width: 820px;
+      margin: 2.5em auto;
+      padding: 0 1em;
+      line-height: 1.55;
+    }
+    header { border-bottom: 3px solid var(--destaque); padding-bottom: 1em; margin-bottom: 2em; }
+    header h1 { margin: 0 0 .3em; }
+    header p { margin: 0; color: var(--texto-suave); }
+    h2 { margin-bottom: .2em; }
+    .secao { margin-bottom: 2.5em; }
+    .secao-descricao { color: var(--texto-suave); margin: 0 0 1em; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { padding: .7em 0 .7em 1em; border-left: 3px solid var(--borda); margin-bottom: .6em; }
+    li:hover { border-left-color: var(--destaque); }
+    li a { font-weight: 600; }
+    li p { margin: .2em 0 0; color: var(--texto-suave); font-size: .95em; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .descontinuado { margin-top: 3.5em; padding-top: 1.5em; border-top: 1px solid var(--borda); }
+    .descontinuado h2 { color: var(--texto-suave); }
+    .descontinuado li { opacity: .75; }
+    .aviso {
+      background: var(--fundo-aviso);
+      border-left: 4px solid var(--borda-aviso);
+      padding: .7em 1em;
+      margin: .5em 0 1em;
+    }
+    footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--borda); color: var(--texto-suave); font-size: .9em; }
+    footer ul { display: flex; gap: 1.5em; flex-wrap: wrap; }
+    footer li { border: 0; padding: 0; margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Indicadores ENCP</h1>
+    <p>Indicadores de monitoramento da Estratégia Nacional de Compras Públicas — Poder Executivo Federal, 2023–2025, calculados sobre o BDNCP (projeto MGI/CEPAL).</p>
+  </header>
+
+  <main id="relatorios">
+    <p>Carregando relatórios…</p>
+  </main>
+
+  <footer>
+    <ul>
+      <li><a href="https://github.com/Transparencia-Brasil/indicadores-encp">Repositório no GitHub</a></li>
+      <li><a href="https://www.transparencia.org.br">Transparência Brasil</a></li>
+    </ul>
+    <p>Última atualização: <span id="atualizacao"></span></p>
+  </footer>
+
+  <script>
+    // Seções, títulos e descrições vêm de file-structure.json, mantido por
+    // _render-docs.R a cada publicação de documento.
+    function criaSecao(secao) {
+      const section = document.createElement('section');
+      section.className = 'secao' + (secao.status === 'descontinuado' ? ' descontinuado' : '');
+
+      const h2 = document.createElement('h2');
+      h2.textContent = secao.titulo;
+      section.appendChild(h2);
+
+      if (secao.aviso) {
+        const aviso = document.createElement('p');
+        aviso.className = 'aviso';
+        aviso.textContent = secao.aviso;
+        section.appendChild(aviso);
+      }
+
+      if (secao.descricao) {
+        const p = document.createElement('p');
+        p.className = 'secao-descricao';
+        p.textContent = secao.descricao;
+        section.appendChild(p);
+      }
+
+      const ul = document.createElement('ul');
+      secao.relatorios.forEach(relatorio => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = relatorio.path;
+        a.textContent = relatorio.titulo || relatorio.path.split('/').pop().replace('.html', '');
+        li.appendChild(a);
+
+        if (relatorio.descricao) {
+          const p = document.createElement('p');
+          p.textContent = relatorio.descricao;
+          li.appendChild(p);
+        }
+        ul.appendChild(li);
+      });
+      section.appendChild(ul);
+      return section;
+    }
+
+    async function exibeRelatorios() {
+      const main = document.getElementById('relatorios');
+      try {
+        // revalida sempre: o Pages manda cachear por 10 min, e um JSON antigo
+        // em cache pode não bater com a versão deste index.html
+        const resposta = await fetch('file-structure.json', { cache: 'no-cache' });
+        if (!resposta.ok) throw new Error(resposta.statusText);
+        const { secoes } = await resposta.json();
+
+        // seções descontinuadas sempre ao final
+        const ordenadas = [
+          ...secoes.filter(s => s.status !== 'descontinuado'),
+          ...secoes.filter(s => s.status === 'descontinuado')
+        ];
+        main.replaceChildren(...ordenadas.map(criaSecao));
+      } catch (erro) {
+        console.error('Erro ao carregar file-structure.json:', erro);
+        main.innerHTML = '<p>Erro ao carregar a lista de relatórios.</p>';
+      }
+    }
+
+    exibeRelatorios();
+
+    document.getElementById('atualizacao').textContent = new Date(document.lastModified)
+      .toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+  </script>
+</body>
+</html>

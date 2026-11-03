@@ -1,0 +1,87 @@
+{
+  "secoes": [
+    {
+      "titulo": "Para começar",
+      "status": "atual",
+      "descricao": "Leitura de entrada: os 67 indicadores em linguagem simples e o painel com os resultados de 2023 a 2025.",
+      "relatorios": [
+        {
+          "path": "tasks/indicadores-encp/docs/guia_didatico_indicadores_ENCP.html",
+          "titulo": "Guia dos indicadores ENCP",
+          "descricao": "Material didático para gestores: o que cada indicador mede e como lê-lo, com uma seção exploratória de novos indicadores (trabalho decente, regeneração, economia circular e tecnologias limpas)."
+        },
+        {
+          "path": "tasks/indicadores-encp/docs/09_dashboard.html",
+          "titulo": "Painel dos indicadores BDNCP",
+          "descricao": "Dashboard interativo com os indicadores calculados por eixo e ano. Valores de 2025 são provisórios."
+        }
+      ]
+    },
+    {
+      "titulo": "Metodologia dos indicadores",
+      "status": "atual",
+      "descricao": "Definição, fórmula e decisões metodológicas de cada indicador, e a SQL usada no cálculo.",
+      "relatorios": [
+        {
+          "path": "tasks/indicadores-encp/docs/metodologia_indicadores_BDNCP.html",
+          "titulo": "Metodologia dos indicadores calculados a partir do BDNCP",
+          "descricao": "Universo, escala, regras de filtragem e ficha de cada indicador econômico, social, ambiental e de gestão calculado sobre o BDNCP."
+        },
+        {
+          "path": "tasks/indicadores-encp/docs/metodologia_indicadores_sociais_RAIS_CNPJ_COMP.html",
+          "titulo": "Metodologia dos indicadores sociais (RAIS identificada)",
+          "descricao": "Indicadores sociais que cruzam fornecedores do BDNCP com a RAIS identificada, agregados por CNPJ completo."
+        },
+        {
+          "path": "tasks/indicadores-encp/docs/nota_sql_indicadores.html",
+          "titulo": "Nota técnica: SQL dos indicadores",
+          "descricao": "A consulta SQL de cada indicador nos scripts 08, com a errata e o histórico de revisões."
+        }
+      ]
+    },
+    {
+      "titulo": "Construção da base BDNCP",
+      "status": "atual",
+      "descricao": "Como os dados abertos do ComprasGov viram a base analítica do Poder Executivo Federal.",
+      "relatorios": [
+        {
+          "path": "src/ETL/construcao-bdncp/docs/GUIA_PIPELINE_BDNCP.html",
+          "titulo": "Guia do pipeline BDNCP",
+          "descricao": "Passo a passo dos scripts 01 a 07: download, conversão para parquet, fornecedores via API, normalização, junção, tratamento de duplicatas e recorte federal."
+        },
+        {
+          "path": "src/ETL/construcao-bdncp/docs/Memória_Base_BDNCP.html",
+          "titulo": "Memória da construção da base",
+          "descricao": "Registro das decisões tomadas na construção do BDNCP e dos critérios de marcação de linhas problemáticas (OutMGI)."
+        }
+      ]
+    },
+    {
+      "titulo": "Referências (acesso restrito)",
+      "status": "atual",
+      "descricao": "Documentos do projeto que não são publicados neste site. Os links abrem o arquivo no repositório privado e exigem login na organização Transparencia-Brasil no GitHub.",
+      "relatorios": [
+        {
+          "path": "https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/docs/referencias/Produto_3_JO_267665_final_assinado.pdf",
+          "titulo": "Relatório final (Produto 3)",
+          "descricao": "Processo metodológico, conjunto final de 67 indicadores com fichas técnicas e análise do BDNCP."
+        },
+        {
+          "path": "https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/docs/referencias/Plano_de_trabalho_JO_267665_final.pdf",
+          "titulo": "Plano de trabalho",
+          "descricao": "Plano de trabalho da consultoria MGI/CEPAL."
+        },
+        {
+          "path": "https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/docs/referencias/218187_LV_Compras%20publicas_Cap02%20(4).pdf",
+          "titulo": "Capítulo de livro sobre compras públicas",
+          "descricao": "Referência bibliográfica (material de terceiros, protegido por direito autoral)."
+        },
+        {
+          "path": "https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/docs/referencias/manual-api-compras.pdf",
+          "titulo": "Manual da API de Compras",
+          "descricao": "Documentação da API de dados abertos do ComprasGov usada para obter os fornecedores (script 03)."
+        }
+      ]
+    }
+  ]
+}

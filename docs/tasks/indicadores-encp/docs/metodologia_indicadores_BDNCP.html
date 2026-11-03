@@ -1494,17 +1494,17 @@ MGI/CEPAL</h1>
 <code>Indicadores_Econômico, Social e Ambiental e Gestao 24-04-2026_Produto2.xlsx</code>
 (e <code>indicadores_incluidos_cesta_aprovados.xlsx</code>, para os
 indicadores da cesta incluída) <strong>Scripts de cálculo:</strong> -
-<code>R/08_indicadores_aprovados.R</code> — E3–E11, S1, S2, G1, G3–G6,
-A1–A12; - <code>R/08_indicadores_aprovados_eco_faltantes.R</code> — E1,
+<code>tasks/indicadores-encp/src/08_indicadores_aprovados.R</code> — E3–E11, S1, S2, G1, G3–G6,
+A1–A12; - <code>tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R</code> — E1,
 E2 (REGIC) e <strong>E14</strong> (Compras de Defesa: <code>E4</code>
 frase exata + <code>E4_kw</code> palavras‑chave); -
-<code>R/08_indicadores_aprovados_incluidos_cesta.R</code> — E6 (proxy
+<code>tasks/indicadores-encp/src/08_indicadores_aprovados_incluidos_cesta.R</code> — E6 (proxy
 MEI), E10, E13, E16, E17, E18, E19, E21, G10, S11, S15,
 <code>P_familiar_indig_quil_ass</code>, <code>Inclusao_Equidade</code>;
-- <code>R/08_indicadores_aprovados_RAIS_CNPJ_COMP.R</code> — S3, S4, S6,
+- <code>tasks/indicadores-encp/src/08_indicadores_aprovados_RAIS_CNPJ_COMP.R</code> — S3, S4, S6,
 S7, S8, S9, S13, S14, <strong>S16, S17</strong> (indicadores que exigem
-a RAIS Identificada; documentado à parte em <a href="metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md">metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md</a>);
-- <code>R/08_indicadores_aprovados_propostos_final.R</code> —
+a RAIS Identificada; documentado à parte em <a href="metodologia_indicadores_sociais_RAIS_CNPJ_COMP.html">metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md</a>);
+- <code>tasks/indicadores-encp/src/08_indicadores_aprovados_propostos_final.R</code> —
 <strong>G11–G20, E22–E26, S18</strong> (leva final proposta, fonte
 <code>Propostas_Indicadores_Novos.xlsx</code>, aba
 <code>Planilha1</code>).</p>
@@ -1526,7 +1526,7 @@ são <strong>índices HHI</strong>; E13 é um <strong>índice de escala
 <p>Os indicadores sociais que dependem da <strong>RAIS
 Identificada</strong> (S3, S4, S6–S9, S13, S14, S16, S17)
 <strong>não</strong> são calculados nos scripts do BDNCP — são
-produzidos em script próprio, com documento metodológico separado (<a href="metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md">metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md</a>).
+produzidos em script próprio, com documento metodológico separado (<a href="metodologia_indicadores_sociais_RAIS_CNPJ_COMP.html">metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md</a>).
 Este documento cobre os indicadores calculáveis a partir do BDNCP,
 distribuídos por quatro scripts
 (<code>08_indicadores_aprovados.R</code>,
@@ -1561,7 +1561,7 @@ metodológicas</a></li>
 <h2>0. Errata e histórico de revisões</h2>
 <p>Registro de retificações em indicadores já divulgados. Cada entrada
 descreve o que mudou, a motivação e o efeito numérico, para permitir a
-reconciliação com resultados anteriores. O SQL correspondente está em <a href="nota_sql_indicadores.md">nota_sql_indicadores.md</a>, seção
+reconciliação com resultados anteriores. O SQL correspondente está em <a href="nota_sql_indicadores.html">nota_sql_indicadores.md</a>, seção
 <em>Errata</em>.</p>
 <div id="e-01-g6-índice-de-sucesso-das-licitações-passa-ao-grain-de-item" class="section level3">
 <h3>E-01 — G6 (Índice de Sucesso das Licitações) passa ao grain de
@@ -1935,12 +1935,12 @@ Elegível</td>
 fornecedor</strong> (<code>f_ufSigla</code>, cadastro SICAF), na mesma
 convenção de E3, E4 e E5 — inclusive quanto ao denominador, que é o
 valor homologado total, com os itens sem UF formando categoria própria.
-<strong>E26</strong> usa <code>r_tipo_pessoa</code>. Calculados em <a href="R/08_indicadores_aprovados_propostos_final.R"><code>R/08_indicadores_aprovados_propostos_final.R</code></a>.</p>
+<strong>E26</strong> usa <code>r_tipo_pessoa</code>. Calculados em <a href="https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/tasks/indicadores-encp/src/08_indicadores_aprovados_propostos_final.R"><code>tasks/indicadores-encp/src/08_indicadores_aprovados_propostos_final.R</code></a>.</p>
 </blockquote>
 <blockquote>
 <p><strong>E1 e E2 (REGIC):</strong> ❌ em “Calc. só BDNCP?” porque
 exigem bases externas (REGIC 2018, população/SIDRA e DTB/IBGE), mas ✅
-em “Calculado?” — <strong>são calculados</strong> no script dedicado <a href="R/08_indicadores_aprovados_eco_faltantes.R"><code>R/08_indicadores_aprovados_eco_faltantes.R</code></a>
+em “Calculado?” — <strong>são calculados</strong> no script dedicado <a href="https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R"><code>tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R</code></a>
 (fórmulas na <a href="#id_4-eixo-econ%C3%B4mico">Seção 4</a>; cobertura
 e perda amostral do casamento município→REGIC em <a href="#id_34-cobertura-do-casamento-munic%C3%ADpio--regic-indicadores-e1-e-e2">3.4</a>).</p>
 <p><strong>Notas de cálculo:</strong> <strong>E10</strong> é uma proxy —
@@ -1951,7 +1951,7 @@ ponderada de intensidade tecnológica a partir do CNAE do fornecedor (⚠️
 não é “por região”). <strong>E14</strong> (Compras de Defesa) é
 calculado por casamento textual com o catálogo BID em duas variantes
 (frase exata e palavras‑chave — preliminar). <strong>E16–E21</strong>
-vêm da cesta incluída, calculados em <a href="R/08_indicadores_aprovados_incluidos_cesta.R"><code>R/08_indicadores_aprovados_incluidos_cesta.R</code></a>.
+vêm da cesta incluída, calculados em <a href="https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/tasks/indicadores-encp/src/08_indicadores_aprovados_incluidos_cesta.R"><code>tasks/indicadores-encp/src/08_indicadores_aprovados_incluidos_cesta.R</code></a>.
 <strong>E20</strong> (bens móveis), <strong>E12</strong> (Dependência
 Externa) e <strong>E15</strong> (Energia) ficam diferidos.</p>
 </blockquote>
@@ -2105,7 +2105,7 @@ Públicas</td>
 </table>
 <blockquote>
 <p><strong>S18</strong> unifica num único numerador os conjuntos que S1
-(OSCs) e S2 (cooperativas) medem separadamente. Calculado em <a href="R/08_indicadores_aprovados_propostos_final.R"><code>R/08_indicadores_aprovados_propostos_final.R</code></a>.</p>
+(OSCs) e S2 (cooperativas) medem separadamente. Calculado em <a href="https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/tasks/indicadores-encp/src/08_indicadores_aprovados_propostos_final.R"><code>tasks/indicadores-encp/src/08_indicadores_aprovados_propostos_final.R</code></a>.</p>
 </blockquote>
 <blockquote>
 <p>Os indicadores marcados com 🔗 (S3, S4, S6, S7, S8, S9, S13, S14 e
@@ -2113,7 +2113,7 @@ ainda <strong>S16 e S17</strong> — QL de igualdade salarial de gênero
 nos segmentos ME/EPP e “Demais”, não listados na tabela acima por não
 terem código próprio na planilha-fonte original) exigem cruzamento BDNCP
 × <strong>RAIS Identificada</strong> pelo CNPJ do fornecedor e são
-calculados em script dedicado, documentado em <a href="metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md">metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md</a>.
+calculados em script dedicado, documentado em <a href="metodologia_indicadores_sociais_RAIS_CNPJ_COMP.html">metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md</a>.
 Os indicadores sociais calculados a partir do BDNCP são <strong>S1,
 S2</strong> (<code>08_indicadores_aprovados.R</code>) e <strong>S11,
 S15</strong>
@@ -2437,7 +2437,7 @@ Homologado</td>
 por modalidade; as quatro somam ~100%. <strong>G15–G20</strong>
 desdobram G3, G4 e G6 por modalidade, com o mesmo grain, universo e ano
 de referência — o que os torna diretamente comparáveis aos agregados.
-Calculados em <a href="R/08_indicadores_aprovados_propostos_final.R"><code>R/08_indicadores_aprovados_propostos_final.R</code></a>.</p>
+Calculados em <a href="https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/tasks/indicadores-encp/src/08_indicadores_aprovados_propostos_final.R"><code>tasks/indicadores-encp/src/08_indicadores_aprovados_propostos_final.R</code></a>.</p>
 </blockquote>
 <hr />
 </div>
@@ -2468,7 +2468,7 @@ filtro há 13.596.346 linhas para bem menos itens distintos, porque os
 resultados, e o join entre elas é muitos-para-muitos. É o critério vi do
 <code>OutMGI</code> que reduz cada grupo a uma única linha. Qualquer
 agregação feita sem <code>OutMGI = 0</code> conta a mesma compra várias
-vezes. Detalhamento em <a href="GUIA_PIPELINE_BDNCP.md">GUIA_PIPELINE_BDNCP.md</a>, §8.1.</p>
+vezes. Detalhamento em <a href="../../../src/ETL/construcao-bdncp/docs/GUIA_PIPELINE_BDNCP.html">GUIA_PIPELINE_BDNCP.md</a>, §8.1.</p>
 <p>Indicadores que precisam de grain de <strong>contratação</strong>
 exigem agregação via CTE com <code>GROUP BY i_id_compra</code>.</p>
 </div>
@@ -2620,7 +2620,7 @@ G3, G4, G5, G6, G10; A1–A8, A10, A11, A12</td>
 </tbody>
 </table>
 <p>Os QLs sociais da RAIS (S3, S4, S6–S9, S13, S14, S16, S17) também são
-razões em torno de 1 — documentados no <a href="metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md">documento da
+razões em torno de 1 — documentados no <a href="metodologia_indicadores_sociais_RAIS_CNPJ_COMP.html">documento da
 RAIS</a>.</p>
 <hr />
 </div>
@@ -2789,7 +2789,7 @@ itens em R$, que coincide até na casa decimal, de centavos)</p>
 E2)</h3>
 <p>Os indicadores <strong>E1</strong> (LQ de Fornecedores por Hierarquia
 Urbana) e <strong>E2</strong> (LQ do Valor Homologado Médio por
-Hierarquia Urbana) são calculados em script dedicado — <a href="R/08_indicadores_aprovados_eco_faltantes.R"><code>R/08_indicadores_aprovados_eco_faltantes.R</code></a>
+Hierarquia Urbana) são calculados em script dedicado — <a href="https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R"><code>tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R</code></a>
 — pois exigem bases externas ao BDNCP: a <strong>REGIC 2018</strong>
 (hierarquia urbana) e a <strong>população municipal</strong>
 (SIDRA/IBGE), além da <strong>DTB 2024/IBGE</strong> como crosswalk de
@@ -2915,7 +2915,7 @@ Como o casamento é um <strong>piso conservador</strong>, os valores
 devem ser lidos nesse espírito.</p>
 <p><strong>Reprodutibilidade.</strong> O diagnóstico completo é gerado
 por <a href="R/diagnostico_cobertura_regic.R"><code>R/diagnostico_cobertura_regic.R</code></a>
-→ <code>dados/diagnosticos/diagnostico_cobertura_regic.xlsx</code> (abas
+→ <code>tasks/indicadores-encp/outputs/diagnosticos/diagnostico_cobertura_regic.xlsx</code> (abas
 <code>resumo_causas</code>, <code>exemplos_sem_match</code>,
 <code>cobertura_item</code>).</p>
 <hr />
@@ -2925,7 +2925,7 @@ por <a href="R/diagnostico_cobertura_regic.R"><code>R/diagnostico_cobertura_regi
 <h2>4. Eixo Econômico</h2>
 <blockquote>
 <p><strong>E1 e E2</strong> exigem bases externas ao BDNCP (REGIC 2018,
-população/IBGE, DTB 2024) e são calculados no script dedicado <a href="R/08_indicadores_aprovados_eco_faltantes.R"><code>R/08_indicadores_aprovados_eco_faltantes.R</code></a>;
+população/IBGE, DTB 2024) e são calculados no script dedicado <a href="https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R"><code>tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R</code></a>;
 a operacionalização do casamento município→REGIC, a fonte de população e
 a cobertura/perda amostral estão em <a href="#id_34-cobertura-do-casamento-munic%C3%ADpio--regic-indicadores-e1-e-e2">3.4</a>.
 Os indicadores E3–E11 abaixo são calculados no script 08 a partir do
@@ -3243,7 +3243,7 @@ Cobertura de <code>f_codigoCnae</code>: ≈ 90% dos itens por valor.</p>
 <div id="e14-participação-das-compras-de-defesa" class="section level3">
 <h3>E14 — Participação das Compras de Defesa</h3>
 <blockquote>
-<p>Calculado em <a href="R/08_indicadores_aprovados_eco_faltantes.R"><code>R/08_indicadores_aprovados_eco_faltantes.R</code></a>.
+<p>Calculado em <a href="https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R"><code>tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R</code></a>.
 <strong>Rótulo local <code>E4</code></strong> no script (código global
 <strong>E14</strong> na planilha/metodologia — não confundir com o E4 =
 “Grau de Concentração do Sudeste” do script principal).</p>
@@ -3551,7 +3551,7 @@ atributos do fornecedor presentes no BDNCP (natureza jurídica). Os
 indicadores S3, S4, S6, S7, S8, S9, S13 e S14 dependem do cruzamento com
 a <strong>RAIS Identificada</strong> (composição de gênero, raça,
 salários, cargos de chefia da força de trabalho) e são calculados em
-script próprio, com metodologia detalhada em <a href="metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md">metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md</a>.
+script próprio, com metodologia detalhada em <a href="metodologia_indicadores_sociais_RAIS_CNPJ_COMP.html">metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md</a>.
 Os indicadores S5 (Negócios de Impacto), S10 e S12 (análise textual do
 DOU) e S11/S15 (Agricultura Familiar) não são calculáveis com as fontes
 atuais — ver <a href="#id_8-indicadores-aprovados-n%C3%A3o-calcul%C3%A1veis-com-o-bdncp">seção
@@ -4421,7 +4421,7 @@ distributivo (Social).</p>
 <h3>6.4 Indicadores da leva final proposta — G11 a G20</h3>
 <p>Os dez indicadores desta subseção vêm de
 <code>Propostas_Indicadores_Novos.xlsx</code>, aba
-<code>Planilha1</code>, e são calculados em <a href="R/08_indicadores_aprovados_propostos_final.R"><code>R/08_indicadores_aprovados_propostos_final.R</code></a>.
+<code>Planilha1</code>, e são calculados em <a href="https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/tasks/indicadores-encp/src/08_indicadores_aprovados_propostos_final.R"><code>tasks/indicadores-encp/src/08_indicadores_aprovados_propostos_final.R</code></a>.
 Dividem-se em dois grupos: <strong>G11–G14</strong> medem a composição
 do valor homologado por modalidade; <strong>G15–G20</strong> desdobram
 G3, G4 e G6 por modalidade.</p>
@@ -5005,7 +5005,7 @@ são frações independentes da cesta e não precisam somar a 100%.</li>
 decomposição particionada da cesta. Em vez disso, a transparência da
 duplicidade é exportada nas abas <code>sobreposicao_trilhas</code>,
 <code>sobreposicao_resumo</code> e <code>sobreposicao_pares</code> do
-arquivo <code>dados/diagnosticos/exploracao_ambiental_itens.xlsx</code>.
+arquivo <code>tasks/indicadores-encp/outputs/diagnosticos/exploracao_ambiental_itens.xlsx</code>.
 Detalhes completos em <a href="metodologia_deduplicacao_cesta_verde.md"><code>metodologia_deduplicacao_cesta_verde.md</code></a>.</p>
 </div>
 <div id="indicadores-diferidos-a13a17" class="section level3">
@@ -5091,7 +5091,7 @@ cessão/transferência — diferido</td>
 <blockquote>
 <p><strong>Saíram desta lista (agora calculados):</strong> - <strong>E1
 e E2</strong> — exigem bases externas (REGIC/IBGE, população, DTB), mas
-<strong>já são calculados</strong> no script dedicado <a href="R/08_indicadores_aprovados_eco_faltantes.R"><code>R/08_indicadores_aprovados_eco_faltantes.R</code></a>
+<strong>já são calculados</strong> no script dedicado <a href="https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R"><code>tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R</code></a>
 — fórmulas na <a href="#id_4-eixo-econ%C3%B4mico">Seção 4</a> e
 operacionalização/cobertura em <a href="#id_34-cobertura-do-casamento-munic%C3%ADpio--regic-indicadores-e1-e-e2">3.4</a>.
 - <strong>E10</strong> — calculado como <strong>proxy</strong> por porte
@@ -5100,7 +5100,7 @@ operacionalização/cobertura em <a href="#id_34-cobertura-do-casamento-munic%C3
 tecnológica a partir do CNAE do fornecedor; ver <a href="#e13--%C3%ADndice-de-intensidade-tecnol%C3%B3gica">E13</a>. -
 <strong>E14</strong> — calculado por casamento textual com o catálogo
 BID (frase exata e palavras‑chave); ver <a href="#e14--participa%C3%A7%C3%A3o-das-compras-de-defesa">E14</a>. -
-<strong>E16, E17, E18, E19, E21</strong> — calculados em <a href="R/08_indicadores_aprovados_incluidos_cesta.R"><code>R/08_indicadores_aprovados_incluidos_cesta.R</code></a>
+<strong>E16, E17, E18, E19, E21</strong> — calculados em <a href="https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/tasks/indicadores-encp/src/08_indicadores_aprovados_incluidos_cesta.R"><code>tasks/indicadores-encp/src/08_indicadores_aprovados_incluidos_cesta.R</code></a>
 (cesta incluída); ver <a href="#id_4-eixo-econ%C3%B4mico">Seção
 4</a>.</p>
 </blockquote>
@@ -5114,7 +5114,7 @@ script:</p>
 cruzamento com a <strong>RAIS Identificada</strong> pelo CNPJ do
 fornecedor para obter características da força de trabalho (composição
 de gênero, raça, salários, cargos de chefia). São calculados em script
-dedicado, documentado em <a href="metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md">metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md</a>.</li>
+dedicado, documentado em <a href="metodologia_indicadores_sociais_RAIS_CNPJ_COMP.html">metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md</a>.</li>
 <li><strong>S5</strong> — requer o cadastro CADIMPACTO (Negócios de
 Impacto).</li>
 <li><strong>S10, S12</strong> — requerem análise textual do DOU via

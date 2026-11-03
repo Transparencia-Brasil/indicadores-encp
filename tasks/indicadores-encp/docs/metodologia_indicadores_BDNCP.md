@@ -2,11 +2,11 @@
 
 **Fonte de referência:** `Indicadores_Econômico, Social e Ambiental e Gestao 24-04-2026_Produto2.xlsx` (e `indicadores_incluidos_cesta_aprovados.xlsx`, para os indicadores da cesta incluída)
 **Scripts de cálculo:**
-- `R/08_indicadores_aprovados.R` — E3–E11, S1, S2, G1, G3–G6, A1–A12;
-- `R/08_indicadores_aprovados_eco_faltantes.R` — E1, E2 (REGIC) e **E14** (Compras de Defesa: `E4` frase exata + `E4_kw` palavras‑chave);
-- `R/08_indicadores_aprovados_incluidos_cesta.R` — E6 (proxy MEI), E10, E13, E16, E17, E18, E19, E21, G10, S11, S15, `P_familiar_indig_quil_ass`, `Inclusao_Equidade`;
-- `R/08_indicadores_aprovados_RAIS_CNPJ_COMP.R` — S3, S4, S6, S7, S8, S9, S13, S14, **S16, S17** (indicadores que exigem a RAIS Identificada; documentado à parte em [metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md](metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md));
-- `R/08_indicadores_aprovados_propostos_final.R` — **G11–G20, E22–E26, S18** (leva final proposta, fonte `Propostas_Indicadores_Novos.xlsx`, aba `Planilha1`).
+- `tasks/indicadores-encp/src/08_indicadores_aprovados.R` — E3–E11, S1, S2, G1, G3–G6, A1–A12;
+- `tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R` — E1, E2 (REGIC) e **E14** (Compras de Defesa: `E4` frase exata + `E4_kw` palavras‑chave);
+- `tasks/indicadores-encp/src/08_indicadores_aprovados_incluidos_cesta.R` — E6 (proxy MEI), E10, E13, E16, E17, E18, E19, E21, G10, S11, S15, `P_familiar_indig_quil_ass`, `Inclusao_Equidade`;
+- `tasks/indicadores-encp/src/08_indicadores_aprovados_RAIS_CNPJ_COMP.R` — S3, S4, S6, S7, S8, S9, S13, S14, **S16, S17** (indicadores que exigem a RAIS Identificada; documentado à parte em [metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md](metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md));
+- `tasks/indicadores-encp/src/08_indicadores_aprovados_propostos_final.R` — **G11–G20, E22–E26, S18** (leva final proposta, fonte `Propostas_Indicadores_Novos.xlsx`, aba `Planilha1`).
 
 **Base de dados:** `dados/bdncp_executivo_federal.parquet` (todos os quatro scripts leem esta base com `OutMGI = 0`)
 **Universo:** Poder Executivo Federal (`c_orgao_entidade_poder_id = 'E'` e `c_orgao_entidade_esfera_id = 'F'`)
@@ -148,11 +148,11 @@ A tabela abaixo consolida todos os indicadores com status **Aprovado** nas abas 
 | E25 | CR4 Estadual | ✅ | ✅ |
 | E26 | Participação de Pessoas Físicas nas Contratações | ✅ | ✅ |
 
-> **E22–E25** localizam a compra pela **sede do fornecedor** (`f_ufSigla`, cadastro SICAF), na mesma convenção de E3, E4 e E5 — inclusive quanto ao denominador, que é o valor homologado total, com os itens sem UF formando categoria própria. **E26** usa `r_tipo_pessoa`. Calculados em [`R/08_indicadores_aprovados_propostos_final.R`](R/08_indicadores_aprovados_propostos_final.R).
+> **E22–E25** localizam a compra pela **sede do fornecedor** (`f_ufSigla`, cadastro SICAF), na mesma convenção de E3, E4 e E5 — inclusive quanto ao denominador, que é o valor homologado total, com os itens sem UF formando categoria própria. **E26** usa `r_tipo_pessoa`. Calculados em [`tasks/indicadores-encp/src/08_indicadores_aprovados_propostos_final.R`](../src/08_indicadores_aprovados_propostos_final.R).
 
-> **E1 e E2 (REGIC):** ❌ em "Calc. só BDNCP?" porque exigem bases externas (REGIC 2018, população/SIDRA e DTB/IBGE), mas ✅ em "Calculado?" — **são calculados** no script dedicado [`R/08_indicadores_aprovados_eco_faltantes.R`](R/08_indicadores_aprovados_eco_faltantes.R) (fórmulas na [Seção 4](#4-eixo-econômico); cobertura e perda amostral do casamento município→REGIC em [3.4](#34-cobertura-do-casamento-município--regic-indicadores-e1-e-e2)).
+> **E1 e E2 (REGIC):** ❌ em "Calc. só BDNCP?" porque exigem bases externas (REGIC 2018, população/SIDRA e DTB/IBGE), mas ✅ em "Calculado?" — **são calculados** no script dedicado [`tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R`](../src/08_indicadores_aprovados_eco_faltantes.R) (fórmulas na [Seção 4](#4-eixo-econômico); cobertura e perda amostral do casamento município→REGIC em [3.4](#34-cobertura-do-casamento-município--regic-indicadores-e1-e-e2)).
 >
-> **Notas de cálculo:** **E10** é uma proxy — participação das empresas de porte "Demais" (nem ME nem EPP) no valor homologado —, sem cruzamento com a RAIS (⚠️ = proxy, não a identificação de grandes empresas por CNPJ). **E13** é uma média ponderada de intensidade tecnológica a partir do CNAE do fornecedor (⚠️ não é "por região"). **E14** (Compras de Defesa) é calculado por casamento textual com o catálogo BID em duas variantes (frase exata e palavras‑chave — preliminar). **E16–E21** vêm da cesta incluída, calculados em [`R/08_indicadores_aprovados_incluidos_cesta.R`](R/08_indicadores_aprovados_incluidos_cesta.R). **E20** (bens móveis), **E12** (Dependência Externa) e **E15** (Energia) ficam diferidos.
+> **Notas de cálculo:** **E10** é uma proxy — participação das empresas de porte "Demais" (nem ME nem EPP) no valor homologado —, sem cruzamento com a RAIS (⚠️ = proxy, não a identificação de grandes empresas por CNPJ). **E13** é uma média ponderada de intensidade tecnológica a partir do CNAE do fornecedor (⚠️ não é "por região"). **E14** (Compras de Defesa) é calculado por casamento textual com o catálogo BID em duas variantes (frase exata e palavras‑chave — preliminar). **E16–E21** vêm da cesta incluída, calculados em [`tasks/indicadores-encp/src/08_indicadores_aprovados_incluidos_cesta.R`](../src/08_indicadores_aprovados_incluidos_cesta.R). **E20** (bens móveis), **E12** (Dependência Externa) e **E15** (Energia) ficam diferidos.
 
 ### Eixo Social (15 aprovados)
 
@@ -180,7 +180,7 @@ A tabela abaixo consolida todos os indicadores com status **Aprovado** nas abas 
 |:------|:-----------------------------|:--------:|:--------:|
 | S18 | Participação de Cooperativas e OSCs nas Compras Públicas | ✅ | ✅ |
 
-> **S18** unifica num único numerador os conjuntos que S1 (OSCs) e S2 (cooperativas) medem separadamente. Calculado em [`R/08_indicadores_aprovados_propostos_final.R`](R/08_indicadores_aprovados_propostos_final.R).
+> **S18** unifica num único numerador os conjuntos que S1 (OSCs) e S2 (cooperativas) medem separadamente. Calculado em [`tasks/indicadores-encp/src/08_indicadores_aprovados_propostos_final.R`](../src/08_indicadores_aprovados_propostos_final.R).
 
 > Os indicadores marcados com 🔗 (S3, S4, S6, S7, S8, S9, S13, S14 e ainda **S16 e S17** — QL de igualdade salarial de gênero nos segmentos ME/EPP e "Demais", não listados na tabela acima por não terem código próprio na planilha-fonte original) exigem cruzamento BDNCP × **RAIS Identificada** pelo CNPJ do fornecedor e são calculados em script dedicado, documentado em [metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md](metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md). Os indicadores sociais calculados a partir do BDNCP são **S1, S2** (`08_indicadores_aprovados.R`) e **S11, S15** (`08_indicadores_aprovados_incluidos_cesta.R`).
 
@@ -240,7 +240,7 @@ A tabela abaixo consolida todos os indicadores com status **Aprovado** nas abas 
 | G19 | Taxa de Sucesso — Pregão | ✅ | ✅ |
 | G20 | Taxa de Sucesso — Concorrência | ✅ | ✅ |
 
-> **G11–G14** desdobram a composição do valor homologado por modalidade; as quatro somam ~100%. **G15–G20** desdobram G3, G4 e G6 por modalidade, com o mesmo grain, universo e ano de referência — o que os torna diretamente comparáveis aos agregados. Calculados em [`R/08_indicadores_aprovados_propostos_final.R`](R/08_indicadores_aprovados_propostos_final.R).
+> **G11–G14** desdobram a composição do valor homologado por modalidade; as quatro somam ~100%. **G15–G20** desdobram G3, G4 e G6 por modalidade, com o mesmo grain, universo e ano de referência — o que os torna diretamente comparáveis aos agregados. Calculados em [`tasks/indicadores-encp/src/08_indicadores_aprovados_propostos_final.R`](../src/08_indicadores_aprovados_propostos_final.R).
 
 ---
 
@@ -254,7 +254,7 @@ Todos os cálculos partem do arquivo `dados/bdncp_executivo_federal.parquet`, qu
 
 Cada linha reúne campos de contratação (`c_`), item (`i_`), resultado (`r_`) e fornecedor (`f_`) no mesmo registro. O grain **`i_id_compra_item`** — uma linha por item — vale para a base **sob o filtro `OutMGI = 0`**, que é como todos os indicadores de valor a consultam.
 
-⚠️ **O arquivo bruto não está nesse grain.** Antes do filtro há 13.596.346 linhas para bem menos itens distintos, porque os `LEFT JOIN` que montaram a base multiplicam linhas — o mesmo `id_compra_item` se repete nas tabelas de itens e de resultados, e o join entre elas é muitos-para-muitos. É o critério vi do `OutMGI` que reduz cada grupo a uma única linha. Qualquer agregação feita sem `OutMGI = 0` conta a mesma compra várias vezes. Detalhamento em [GUIA_PIPELINE_BDNCP.md](GUIA_PIPELINE_BDNCP.md), §8.1.
+⚠️ **O arquivo bruto não está nesse grain.** Antes do filtro há 13.596.346 linhas para bem menos itens distintos, porque os `LEFT JOIN` que montaram a base multiplicam linhas — o mesmo `id_compra_item` se repete nas tabelas de itens e de resultados, e o join entre elas é muitos-para-muitos. É o critério vi do `OutMGI` que reduz cada grupo a uma única linha. Qualquer agregação feita sem `OutMGI = 0` conta a mesma compra várias vezes. Detalhamento em [GUIA_PIPELINE_BDNCP.md](../../../src/ETL/construcao-bdncp/docs/GUIA_PIPELINE_BDNCP.md), §8.1.
 
 Indicadores que precisam de grain de **contratação** exigem agregação via CTE com `GROUP BY i_id_compra`.
 
@@ -378,7 +378,7 @@ Indicadores de concentração que dependem de ranquear fornecedores (por exemplo
 
 ### 3.4 Cobertura do casamento município → REGIC (indicadores E1 e E2)
 
-Os indicadores **E1** (LQ de Fornecedores por Hierarquia Urbana) e **E2** (LQ do Valor Homologado Médio por Hierarquia Urbana) são calculados em script dedicado — [`R/08_indicadores_aprovados_eco_faltantes.R`](R/08_indicadores_aprovados_eco_faltantes.R) — pois exigem bases externas ao BDNCP: a **REGIC 2018** (hierarquia urbana) e a **população municipal** (SIDRA/IBGE), além da **DTB 2024/IBGE** como crosswalk de município → código IBGE.
+Os indicadores **E1** (LQ de Fornecedores por Hierarquia Urbana) e **E2** (LQ do Valor Homologado Médio por Hierarquia Urbana) são calculados em script dedicado — [`tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R`](../src/08_indicadores_aprovados_eco_faltantes.R) — pois exigem bases externas ao BDNCP: a **REGIC 2018** (hierarquia urbana) e a **população municipal** (SIDRA/IBGE), além da **DTB 2024/IBGE** como crosswalk de município → código IBGE.
 
 **Fonte de população por ano de compra.** Não existe estimativa municipal de 2023 (a tabela SIDRA 6579 salta de 2021 para 2024, pois 2022 é ano de Censo). Por isso usa-se, por ano: **2023 → Censo 2022** (SIDRA tab. 4714, var. 93 "População residente" — contagem real, o ano mais próximo); **2024 → Estimativa 2024** e **2025 → Estimativa 2025** (SIDRA tab. 6579). Como E1/E2 são razões de participações por categoria, a sensibilidade ao ano exato da população é baixa; o critério fica explícito no script (`pop_fontes`, PONTO DE ATENÇÃO 03). Os valores são **nominais** — e, por serem o LQ uma razão, o resultado é **invariante à deflação** (o deflator de cada ano cancela na razão), inclusive na leitura da evolução anual.
 
@@ -406,13 +406,13 @@ Salvaguardas: o fuzzy é restrito à **mesma UF** (elimina homônimos entre esta
 
 **Decisão metodológica.** E1/E2 usam a **base classificada** no numerador e no denominador (Forn_BR, ValorHom_BR, Pop_BR), e a perda amostral é reportada — conforme recomenda o próprio guia da REGIC ("registrar como não classificado e informar a perda amostral; não redistribuir sem critério verificável"). Como o casamento é um **piso conservador**, os valores devem ser lidos nesse espírito.
 
-**Reprodutibilidade.** O diagnóstico completo é gerado por [`R/diagnostico_cobertura_regic.R`](R/diagnostico_cobertura_regic.R) → `dados/diagnosticos/diagnostico_cobertura_regic.xlsx` (abas `resumo_causas`, `exemplos_sem_match`, `cobertura_item`).
+**Reprodutibilidade.** O diagnóstico completo é gerado por [`R/diagnostico_cobertura_regic.R`](R/diagnostico_cobertura_regic.R) → `tasks/indicadores-encp/outputs/diagnosticos/diagnostico_cobertura_regic.xlsx` (abas `resumo_causas`, `exemplos_sem_match`, `cobertura_item`).
 
 ---
 
 ## 4. Eixo Econômico
 
-> **E1 e E2** exigem bases externas ao BDNCP (REGIC 2018, população/IBGE, DTB 2024) e são calculados no script dedicado [`R/08_indicadores_aprovados_eco_faltantes.R`](R/08_indicadores_aprovados_eco_faltantes.R); a operacionalização do casamento município→REGIC, a fonte de população e a cobertura/perda amostral estão em [3.4](#34-cobertura-do-casamento-município--regic-indicadores-e1-e-e2). Os indicadores E3–E11 abaixo são calculados no script 08 a partir do próprio BDNCP.
+> **E1 e E2** exigem bases externas ao BDNCP (REGIC 2018, população/IBGE, DTB 2024) e são calculados no script dedicado [`tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R`](../src/08_indicadores_aprovados_eco_faltantes.R); a operacionalização do casamento município→REGIC, a fonte de população e a cobertura/perda amostral estão em [3.4](#34-cobertura-do-casamento-município--regic-indicadores-e1-e-e2). Os indicadores E3–E11 abaixo são calculados no script 08 a partir do próprio BDNCP.
 
 ### E1 — LQ de Fornecedores por Hierarquia Urbana (REGIC)
 
@@ -583,7 +583,7 @@ O indicador E6, portanto, **pode superestimar** a participação dos MEIs strict
 
 ### E14 — Participação das Compras de Defesa
 
-> Calculado em [`R/08_indicadores_aprovados_eco_faltantes.R`](R/08_indicadores_aprovados_eco_faltantes.R). **Rótulo local `E4`** no script (código global **E14** na planilha/metodologia — não confundir com o E4 = "Grau de Concentração do Sudeste" do script principal).
+> Calculado em [`tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R`](../src/08_indicadores_aprovados_eco_faltantes.R). **Rótulo local `E4`** no script (código global **E14** na planilha/metodologia — não confundir com o E4 = "Grau de Concentração do Sudeste" do script principal).
 
 **Fórmula:** Σ(valor homologado de itens de defesa) / Σ(valor homologado total geral) × 100
 
@@ -1126,7 +1126,7 @@ Todas as decisões metodológicas são idênticas às de G3 (view, grain, denomi
 
 ### 6.4 Indicadores da leva final proposta — G11 a G20
 
-Os dez indicadores desta subseção vêm de `Propostas_Indicadores_Novos.xlsx`, aba `Planilha1`, e são calculados em [`R/08_indicadores_aprovados_propostos_final.R`](R/08_indicadores_aprovados_propostos_final.R). Dividem-se em dois grupos: **G11–G14** medem a composição do valor homologado por modalidade; **G15–G20** desdobram G3, G4 e G6 por modalidade.
+Os dez indicadores desta subseção vêm de `Propostas_Indicadores_Novos.xlsx`, aba `Planilha1`, e são calculados em [`tasks/indicadores-encp/src/08_indicadores_aprovados_propostos_final.R`](../src/08_indicadores_aprovados_propostos_final.R). Dividem-se em dois grupos: **G11–G14** medem a composição do valor homologado por modalidade; **G15–G20** desdobram G3, G4 e G6 por modalidade.
 
 #### Identificação das modalidades
 
@@ -1322,7 +1322,7 @@ A deduplicação adotada é **por conjunto** (set membership), **sem atribuir um
 - **Cada indicador usa o conjunto da(s) sua(s) trilha(s)**, fiel à fórmula (A7 = união de mitigação∪adaptação∪resiliência; A8 = energia renovável; etc.). Dentro de cada numerador, a união de conjunto já evita dupla contagem.
 - **A sobreposição entre indicadores distintos é aceita por ser desprezível** (ex.: A7∩A8 ≈ R$ 2,5 mi, 0,04% da cesta). A7 e A8 são frações independentes da cesta e não precisam somar a 100%.
 
-Não se usa ordem de prioridade entre trilhas porque não se produz uma decomposição particionada da cesta. Em vez disso, a transparência da duplicidade é exportada nas abas `sobreposicao_trilhas`, `sobreposicao_resumo` e `sobreposicao_pares` do arquivo `dados/diagnosticos/exploracao_ambiental_itens.xlsx`. Detalhes completos em [`metodologia_deduplicacao_cesta_verde.md`](metodologia_deduplicacao_cesta_verde.md).
+Não se usa ordem de prioridade entre trilhas porque não se produz uma decomposição particionada da cesta. Em vez disso, a transparência da duplicidade é exportada nas abas `sobreposicao_trilhas`, `sobreposicao_resumo` e `sobreposicao_pares` do arquivo `tasks/indicadores-encp/outputs/diagnosticos/exploracao_ambiental_itens.xlsx`. Detalhes completos em [`metodologia_deduplicacao_cesta_verde.md`](metodologia_deduplicacao_cesta_verde.md).
 
 ### 7.6 Indicadores diferidos (A13–A17)
 
@@ -1354,11 +1354,11 @@ O dado de licitantes por processo fica restrito às plataformas de pregão eletr
 | E20 | O BDNCP não tem campo para identificar bens móveis adquiridos por cessão/transferência — diferido |
 
 > **Saíram desta lista (agora calculados):**
-> - **E1 e E2** — exigem bases externas (REGIC/IBGE, população, DTB), mas **já são calculados** no script dedicado [`R/08_indicadores_aprovados_eco_faltantes.R`](R/08_indicadores_aprovados_eco_faltantes.R) — fórmulas na [Seção 4](#4-eixo-econômico) e operacionalização/cobertura em [3.4](#34-cobertura-do-casamento-município--regic-indicadores-e1-e-e2).
+> - **E1 e E2** — exigem bases externas (REGIC/IBGE, população, DTB), mas **já são calculados** no script dedicado [`tasks/indicadores-encp/src/08_indicadores_aprovados_eco_faltantes.R`](../src/08_indicadores_aprovados_eco_faltantes.R) — fórmulas na [Seção 4](#4-eixo-econômico) e operacionalização/cobertura em [3.4](#34-cobertura-do-casamento-município--regic-indicadores-e1-e-e2).
 > - **E10** — calculado como **proxy** por porte "Demais" (não requer RAIS); ver [E10](#e10--índice-de-concentração-em-demais-empresas).
 > - **E13** — calculado como média ponderada de intensidade tecnológica a partir do CNAE do fornecedor; ver [E13](#e13--índice-de-intensidade-tecnológica).
 > - **E14** — calculado por casamento textual com o catálogo BID (frase exata e palavras‑chave); ver [E14](#e14--participação-das-compras-de-defesa).
-> - **E16, E17, E18, E19, E21** — calculados em [`R/08_indicadores_aprovados_incluidos_cesta.R`](R/08_indicadores_aprovados_incluidos_cesta.R) (cesta incluída); ver [Seção 4](#4-eixo-econômico).
+> - **E16, E17, E18, E19, E21** — calculados em [`tasks/indicadores-encp/src/08_indicadores_aprovados_incluidos_cesta.R`](../src/08_indicadores_aprovados_incluidos_cesta.R) (cesta incluída); ver [Seção 4](#4-eixo-econômico).
 
 ### 8.3 Eixo Social
 

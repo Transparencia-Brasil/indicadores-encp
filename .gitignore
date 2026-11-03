@@ -33,3 +33,18 @@ Thumbs.db
 dados/parquet/*
 dados/bdncp_executivo_federal.parquet
 dados/parquet_familia/*
+
+# Cache e insumos locais (não versionados; veja dados/README.md)
+dados/auxiliares/
+dados/assets/
+
+# Configurações pessoais e artefatos de renderização
+.vscode/settings.json
+/.quarto/
+*_cache/
+*.utf8.md
+*.knit.md
+
+# Credenciais
+.Renviron
+.env
