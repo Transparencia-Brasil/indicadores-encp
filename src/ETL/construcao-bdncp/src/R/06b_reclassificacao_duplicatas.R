@@ -18,7 +18,7 @@
 #
 # Entrada: dados/bdncp_tratado.parquet
 # Saída:   dados/bdncp_tratado.parquet (sobrescreve)
-#          dados/diagnosticos/diagnostico_duplicatas_v2.xlsx
+#          src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_duplicatas_v2.xlsx
 # ============================================================
 
 library(DBI)
@@ -29,7 +29,7 @@ library(here)
 library(openxlsx)
 
 dir_dados <- here("dados")
-dir_diag  <- here("dados", "diagnosticos")
+dir_diag  <- here("src", "ETL", "construcao-bdncp", "outputs", "diagnosticos")
 dir_create(dir_diag)
 
 pqt_trat_path <- path(dir_dados, "bdncp_tratado.parquet")

@@ -50,8 +50,8 @@ options(scipen = 999)
 # PARÂMETROS E CONFIGURAÇÕES
 # ================================================================================
 
-dir_ind  <- path(here("dados", "indicadores"))
-dir_diag <- here("dados", "diagnosticos")
+dir_ind  <- path(here("tasks", "indicadores-encp", "outputs"))
+dir_diag <- here("tasks", "indicadores-encp", "outputs", "diagnosticos")
 dir_create(dir_ind,  recurse = TRUE)
 dir_create(dir_diag, recurse = TRUE)
 
@@ -420,7 +420,7 @@ print(e16_variacao[, c("ano", "e16_var_baseline", "e16_var_trim_p95",
 # Normalização: tolower() ANTES do iconv (evita perda do 1º char no Windows).
 # ================================================================================
 
-caminho_pdps <- here("dados_PDPs.xlsx")
+caminho_pdps <- here("tasks", "indicadores-encp", "inputs", "dados_PDPs.xlsx")
 if (!file_exists(caminho_pdps)) stop(glue("Arquivo não encontrado: {caminho_pdps}"))
 
 pdps_raw <- read_xlsx(caminho_pdps)
@@ -543,10 +543,10 @@ print(e18_pdps_iv)
 # Fórmula: Σ(valor com r_aplicacao_margem_preferencia = TRUE)
 #          / Σ(valor total) × 100
 #          restrito a itens cujo i_codigo_NCM está na lista de NCMs elegíveis
-# Fonte: lista_completa_ncm_margens.xlsx (raiz do projeto)
+# Fonte: tasks/indicadores-encp/inputs/lista_completa_ncm_margens.xlsx
 # ================================================================================
 
-caminho_ncm <- here("lista_completa_ncm_margens.xlsx")
+caminho_ncm <- here("tasks", "indicadores-encp", "inputs", "lista_completa_ncm_margens.xlsx")
 if (!file_exists(caminho_ncm)) stop(glue("Arquivo não encontrado: {caminho_ncm}"))
 
 # Verificação da estrutura
@@ -830,7 +830,7 @@ print(g10_srp)
 
 # Lista de códigos CATMAT de gêneros alimentícios (usada em S15 e, mais
 # adiante, em P_familiar_indig_quil_ass — carregada uma única vez aqui).
-alimentos_df_pfiqa  <- read_xlsx(here("códigos gêneros alimentícios.xlsx"), sheet = "Alimentos_humanos")
+alimentos_df_pfiqa  <- read_xlsx(here("tasks", "indicadores-encp", "inputs", "códigos gêneros alimentícios.xlsx"), sheet = "Alimentos_humanos")
 codigos_alim_pfiqa   <- unique(suppressWarnings(as.numeric(alimentos_df_pfiqa[[7]])))
 codigos_alim_pfiqa   <- codigos_alim_pfiqa[!is.na(codigos_alim_pfiqa)]
 codigos_sql_pfiqa    <- paste(codigos_alim_pfiqa, collapse = ", ")
@@ -1017,7 +1017,7 @@ expandir_termo <- function(x) trimws(unlist(strsplit(x, " / ", fixed = TRUE)))
 
 build_regex_incl <- function(termos) paste0("\\b(", paste(termos, collapse = "|"), ")\\b")
 
-d_dic_incl <- read_xlsx(here("planilha_apoio_calculo_P_incl_inclusao_equidade.xlsx"),
+d_dic_incl <- read_xlsx(here("tasks", "indicadores-encp", "inputs", "planilha_apoio_calculo_P_incl_inclusao_equidade.xlsx"),
                          sheet = "Dicionario_Termos", skip = 2)
 names(d_dic_incl) <- c("grupo", "termo", "tipo_corresp", "uso_numerador", "confianca", "comentario")
 d_dic_incl <- d_dic_incl[!is.na(d_dic_incl$termo), ]
@@ -1032,7 +1032,7 @@ termos_ctx_req <- unique(unlist(sapply(termos_ctx_req_raw, expandir_termo)))
 termos_todos_incl <- unique(unlist(sapply(d_dic_incl$termo, expandir_termo)))
 termos_diretos_incl <- setdiff(termos_todos_incl, termos_ctx_req)
 
-d_ctx_incl <- read_xlsx(here("planilha_apoio_calculo_P_incl_inclusao_equidade.xlsx"),
+d_ctx_incl <- read_xlsx(here("tasks", "indicadores-encp", "inputs", "planilha_apoio_calculo_P_incl_inclusao_equidade.xlsx"),
                          sheet = "Termos_Contextuais", skip = 2)
 names(d_ctx_incl) <- c("categoria", "termo_gatilho", "funcao", "combinar", "exemplo")
 termos_contextuais_incl <- trimws(d_ctx_incl$termo_gatilho[!is.na(d_ctx_incl$termo_gatilho)])

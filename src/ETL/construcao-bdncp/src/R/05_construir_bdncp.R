@@ -6,7 +6,7 @@
 # de fornecedores (saída do script 03), faz o LEFT JOIN e exporta:
 #   - dados/bdncp_raw.parquet  (dataset bruto unificado)
 #   - dados/bdncp.duckdb       (banco com 5 views)
-#   - dados/diagnosticos/diagnostico_bdncp_raw.xlsx
+#   - src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_bdncp_raw.xlsx
 #
 # Os tratamentos de qualidade (duplicatas, ObsMGI, OutMGI) são
 # aplicados na etapa seguinte pelo script 06_tratamento_bdncp.R.
@@ -27,7 +27,7 @@ library(openxlsx)
 dir_norm  <- here("dados", "parquet_normalizado")
 dir_forn  <- here("dados", "parquet", "fornecedores")
 dir_dados <- here("dados")
-dir_diag  <- here("dados", "diagnosticos")
+dir_diag  <- here("src", "ETL", "construcao-bdncp", "outputs", "diagnosticos")
 
 dir_create(dir_dados)
 dir_create(dir_diag)

@@ -65,7 +65,7 @@ PCT_PRINCIPAIS_10 <- 0.10
 PCT_PRINCIPAIS_20 <- 0.20
 
 pqt_bdncp <- here("dados", "bdncp_executivo_federal.parquet")
-dir_rais  <- "C:/Users/55349/OneDrive - Universidade Federal de Uberlândia/Área de Trabalho/RAIS ID/dados/rais_identificada"
+dir_rais  <- Sys.getenv("DIR_RAIS", "C:/Users/55349/OneDrive - Universidade Federal de Uberlândia/Área de Trabalho/RAIS ID/dados/rais_identificada")
 
 # Aliases de colunas — idênticos ao script principal
 col_cnpj_estab  <- '"CNPJ / CEI"'
@@ -85,7 +85,7 @@ expr_uf     <- paste0('SUBSTR(', col_mun, ', 1, 2)')
 expr_uf_r   <- paste0('SUBSTR(r.', col_mun, ', 1, 2)')
 sql_remun_r <- paste0('TRY_CAST(r.', col_remun_dez, ' AS DOUBLE)')
 
-dir_out <- here("dados", "indicadores")
+dir_out <- here("tasks", "indicadores-encp", "outputs")
 dir_create(dir_out)
 
 if (!file_exists(pqt_bdncp)) stop(glue("BDNCP não encontrado: {pqt_bdncp}"))
@@ -1033,7 +1033,7 @@ resumo_simples <- rbind(
 cat("\n====== RESUMO (CNPJ completo) ======\n")
 print(resumo_simples)
 
-xlsx_path <- here("dados", "indicadores", "indicadores_sociais_rais_cnpj_comp.xlsx")
+xlsx_path <- here("tasks", "indicadores-encp", "outputs", "indicadores_sociais_rais_cnpj_comp.xlsx")
 
 write_xlsx(
   list(

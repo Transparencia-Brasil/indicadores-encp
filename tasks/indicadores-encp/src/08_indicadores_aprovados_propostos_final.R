@@ -31,7 +31,7 @@
 #
 # Escala: percentual (× 100) em todos, exceto E22 (índice HHI, 0–1).
 #
-# Saída: dados/indicadores/indicadores_propostos_final_bdncp.xlsx
+# Saída: tasks/indicadores-encp/outputs/indicadores_propostos_final_bdncp.xlsx
 # ================================================================================
 
 # ================================================================================
@@ -53,7 +53,7 @@ options(scipen = 999)
 # PARÂMETROS E CONFIGURAÇÕES
 # ================================================================================
 
-dir_ind  <- here("dados", "indicadores")
+dir_ind  <- here("tasks", "indicadores-encp", "outputs")
 dir_create(dir_ind)
 
 pqt_trat_path <- here("dados", "bdncp_executivo_federal.parquet")
@@ -834,7 +834,7 @@ resumo_simples$unidade <- ifelse(
   resumo_simples$cod == "E22", "índice HHI (0–1)", "% (×100)"
 )
 
-xlsx_path <- here("dados", "indicadores", "indicadores_propostos_final_bdncp.xlsx")
+xlsx_path <- here("tasks", "indicadores-encp", "outputs", "indicadores_propostos_final_bdncp.xlsx")
 
 write_xlsx(
   list(

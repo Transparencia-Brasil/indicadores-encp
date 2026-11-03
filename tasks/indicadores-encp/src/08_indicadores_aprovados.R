@@ -82,7 +82,7 @@ options(scipen = 999)
 # PARÂMETROS E CONFIGURAÇÕES
 # ================================================================================
 
-dir_diag <- here("dados", "diagnosticos")
+dir_diag <- here("tasks", "indicadores-encp", "outputs", "diagnosticos")
 dir_create(dir_diag)
 
 pqt_trat_path <- here("dados", "bdncp_executivo_federal.parquet")
@@ -1406,7 +1406,7 @@ print(g6_indice_sucesso)
 ###########################################################################################################
 
 # ── 1. Leitura e consolidação da lista curada de códigos ─────────────────────
-caminho_codigos_amb <- here("codigos para calculo indicadores ambientais.xlsx")
+caminho_codigos_amb <- here("tasks", "indicadores-encp", "inputs", "codigos para calculo indicadores ambientais.xlsx")
 
 if (!file_exists(caminho_codigos_amb)) {
   stop(glue("Arquivo de códigos ambientais não encontrado: {caminho_codigos_amb}"))
@@ -2076,7 +2076,7 @@ print(a12_bioindustria)
 # Estrutura: aba "Resumo_Simples" com escalares + uma aba por indicador com colunas
 # ================================================================================
 
-dir_create(here("dados", "indicadores"))
+dir_create(here("tasks", "indicadores-encp", "outputs"))
 
 padronizar <- function(df, cod, nome) {
   data.frame(
@@ -2147,7 +2147,7 @@ resumo_simples$unidade <- ifelse(
   resumo_simples$cod %in% c("E5","A9"), "índice HHI (0–1)",
   ifelse(resumo_simples$cod == "G1", "dias", "% (×100)"))
 
-xlsx_path <- here("dados", "indicadores", "indicadores_aprovados_bdncp.xlsx")
+xlsx_path <- here("tasks", "indicadores-encp", "outputs", "indicadores_aprovados_bdncp.xlsx")
 
 write_xlsx(
   list(
@@ -2358,7 +2358,7 @@ cat(glue("\nExploração — sobreposição par a par entre trilhas: {nrow(sobre
 print(utils::head(sobreposicao_pares, 10))
 
 # ── Exportação da exploração (arquivo próprio, separado dos indicadores) ──────
-xlsx_amb_path <- here("dados", "diagnosticos", "exploracao_ambiental_itens.xlsx")
+xlsx_amb_path <- here("tasks", "indicadores-encp", "outputs", "diagnosticos", "exploracao_ambiental_itens.xlsx")
 
 write_xlsx(
   list(

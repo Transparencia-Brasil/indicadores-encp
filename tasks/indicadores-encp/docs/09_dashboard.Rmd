@@ -44,8 +44,8 @@ PALETA_ANOS    <- c("2023" = "#B3CDE3", "2024" = "#6497B1", "2025" = "#0E4E96")
 # ----------------------------------------------------------------------------
 # Carregamento de dados
 # ----------------------------------------------------------------------------
-xlsx_path <- here("dados", "indicadores", "indicadores_aprovados_bdncp.xlsx")
-dir_ind   <- here("dados", "indicadores")
+xlsx_path <- here("tasks", "indicadores-encp", "outputs", "indicadores_aprovados_bdncp.xlsx")
+dir_ind   <- here("tasks", "indicadores-encp", "outputs")
 
 # 1) Aprovados (E3–E11, S1, S2, G1, G3–G6, A1–A12)
 res_apr <- read_xlsx(xlsx_path, sheet = "Resumo_Simples") |>
@@ -100,7 +100,7 @@ resumo <- resumo |>
 # São Quocientes Locacionais (QL): fornecedoras vs. mercado de referência na
 # mesma divisão CNAE. Referência = 1,0 (paridade). Carregamento tolerante a
 # ausência do arquivo para não quebrar o knit.
-rais_path   <- here("dados", "indicadores", "indicadores_sociais_rais_cnpj_comp.xlsx")
+rais_path   <- here("tasks", "indicadores-encp", "outputs", "indicadores_sociais_rais_cnpj_comp.xlsx")
 resumo_rais <- if (file.exists(rais_path)) {
   read_xlsx(rais_path, sheet = "Resumo") |> mutate(ano = as.integer(ano))
 } else {
@@ -476,9 +476,9 @@ uf_df <- dbGetQuery(con, glue("
 "))
 
 # Mapa coroplético — participação de cada UF no valor homologado (2025)
-# GeoJSON local em assets/ (sem dependência de internet no knit);
+# GeoJSON local em dados/assets/ (sem dependência de internet no knit);
 # casamento pela sigla da UF (properties.sigla).
-geo_br <- jsonlite::read_json(here("assets", "brazil-states.geojson"))
+geo_br <- jsonlite::read_json(here("dados", "assets", "brazil-states.geojson"))
 
 grafico_mapa_uf <- function(ano_ref = 2025) {
   df <- uf_df |>
@@ -1797,7 +1797,7 @@ Row {data-height=120}
 ### {.no-title}
 
 <div style="text-align:center;color:#5A6473;font-size:12px;padding:14px;border-top:1px solid #E8ECF1">
-Projeto MGI/CEPAL · Indicadores BDNCP em <code>R/08_indicadores_aprovados.R</code>,
+Projeto MGI/CEPAL · Indicadores BDNCP em <code>tasks/indicadores-encp/src/08_indicadores_aprovados.R</code>,
 <code>08_indicadores_aprovados_eco_faltantes.R</code> (E1, E2, E14) e
 <code>08_indicadores_aprovados_incluidos_cesta.R</code> (E10, E13, E16, E17–E19, E21, G10, S11, S15, P_familiar, Inclusão) ·
 Equidade (RAIS) em <code>08_indicadores_aprovados_RAIS_CNPJ_COMP.R</code> ·

@@ -6,11 +6,11 @@
 # Resumo_Simples do script 08.
 #
 # Fontes (saídas dos três scripts "08"):
-#   - dados/indicadores/indicadores_aprovados_bdncp.xlsx        (aba Resumo_Simples)
-#   - dados/indicadores/indicadores_eco_faltantes_bdncp.xlsx    (aba Resumo_Simples)
-#   - dados/indicadores/indicadores_sociais_rais_cnpj_comp.xlsx (aba Resumo)
+#   - tasks/indicadores-encp/outputs/indicadores_aprovados_bdncp.xlsx        (aba Resumo_Simples)
+#   - tasks/indicadores-encp/outputs/indicadores_eco_faltantes_bdncp.xlsx    (aba Resumo_Simples)
+#   - tasks/indicadores-encp/outputs/indicadores_sociais_rais_cnpj_comp.xlsx (aba Resumo)
 #
-# Saída: dados/indicadores/lista_indicadores_consolidada.xlsx
+# Saída: tasks/indicadores-encp/outputs/lista_indicadores_consolidada.xlsx
 # ================================================================================
 
 library(here)
@@ -18,7 +18,7 @@ library(fs)
 library(readxl)
 library(writexl)
 
-dir_ind <- here("dados", "indicadores")
+dir_ind <- here("tasks", "indicadores-encp", "outputs")
 
 # ── ABA 1 — Catálogo de status (código global da planilha de referência) ──────
 # status: Calculado | Diferido (aprovado, aguarda curadoria/fonte) | Faltante (não

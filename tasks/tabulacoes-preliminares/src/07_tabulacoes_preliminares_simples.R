@@ -8,7 +8,7 @@ library(here)
 library(writexl)
 
 # ---- Configurações ----
-dir_diag      <- here("dados", "diagnosticos")
+dir_diag      <- here("tasks", "tabulacoes-preliminares", "outputs")
 dir_create(dir_diag)
 
 pqt_trat_path <- here("dados", "bdncp_tratado.parquet")

@@ -4,9 +4,8 @@
 # (material de apoio ao guia_didatico_indicadores_ENCP.html, seção "Um passo além")
 #
 # Entrada : dados/bdncp_executivo_federal.parquet (OutMGI = 0)
-#           codigos para calculo indicadores ambientais.xlsx (raiz ou
-#           Relat_planilhas/Planilhas de apoio_curadoria/)
-# Saída   : dados/diagnosticos/novos_indicadores_exploratorio.xlsx
+#           tasks/indicadores-encp/inputs/codigos para calculo indicadores ambientais.xlsx
+# Saída   : tasks/novos-indicadores/outputs/novos_indicadores_exploratorio.xlsx
 #
 # ── Temas ────────────────────────────────────────────────────────────────────
 #   III, a  Tecnologias limpas  (hoje medido por A1)
@@ -47,7 +46,7 @@ options(scipen = 999)
 # PARÂMETROS E CONFIGURAÇÕES
 # ================================================================================
 
-dir_diag <- here("dados", "diagnosticos")
+dir_diag <- here("tasks", "novos-indicadores", "outputs")
 dir_create(dir_diag)
 
 pqt_trat_path <- here("dados", "bdncp_executivo_federal.parquet")
@@ -57,16 +56,11 @@ if (!file_exists(pqt_trat_path)) {
   stop(glue("Arquivo não encontrado: {pqt_trat_path}\nRode o script 06c_base_executivo_federal.R primeiro."))
 }
 
-# A planilha curada fica na raiz para os scripts 08; no repositório ela está em
-# Relat_planilhas/. Aceita os dois lugares.
-caminho_codigos_amb <- c(
-  here("codigos para calculo indicadores ambientais.xlsx"),
-  here("Relat_planilhas", "Planilhas de apoio_curadoria",
-       "codigos para calculo indicadores ambientais.xlsx")
-)
-caminho_codigos_amb <- caminho_codigos_amb[file_exists(caminho_codigos_amb)][1]
-if (is.na(caminho_codigos_amb)) {
-  stop("Planilha 'codigos para calculo indicadores ambientais.xlsx' não encontrada.")
+# Planilha curada compartilhada com os scripts 08 (tasks/indicadores-encp/inputs/)
+caminho_codigos_amb <- here("tasks", "indicadores-encp", "inputs",
+                            "codigos para calculo indicadores ambientais.xlsx")
+if (!file_exists(caminho_codigos_amb)) {
+  stop(glue("Planilha não encontrada: {caminho_codigos_amb}"))
 }
 
 ANOS     <- c(2023L, 2024L, 2025L)

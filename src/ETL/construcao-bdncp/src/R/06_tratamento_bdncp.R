@@ -32,7 +32,7 @@
 #
 # Entrada: dados/bdncp_raw.parquet
 # Saída:   dados/bdncp_tratado.parquet
-#          dados/diagnosticos/diagnostico_duplicatas.xlsx
+#          src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_duplicatas.xlsx
 # ============================================================
 
 library(DBI)
@@ -44,7 +44,7 @@ library(openxlsx)
 
 # ---- Configuração de caminhos ----
 dir_dados <- here("dados")
-dir_diag  <- here("dados", "diagnosticos")
+dir_diag  <- here("src", "ETL", "construcao-bdncp", "outputs", "diagnosticos")
 dir_create(dir_diag)
 
 pqt_raw_path  <- path(dir_dados, "bdncp_raw.parquet")

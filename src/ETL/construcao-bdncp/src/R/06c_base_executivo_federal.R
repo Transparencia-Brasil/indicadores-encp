@@ -10,7 +10,7 @@
 #
 # Entrada: dados/bdncp_tratado.parquet
 # Saída:   dados/bdncp_executivo_federal.parquet
-#          dados/diagnosticos/diagnostico_exec_federal.xlsx
+#          src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_exec_federal.xlsx
 # ============================================================
 
 library(DBI)
@@ -21,7 +21,7 @@ library(here)
 library(openxlsx)
 
 dir_dados <- here("dados")
-dir_diag  <- here("dados", "diagnosticos")
+dir_diag  <- here("src", "ETL", "construcao-bdncp", "outputs", "diagnosticos")
 dir_create(dir_diag)
 
 pqt_trat_path <- path(dir_dados, "bdncp_tratado.parquet")

@@ -12,7 +12,7 @@
 #                              (prováveis renomeações entre anos)
 #     "parcial"              — presente em >1 ano, mas não em todos
 #     "isolada"              — presente em apenas 1 ano
-#   Saída: dados/diagnosticos/diagnostico_colunas.xlsx
+#   Saída: src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_colunas.xlsx
 #
 # BLOCO 2 — Normalização de nomes de colunas (alta confiança)
 #   Aplica as renomeações identificadas no Bloco 1, criando cópias
@@ -53,7 +53,7 @@ LIMIAR_JW_MEDIA <- 0.90
 LIMIAR_JW_BAIXA <- 0.80
 
 dir_parquet <- here("dados", "parquet")
-dir_diag    <- here("dados", "diagnosticos")
+dir_diag    <- here("src", "ETL", "construcao-bdncp", "outputs", "diagnosticos")
 dir_create(dir_diag)
 
 con <- dbConnect(duckdb::duckdb(), ":memory:")

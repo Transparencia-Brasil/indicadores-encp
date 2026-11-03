@@ -53,7 +53,7 @@ options(timeout = 600)   # downloads IBGE podem demorar
 # ================================================================================
 
 dir_aux <- here("dados", "auxiliares")
-dir_ind <- here("dados", "indicadores")
+dir_ind <- here("tasks", "indicadores-encp", "outputs")
 dir_create(dir_aux)
 dir_create(dir_ind)
 
@@ -63,8 +63,8 @@ if (!file_exists(pqt_trat_path)) {
   stop(glue("Arquivo não encontrado: {pqt_trat_path}\nRode o script 06_tratamento_bdncp.R primeiro."))
 }
 
-# Crosswalk município → código IBGE (DTB 2024, já na raiz do projeto)
-caminho_dtb <- here("RELATORIO_DTB_BRASIL_2024_MUNICIPIOS.xls")
+# Crosswalk município → código IBGE (DTB 2024, em tasks/indicadores-encp/inputs/)
+caminho_dtb <- here("tasks", "indicadores-encp", "inputs", "RELATORIO_DTB_BRASIL_2024_MUNICIPIOS.xls")
 
 # REGIC 2018 — base tabular de municípios x hierarquia urbana (IBGE, geoftp)
 regic_url   <- paste0("https://geoftp.ibge.gov.br/organizacao_do_territorio/divisao_regional/",
@@ -149,7 +149,7 @@ uf_map <- data.frame(
 
 # ── DTB 2024 — crosswalk (município, UF) → código IBGE 7 dígitos ──────────────
 if (!file_exists(caminho_dtb)) {
-  stop(glue("DTB não encontrada: {caminho_dtb}\nColoque RELATORIO_DTB_BRASIL_2024_MUNICIPIOS.xls na raiz do projeto."))
+  stop(glue("DTB não encontrada: {caminho_dtb}\nColoque RELATORIO_DTB_BRASIL_2024_MUNICIPIOS.xls em tasks/indicadores-encp/inputs/."))
 }
 dtb_raw <- readxl::read_excel(caminho_dtb)
 dtb <- dtb_raw |>
@@ -621,7 +621,7 @@ cat(glue("\nDiagnóstico — (município,UF) não classificados (top por valor):
 # geral homologado; sem ×100 (proporção), conforme a fórmula da planilha.
 ###########################################################################################################
 
-caminho_bid <- here("Catalogo_BID_Produtos_Organizado.xlsx")
+caminho_bid <- here("tasks", "indicadores-encp", "inputs", "Catalogo_BID_Produtos_Organizado.xlsx")
 if (!file_exists(caminho_bid)) {
   stop(glue("Catálogo de defesa não encontrado: {caminho_bid}"))
 }

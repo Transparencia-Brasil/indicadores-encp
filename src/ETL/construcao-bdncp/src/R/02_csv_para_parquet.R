@@ -28,7 +28,7 @@ familias <- list(
 
 dir_csv     <- here("dados", "raw_csv")
 dir_parquet <- here("dados", "parquet")
-dir_diag    <- here("dados", "diagnosticos")
+dir_diag    <- here("src", "ETL", "construcao-bdncp", "outputs", "diagnosticos")
 dir_create(dir_parquet)
 dir_create(dir_diag)
 
@@ -98,7 +98,7 @@ for (familia in names(familias)) {
 
 # ====================================================================
 # DIAGNÓSTICO — três métodos consolidados em um único Excel
-# Saída: dados/diagnosticos/diagnostico_linhas_descartadas.xlsx
+# Saída: src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_linhas_descartadas.xlsx
 #   Aba 01_contagem_binaria  — Método 1: bytes '\n' no CSV vs Parquet
 #   Aba 02_linhas_rejeitadas — Método 2: rejects_table (DuckDB >= 0.9)
 #   Aba 03_verificacao_duckdb — Método 3: COUNT(*) DuckDB CSV vs Parquet

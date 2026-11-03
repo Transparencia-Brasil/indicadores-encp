@@ -3,9 +3,9 @@
 # Planilha de entrega dos indicadores, em formato de apresentação: uma aba por
 # eixo temático, com os anos em colunas.
 #
-# Entrada: dados/indicadores/lista_indicadores_consolidada.xlsx (aba
+# Entrada: tasks/indicadores-encp/outputs/lista_indicadores_consolidada.xlsx (aba
 #          Indicadores_valores), produzida por 09_consolida_indicadores.R
-# Saída:   dados/indicadores/indicadores_total.xlsx
+# Saída:   tasks/indicadores-encp/outputs/indicadores_total.xlsx
 #
 # Estrutura de cada aba:
 #   Código | Indicador | Métrica | Valor 2023 | Valor 2024 | Valor 2025
@@ -23,7 +23,7 @@ library(fs)
 library(readxl)
 library(openxlsx)
 
-dir_ind <- here("dados", "indicadores")
+dir_ind <- here("tasks", "indicadores-encp", "outputs")
 ANOS    <- c(2023L, 2024L, 2025L)
 
 FONTE_PRINCIPAL <- "BDNCP (Banco de Dados Nacional de Compras Públicas)"

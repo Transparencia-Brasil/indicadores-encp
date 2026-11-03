@@ -32,7 +32,7 @@ ANOS <- c(2023L, 2024L, 2025L)
 #   2023 R$ 10,9 tri | 2024 R$ 11,7 tri | 2025 R$ 12,7 tri
 PIB_ANO <- c("2023" = 10856100, "2024" = 11744700, "2025" = 12700000)
 
-dir_diag  <- here("dados", "diagnosticos")
+dir_diag  <- here("tasks", "tabulacoes-preliminares", "outputs")
 dir_create(dir_diag)
 
 pqt_trat_path <- here("dados", "bdncp_tratado.parquet")
