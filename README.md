@@ -23,6 +23,7 @@ contando variantes e especificações alternativas).
 
 | Se você quer… | Vá para |
 |---|---|
+| uma explicação simples de cada indicador | [`guia_didatico_indicadores_ENCP.html`](guia_didatico_indicadores_ENCP.html) |
 | ler os resultados | [`Relat_planilhas/Produto_3_JO_267665_final_assinado.pdf`](Relat_planilhas/Produto_3_JO_267665_final_assinado.pdf) |
 | consultar um indicador específico | [`Relat_planilhas/Base_Final_67_Indicadores_ENCP.xlsx`](Relat_planilhas/Base_Final_67_Indicadores_ENCP.xlsx) |
 | entender como um indicador é definido | [`metodologia_indicadores_BDNCP.md`](metodologia_indicadores_BDNCP.md) |
@@ -33,7 +34,11 @@ contando variantes e especificações alternativas).
 | rodar ou auditar o código | [`R/`](R/), na ordem numérica |
 
 Todos os documentos têm versão `.html` para leitura no navegador. Os `.md` são a
-fonte — é neles que se edita.
+fonte — é neles que se edita. A exceção é o `guia_didatico_indicadores_ENCP.html`,
+escrito direto em HTML e sem `.md` correspondente: é o material didático para
+gestores, com os 67 indicadores em linguagem simples e uma seção exploratória de
+novos indicadores (trabalho decente, regeneração, economia circular e tecnologias
+limpas), cujos números vêm de `R/10_exploracao_novos_indicadores.R`.
 
 ---
 
@@ -41,7 +46,7 @@ fonte — é neles que se edita.
 
 ```
 raiz/              documentação metodológica e referências
-R/                 18 scripts, do download à entrega
+R/                 19 scripts, do download à entrega
 dados/             base construída, parquets e diagnósticos
 Relat_planilhas/   relatório final, base dos 67 e curadoria
 ```
@@ -66,6 +71,7 @@ livro) e o `.Rproj`.
 | `07` | tabulações preliminares |
 | `08_*` | cálculo dos indicadores — cinco scripts |
 | `09_*` | consolidação, planilha de entrega e dashboard |
+| `10` | exploração de novos indicadores (não oficiais) → `dados/diagnosticos/novos_indicadores_exploratorio.xlsx` |
 
 O `09_dashboard.html` é a saída renderizada do `.Rmd` — abre direto no navegador,
 sem precisar rodar nada.
