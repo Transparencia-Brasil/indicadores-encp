@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Guia dos Indicadores ENCP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Material didático sobre os 67 indicadores de monitoramento da ENCP e a construção de novos indicadores de trabalho decente, regeneração, economia circular e tecnologias limpas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: guia de leitura longa — sumário fixo à esquerda no desktop, coluna de texto de ~68ch, catálogo em grade mais larga. */
+:root {
+  --paper: #f3f6f5;
+  --surface: #ffffff;
+  --ink: #14211e;
+  --ink-2: #44524e;
+  --muted: #6f7c78;
+  --rule: #d9e1de;
+  --accent: #0d6469;
+  --accent-soft: #dcecec;
+  --hoje: #a3aeaa;
+  --eco: #2a78d6;
+  --soc: #eb6834;
+  --amb: #1baf7a;
+  --ges: #eda100;
+  --ok: #0a7d0a;
+  --med: #a86a00;
+  --low: #c03535;
+  --f-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --s-1: 0.8125rem; --s0: 1.0625rem; --s1: 1.25rem; --s2: 1.6rem; --s3: 2.2rem; --s4: clamp(2.3rem, 5vw, 3.6rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e1413; --surface: #161e1d; --ink: #e5ede9; --ink-2: #b4c0bc; --muted: #86938f;
+    --rule: #2a3533; --accent: #5ec3c7; --accent-soft: #163233; --hoje: #5d6a66;
+    --eco: #3987e5; --soc: #d95926; --amb: #199e70; --ges: #c98500;
+    --ok: #3cc43c; --med: #e0a33a; --low: #ef6b6b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e1413; --surface: #161e1d; --ink: #e5ede9; --ink-2: #b4c0bc; --muted: #86938f;
+  --rule: #2a3533; --accent: #5ec3c7; --accent-soft: #163233; --hoje: #5d6a66;
+  --eco: #3987e5; --soc: #d95926; --amb: #199e70; --ges: #c98500;
+  --ok: #3cc43c; --med: #e0a33a; --low: #ef6b6b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--f-body); font-size: var(--s0); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3, h4 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: var(--s3); font-weight: 800; font-stretch: 85%; }
+h3 { font-size: var(--s2); font-weight: 700; font-stretch: 90%; }
+h4 { font-size: var(--s1); font-weight: 700; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+.eyebrow { font-family: var(--f-mono); font-size: var(--s-1); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- moldura ---------- */
+.shell { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; padding-block: 40px 80px; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; display: grid; gap: 4px; font-size: var(--s-1); }
+.toc .eyebrow { margin-bottom: 8px; }
+.toc a { color: var(--ink-2); text-decoration: none; padding: 6px 10px; border-radius: 6px; border-left: 2px solid transparent; }
+.toc a:hover { background: var(--accent-soft); color: var(--ink); }
+.toc a.on { border-left-color: var(--accent); color: var(--ink); font-weight: 700; }
+@media (max-width: 980px) { .shell { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 24px 64px; } .toc { display: none; } }
+main { min-width: 0; display: grid; gap: 88px; }
+section { display: grid; gap: 24px; scroll-margin-top: 24px; }
+.prose { max-width: 68ch; display: grid; gap: 14px; }
+.prose p { color: var(--ink-2); }
+.prose strong { color: var(--ink); }
+.sec-head { display: grid; gap: 10px; max-width: 68ch; }
+.sec-head .eyebrow { color: var(--accent); }
+.lede { font-size: var(--s1); color: var(--ink-2); line-height: 1.5; }
+
+/* ---------- capa ---------- */
+.cover { display: grid; gap: 22px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); padding-block-end: 40px; }
+.cover h1 { font-size: var(--s4); font-weight: 800; font-stretch: 78%; letter-spacing: -0.02em; max-width: 18ch; }
+.cover h1 span { color: var(--accent); }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 6px; }
+.fact { display: grid; gap: 0; }
+.fact b { font-family: var(--f-display); font-size: var(--s2); font-weight: 700; font-stretch: 85%; }
+.fact span { font-size: var(--s-1); color: var(--muted); }
+.axes-key { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- chips de eixo ---------- */
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px 3px 8px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); font-size: var(--s-1); color: var(--ink); white-space: nowrap; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--c, var(--muted)); }
+.k-eco { --c: var(--eco); } .k-soc { --c: var(--soc); } .k-amb { --c: var(--amb); } .k-ges { --c: var(--ges); }
+
+/* ---------- blocos explicativos ---------- */
+.callout { background: var(--accent-soft); border-radius: 12px; padding: 18px 22px; display: grid; gap: 8px; max-width: 76ch; }
+.callout p { color: var(--ink); }
+.callout .eyebrow { color: var(--accent); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.panel p { color: var(--ink-2); font-size: 0.97rem; }
+.panel h4 { font-size: 1.1rem; }
+/* painéis em linha: título à esquerda, texto à direita, um abaixo do outro */
+.rows-list { display: grid; gap: 10px; max-width: 980px; }
+.rows-list .panel { grid-template-columns: 14rem minmax(0, 1fr); gap: 6px 24px; align-items: start; }
+.rows-list .rl-head { display: grid; gap: 4px; }@media (max-width: 640px) { .rows-list .panel { grid-template-columns: minmax(0, 1fr); } }
+
+/* fração */
+.fraction { display: grid; grid-template-columns: auto auto; align-items: center; gap: 0 14px; width: fit-content; max-width: 100%; margin: 4px 0; }
+.fraction .top, .fraction .bot { padding: 6px 4px; text-align: center; }
+.fraction .top { border-bottom: 2px solid var(--ink); }
+.fraction .x { grid-row: 1 / 3; grid-column: 2; font-family: var(--f-display); font-size: var(--s1); font-weight: 700; }
+.fraction .top b { color: var(--accent); }
+
+/* escalas didáticas */
+.scale { position: relative; height: 34px; margin: 6px 0 2px; }
+.scale .track { position: absolute; left: 0; right: 0; top: 14px; height: 6px; border-radius: 3px; background: var(--rule); }
+.scale .mark { position: absolute; top: 4px; width: 2px; height: 26px; background: var(--ink); }
+.scale .pin { position: absolute; top: 10px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); transform: translateX(-50%); }
+.scale-lbl { display: flex; justify-content: space-between; font-size: var(--s-1); color: var(--muted); gap: 8px; }
+.pctbar { height: 14px; border-radius: 4px; background: var(--rule); overflow: hidden; }
+.pctbar i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+
+/* ---------- decreto ---------- */
+.decree { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px 16px; }
+.inciso { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.inciso-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 8px; border-bottom: 3px solid var(--c); }
+.inciso-head b { font-family: var(--f-display); font-size: var(--s2); font-weight: 800; font-stretch: 80%; }
+.alinea { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; display: grid; gap: 8px; }
+.alinea q { font-size: 0.93rem; color: var(--ink-2); quotes: "“" "”"; }
+.alinea .ref { font-family: var(--f-mono); font-size: 0.75rem; color: var(--muted); }
+.codes { display: flex; flex-wrap: wrap; gap: 6px; }
+/* código de indicador: a cor (ponto + contorno + fundo) é sempre a do eixo oficial; o texto fica em tinta neutra */
+.cod { --c: var(--muted); display: inline-flex; align-items: center; gap: 5px; font-family: var(--f-mono); font-size: 0.82em; font-weight: 500; line-height: 1.45; padding: 0 7px 0 6px; border-radius: 5px; border: 1px solid color-mix(in srgb, var(--c) 60%, var(--rule)); background: color-mix(in srgb, var(--c) 14%, var(--surface)); color: var(--ink); white-space: nowrap; letter-spacing: 0; text-transform: none; vertical-align: baseline; }
+.cod::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex: none; }
+.cod.k-eco { --c: var(--eco); } .cod.k-soc { --c: var(--soc); } .cod.k-amb { --c: var(--amb); } .cod.k-ges { --c: var(--ges); }
+button.cod { font-size: 0.78rem; padding: 2px 8px 2px 7px; cursor: pointer; }
+button.cod:hover { background: color-mix(in srgb, var(--c) 30%, var(--surface)); }
+.cod.has-info { cursor: pointer; }
+.cod.has-info:hover, .cod.has-info:focus-visible { background: color-mix(in srgb, var(--c) 30%, var(--surface)); }
+#tip { max-width: 320px; border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent); }
+
+/* anatomia do código */
+.anat { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; font-family: var(--f-mono); font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 500; }
+.seg { padding: 2px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--rule); color: var(--ink); }
+.seg.eixo { --c: var(--amb); background: color-mix(in srgb, var(--c) 22%, var(--surface)); border-color: var(--c); }
+.anat .sep { color: var(--muted); }
+.anat .arrow { font-family: var(--f-body); font-size: 0.95rem; color: var(--ink-2); margin: 0 6px 0 12px; }
+.anat .cod { font-size: 1.1rem; padding: 2px 10px 2px 8px; }
+.anat-list { list-style: none; padding: 0; gap: 10px; }
+.anat-list li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.anat-list li > span:first-child { text-align: right; }
+.anat-list .k-name { font-family: var(--f-mono); font-weight: 500; color: var(--ink); }
+.eixo-key { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+@media (max-width: 520px) { .anat-list li { grid-template-columns: minmax(0, 1fr); gap: 2px; } .anat-list li > span:first-child { text-align: left; } }
+
+/* ---------- catálogo ---------- */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); padding-block: 12px; border-bottom: 1px solid var(--rule); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter { font: inherit; font-size: var(--s-1); cursor: pointer; padding: 6px 12px 6px 10px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; gap: 7px; }
+.filter[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.filter .n { font-family: var(--f-mono); font-size: 0.75rem; opacity: 0.75; }
+.search { flex: 1 1 220px; min-width: 0; font: inherit; font-size: var(--s-1); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); }
+.count { font-size: var(--s-1); color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px 14px; display: grid; gap: 12px; align-content: start; min-width: 0; scroll-margin-top: 90px; position: relative; }
+.card::before { content: ""; position: absolute; left: 0; top: 18px; width: 4px; height: 28px; background: var(--c); border-radius: 0 3px 3px 0; }
+.card.flash { box-shadow: 0 0 0 3px var(--accent); }
+.card-top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: var(--s-1); color: var(--muted); }
+.card-top .mono { color: var(--ink-2); }
+.ref-code { font-family: var(--f-mono); font-size: 0.78rem; padding: 1px 7px; border-radius: 5px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); }
+.card h3 { font-size: 1.22rem; font-stretch: 92%; font-weight: 700; }
+.q { font-size: 1rem; color: var(--ink); }
+.q::before { content: "Pergunta: "; font-weight: 700; color: var(--accent); }
+.lbl { font-size: 0.75rem; font-family: var(--f-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.formula { font-size: 0.92rem; color: var(--ink-2); }
+.vals { display: grid; gap: 6px; }
+.vrow { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 6.2rem; gap: 10px; align-items: center; font-size: 0.92rem; }
+.vrow .y { font-family: var(--f-mono); font-size: 0.8rem; color: var(--muted); }
+.vrow .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.vbar { position: relative; height: 12px; }
+.vbar .base { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--muted); }
+.vbar .fill { position: absolute; top: 0; height: 100%; background: var(--c); }
+.vbar .fill.pos { border-radius: 0 4px 4px 0; }
+.vbar .fill.neg { border-radius: 4px 0 0 4px; }
+.vnote { font-size: 0.78rem; color: var(--muted); }
+.cattab { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.cattab th, .cattab td { padding: 4px 6px; border-bottom: 1px solid var(--rule); text-align: right; font-variant-numeric: tabular-nums; }
+.cattab th:first-child, .cattab td:first-child { text-align: left; }
+.cattab th { font-weight: 700; color: var(--muted); font-size: 0.76rem; }
+.read { font-size: 0.95rem; color: var(--ink-2); border-left: 3px solid var(--rule); padding-left: 12px; }
+.read b { color: var(--ink); }
+details.more { border-top: 1px solid var(--rule); padding-top: 8px; }
+details.more summary { cursor: pointer; font-size: var(--s-1); color: var(--accent); font-weight: 700; list-style: none; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: "+ "; }
+details.more[open] summary::before { content: "− "; }
+.more-body { display: grid; gap: 8px; padding-top: 10px; font-size: 0.9rem; color: var(--ink-2); }
+.more-body p b { color: var(--ink); }
+/* lista recolhível por eixo */
+.lista { display: grid; gap: 32px; }
+.grupo { display: grid; gap: 6px; }
+.grupo-h { display: flex; align-items: baseline; gap: 10px; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 3px solid var(--c); font-size: 1.35rem; font-stretch: 85%; }
+.grupo-h .n { font-family: var(--f-mono); font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+.grupo-h small { font-family: var(--f-body); font-weight: 400; font-size: 0.85rem; color: var(--ink-2); }
+details.row { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; scroll-margin-top: 90px; min-width: 0; }
+details.row[open] { border-color: color-mix(in srgb, var(--c) 70%, var(--rule)); box-shadow: inset 4px 0 0 var(--c); }
+details.row.flash { box-shadow: 0 0 0 3px var(--accent); }
+details.row > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 6.4rem 6.2rem minmax(0, 1fr) auto 1.4rem; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 10px; }
+details.row > summary::-webkit-details-marker { display: none; }
+details.row > summary:hover { background: color-mix(in srgb, var(--c) 8%, var(--surface)); }
+.r-cod { justify-self: start; }
+.r-eixo, .r-nome { border-left: 1px solid var(--rule); padding-left: 12px; }
+.r-eixo { font-size: var(--s-1); color: var(--ink-2); }
+.r-nome { font-weight: 700; line-height: 1.35; }
+.r-val { font-size: 0.85rem; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.r-val b { color: var(--ink); }
+.chev { width: 1.4rem; height: 1.4rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--rule); font-family: var(--f-mono); color: var(--ink-2); font-size: 0.9rem; }
+.chev::before { content: "+"; }
+details.row[open] .chev::before { content: "−"; }
+.row-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px 32px; padding: 16px 20px 16px; border-top: 1px solid var(--rule); }
+.row-body .col { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.row-body .full { grid-column: 1 / -1; }
+@media (max-width: 760px) {
+  details.row > summary { grid-template-columns: auto minmax(0, 1fr) 1.4rem; gap: 10px; }
+  .r-eixo, .r-val { display: none; }
+  .row-body { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+}
+.list-tools { display: flex; gap: 8px; }
+.tool-btn { font: inherit; font-size: var(--s-1); cursor: pointer; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); }
+.tool-btn:hover { background: var(--accent-soft); }
+.empty { padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--rule); border-radius: 12px; }
+
+/* ---------- pendentes ---------- */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
+table.list { width: 100%; border-collapse: collapse; font-size: 0.94rem; min-width: 560px; }
+table.list th, table.list td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.list tr:last-child td { border-bottom: 0; }
+table.list th { font-family: var(--f-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; }
+table.list td:first-child { font-family: var(--f-mono); font-size: 0.85rem; white-space: nowrap; }
+table.list td.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- um passo além ---------- */
+.beyond-hero { background: var(--ink); color: var(--paper); border-radius: 16px; padding: clamp(22px, 4vw, 40px); display: grid; gap: 14px; }
+.beyond-hero .eyebrow { color: var(--paper); opacity: 0.7; }
+.beyond-hero h2 { color: var(--paper); font-size: clamp(2rem, 4.4vw, 3rem); font-stretch: 78%; }
+.beyond-hero p { color: var(--paper); opacity: 0.88; max-width: 64ch; }
+.themes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.themes a { color: var(--paper); border: 1px solid color-mix(in srgb, var(--paper) 40%, transparent); padding: 6px 14px; border-radius: 999px; text-decoration: none; font-size: var(--s-1); }
+.themes a:hover { background: color-mix(in srgb, var(--paper) 14%, transparent); }
+/* tema na cor do eixo: contorno, fundo leve e ponto */
+.themes a[class*="k-"] { display: inline-flex; align-items: center; gap: 8px; border-color: var(--c); background: color-mix(in srgb, var(--c) 22%, transparent); }
+.themes a[class*="k-"]::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
+.themes a[class*="k-"]:hover { background: color-mix(in srgb, var(--c) 40%, transparent); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: st; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.steps li { counter-increment: st; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 16px; padding: 16px 20px 16px 12px; border-bottom: 1px solid var(--rule); }
+.steps li:last-child { border-bottom: 0; }
+.steps li::before { content: counter(st); grid-row: 1 / 3; font-family: var(--f-display); font-size: 2rem; font-weight: 800; font-stretch: 75%; color: var(--accent); text-align: center; line-height: 1; padding-top: 2px; }
+.steps h4 { font-size: 1.08rem; }
+.steps p { color: var(--ink-2); font-size: 0.95rem; }
+.steps .ex { grid-column: 2; font-size: 0.9rem; color: var(--ink-2); background: var(--paper); border-radius: 8px; padding: 8px 12px; margin-top: 6px; }
+.steps .ex b { color: var(--ink); }
+.layers { display: grid; gap: 8px; }
+.layer { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px; }
+.layer .n { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; font-stretch: 75%; color: var(--accent); text-align: center; }
+.layer p { font-size: 0.93rem; color: var(--ink-2); }
+.layer p b { color: var(--ink); }
+.layer.off { border-style: dashed; }
+.layer.off .n { color: var(--muted); }
+.verdict { font-size: 0.78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; border: 1px solid currentColor; }
+.verdict.ok { color: var(--ok); } .verdict.no { color: var(--low); }
+
+.theme { display: grid; gap: 20px; padding-top: 28px; border-top: 3px solid var(--ink); scroll-margin-top: 24px; }
+.theme-head { display: grid; gap: 8px; }
+.theme-head .eyebrow { color: var(--accent); }
+.decree-quote { font-size: 1.05rem; color: var(--ink); border-left: 4px solid var(--amb); padding: 4px 0 4px 14px; max-width: 70ch; }
+.decree-quote.soc { border-left-color: var(--soc); }
+.decree-quote cite { display: block; font-style: normal; font-family: var(--f-mono); font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+.kpis { display: flex; flex-wrap: wrap; gap: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px; display: grid; gap: 2px; min-width: 0; flex: 1 1 180px; }
+.kpi b { font-family: var(--f-display); font-size: 1.6rem; font-weight: 700; font-stretch: 85%; }
+.kpi span { font-size: 0.85rem; color: var(--ink-2); }
+
+/* gráfico do funil */
+.chart { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; display: grid; gap: 14px; min-width: 0; }
+.chart-title { font-weight: 700; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--s-1); color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.sw { width: 14px; height: 10px; border-radius: 2px; background: var(--c); }
+.yr { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 6px 12px; align-items: center; }
+.yr .y { font-family: var(--f-mono); font-size: 0.82rem; color: var(--muted); grid-row: span 2; }
+.bar-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bar { height: 16px; border-radius: 0 4px 4px 0; background: var(--c); min-width: 2px; flex: none; cursor: default; }
+.bar:hover, .bar:focus-visible { filter: brightness(0.92); outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--c); }
+.bar-v { font-size: 0.85rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.bar-v em { font-style: normal; color: var(--muted); }
+.mult { font-family: var(--f-mono); font-size: 0.78rem; color: var(--accent); font-weight: 500; }
+.tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 0.82rem; padding: 8px 10px; border-radius: 8px; max-width: 260px; line-height: 1.4; box-shadow: 0 6px 20px rgb(0 0 0 / 0.18); }
+.tip b { font-variant-numeric: tabular-nums; }
+.chart details summary { cursor: pointer; font-size: var(--s-1); color: var(--accent); font-weight: 700; }
+.chart table { margin-top: 8px; }
+
+.proposals { display: grid; gap: 12px; }
+.prop { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; display: grid; gap: 8px; min-width: 0; }
+.prop-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.prop h4 { font-size: 1.08rem; }
+.prop h4 .mono { color: var(--muted); font-weight: 500; font-size: 0.8rem; margin-right: 6px; }
+.prop dl { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 0.92rem; }
+.prop dt { color: var(--muted); font-size: 0.8rem; font-family: var(--f-mono); text-transform: uppercase; letter-spacing: 0.04em; padding-top: 2px; }
+.prop dd { margin: 0; color: var(--ink-2); }
+.prop dd b { color: var(--ink); }
+@media (max-width: 520px) { .prop dl { grid-template-columns: minmax(0, 1fr); } .prop dt { padding-top: 6px; } }
+.viab { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+.viab::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.viab.alta { color: var(--ok); } .viab.media { color: var(--med); } .viab.baixa { color: var(--low); }
+.cols-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+ul.tight { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; color: var(--ink-2); font-size: 0.95rem; }
+ul.tight b { color: var(--ink); }
+.foot { font-size: var(--s-1); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 20px; display: grid; gap: 6px; max-width: 80ch; }
+</style>
+
+<div class="shell">
+  <nav class="toc" aria-label="Sumário">
+    <span class="eyebrow">Neste guia</span>
+    <a href="#comecar">Para começar</a>
+    <a href="#ler">Como ler um número</a>
+    <a href="#decreto">Do decreto ao indicador</a>
+    <a href="#catalogo">Os 67 indicadores</a>
+    <a href="#pendentes">O que ainda não medimos</a>
+    <a href="#alem">Um passo além</a>
+    <a href="#saber">Para saber mais</a>
+  </nav>
+
+  <main>
+    <header class="cover">
+      <span class="eyebrow">Projeto MGI/CEPAL · Poder Executivo Federal · 2023–2025</span>
+      <h1>Guia dos indicadores da <span>ENCP</span></h1>
+      <p class="lede" style="max-width:60ch">O que cada um dos 67 indicadores mede, como se calcula e como ler o resultado. No final, mostramos como construir indicadores novos para quatro temas que hoje são medidos de forma muito parcial.</p>
+      <div class="facts" aria-label="Números da base usada">
+        <div class="fact"><b class="num">67</b><span>indicadores oficiais</span></div>
+        <div class="fact"><b>4</b><span>eixos da estratégia</span></div>
+        <div class="fact"><b class="num">2,13 mi</b><span>itens de compra analisados</span></div>
+        <div class="fact"><b class="num">R$ 376,6 bi</b><span>homologados em 2023–2025</span></div>
+      </div>
+      <div class="axes-key" aria-label="Cores dos eixos">
+        <span class="chip k-eco"><i class="dot"></i>Econômico · 23</span>
+        <span class="chip k-soc"><i class="dot"></i>Social · 16</span>
+        <span class="chip k-amb"><i class="dot"></i>Ambiental · 12</span>
+        <span class="chip k-ges"><i class="dot"></i>Gestão · 16</span>
+      </div>
+    </header>
+
+    <!-- ============ PARA COMEÇAR ============ -->
+    <section id="comecar">
+      <div class="sec-head">
+        <span class="eyebrow">Parte 1</span>
+        <h2>Para começar</h2>
+      </div>
+      <div class="prose">
+        <p>A <strong>Estratégia Nacional de Compras Públicas (ENCP)</strong> usa o poder de compra do governo para alcançar objetivos de desenvolvimento: reduzir desigualdades regionais, abrir espaço para pequenos negócios, promover inclusão e contratar de forma sustentável e eficiente. Esses objetivos estão escritos no <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12771.htm" target="_blank" rel="noopener">art. 5º do Decreto nº 12.771/2025</a>.</p>
+        <p>Um <strong>indicador</strong> é um número que acompanha um desses objetivos ao longo do tempo. Ele responde a uma pergunta simples, por exemplo: “quanto do dinheiro gasto foi para microempresas?”. Sozinho, um número diz pouco. O que importa é a direção em que ele se move de um ano para outro e o que está por trás da mudança.</p>
+      </div>
+      <div class="rows-list">
+        <div class="panel">
+          <div class="rl-head"><span class="eyebrow">De onde vêm os dados</span>
+          <h4>BDNCP</h4></div>
+          <p>A Base de Dados Nacional de Contratações Públicas foi montada pelo projeto a partir dos dados abertos do Portal Nacional de Contratações Públicas (PNCP), que registra as compras feitas pela nova Lei de Licitações (Lei nº 14.133/2021). Cada linha é um <b>item</b> comprado: o que foi, quanto custou, quem venceu.</p>
+        </div>
+        <div class="panel">
+          <div class="rl-head"><span class="eyebrow">Qual o recorte</span>
+          <h4>Executivo Federal</h4></div>
+          <p>Os números cobrem só o Poder Executivo Federal. Muitos municípios ainda não registram suas compras no sistema, então um retrato nacional sairia distorcido. A soma de valores usa sempre o <b>valor homologado</b>, isto é, o valor final aprovado depois da disputa.</p>
+        </div>
+        <div class="panel">
+          <div class="rl-head"><span class="eyebrow">Quais anos</span>
+          <h4>2023, 2024 e 2025</h4></div>
+          <p>2023 tem menos registros, porque a nova lei só se tornou obrigatória no fim daquele ano. Os números de 2025 são <b>provisórios</b>: cerca de 11% dos itens ainda estavam “em andamento” quando a base foi fechada. Neste guia, 2025 aparece sempre com um asterisco.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMO LER ============ -->
+    <section id="ler">
+      <div class="sec-head">
+        <span class="eyebrow">Parte 2</span>
+        <h2>Como ler um número</h2>
+        <p class="lede">Quase todo indicador é uma divisão: uma parte sobre um todo. Saber qual é o todo (o denominador) é metade da leitura.</p>
+      </div>
+      <div class="panel" style="max-width:76ch">
+        <span class="eyebrow">Exemplo: E7, participação de microempresas</span>
+        <div class="fraction" role="img" aria-label="Valor homologado a microempresas dividido pelo valor homologado total, vezes 100">
+          <div class="top">valor homologado a <b>microempresas</b></div>
+          <div class="x">× 100</div>
+          <div class="bot">valor homologado <b>total</b></div>
+        </div>
+        <p>Em 2025, R$ 14,5 de cada R$ 100 homologados foram para microempresas: <b>14,5%</b>. Se o denominador fosse outro (por exemplo, só as compras de alimentos), o mesmo numerador daria outro número, com outro significado.</p>
+      </div>
+      <div class="grid-3">
+        <div class="panel">
+          <span class="eyebrow">Percentual</span>
+          <h4>A fatia de um todo</h4>
+          <div class="pctbar" aria-hidden="true"><i style="width:14.5%"></i></div>
+          <p>Vai de 0% a 100%. É a forma mais comum no guia. Atenção aos valores muito pequenos: 0,03% é três centésimos de 1%, não 3%.</p>
+        </div>
+        <div class="panel">
+          <span class="eyebrow">Quociente locacional (QL)</span>
+          <h4>Comparado com quem?</h4>
+          <div class="scale" aria-hidden="true"><div class="track"></div><div class="mark" style="left:50%"></div><div class="pin" style="left:66%"></div></div>
+          <div class="scale-lbl"><span>abaixo de 1: menos que a referência</span><span>acima de 1: mais</span></div>
+          <p>Compara as fornecedoras do governo com um grupo de referência (outras empresas do mesmo setor, ou a população). <b>1</b> é igualdade. 1,10 quer dizer 10% a mais que a referência.</p>
+        </div>
+        <div class="panel">
+          <span class="eyebrow">Índice HHI</span>
+          <h4>Concentração</h4>
+          <div class="scale" aria-hidden="true"><div class="track"></div><div class="pin" style="left:15%"></div></div>
+          <div class="scale-lbl"><span>0: bem distribuído</span><span>1: tudo num só lugar</span></div>
+          <p>Soma dos quadrados das fatias de cada região ou estado. Quanto mais perto de 1, mais o dinheiro se concentra em poucos lugares.</p>
+        </div>
+        <div class="panel">
+          <span class="eyebrow">Índice ponderado (E13)</span>
+          <h4>Média com pesos</h4>
+          <div class="scale" aria-hidden="true"><div class="track"></div><div class="pin" style="left:13%"></div></div>
+          <div class="scale-lbl"><span>0</span><span>4: tudo de alta tecnologia</span></div>
+          <p>Cada real comprado recebe o peso tecnológico do setor do fornecedor (de 1 a 4). Serviços e comércio pesam 0, por isso o resultado fica abaixo de 1.</p>
+        </div>
+        <div class="panel">
+          <span class="eyebrow">Dias (G1)</span>
+          <h4>Tempo</h4>
+          <p>Média de dias entre a publicação da licitação e o resultado. Aqui, <b>menor é melhor</b>, ao contrário da maioria dos indicadores.</p>
+        </div>
+        <div class="panel">
+          <span class="eyebrow">Variação negativa (E16)</span>
+          <h4>Pode ser menor que zero</h4>
+          <p>E16 compara o valor final com o valor estimado. −14% quer dizer que o governo pagou, em média, 14% menos do que tinha estimado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DECRETO ============ -->
+    <section id="decreto">
+      <div class="sec-head">
+        <span class="eyebrow">Parte 3</span>
+        <h2>Do decreto ao indicador</h2>
+        <p class="lede">Cada indicador está ligado a um objetivo (uma alínea) do art. 5º do Decreto nº 12.771/2025. Clique num código para ver a ficha.</p>
+      </div>
+      <div class="decree" id="decree"></div>
+      <div class="callout">
+        <span class="eyebrow">Como ler o código</span>
+        <div class="anat" role="img" aria-label="Código 040.A.001, que nos cálculos aparece como A1">
+          <span class="seg">040</span><span class="sep">.</span><span class="seg eixo">A</span><span class="sep">.</span><span class="seg">001</span>
+          <span class="arrow">nos cálculos:</span><span class="cod k-amb" data-fixo>A1</span>
+        </div>
+        <ul class="tight anat-list">
+          <li><span class="k-name">040</span><span><b>Posição na lista completa</b>, de 001 a 067. Este é o 40º indicador.</span></li>
+          <li><span class="k-name">A</span><span><b>Eixo da estratégia.</b> Cada eixo tem uma letra e uma cor, usadas em todo o guia:
+            <span class="eixo-key"><span class="cod k-eco" data-fixo>E · Econômico</span><span class="cod k-soc" data-fixo>S · Social</span><span class="cod k-amb" data-fixo>A · Ambiental</span><span class="cod k-ges" data-fixo>G · Gestão</span></span></span></li>
+          <li><span class="k-name">001</span><span><b>Ordem dentro do eixo.</b> É o 1º indicador ambiental.</span></li>
+          <li><span class="k-name">A1</span><span><b>Código de cálculo</b>, o nome do indicador nos scripts e nas planilhas técnicas. Quase sempre começa pela letra do eixo. As exceções são <span class="cod" data-c="G5">G5</span>, que pertence ao eixo Econômico, e <span class="cod" data-c="E16">E16</span>, que pertence ao eixo Gestão. A cor segue sempre o eixo oficial.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CATÁLOGO ============ -->
+    <section id="catalogo">
+      <div class="sec-head">
+        <span class="eyebrow">Parte 4</span>
+        <h2>Os 67 indicadores</h2>
+        <p class="lede">Organizados por eixo. Clique numa linha para abrir a ficha, com a pergunta que o indicador responde, como se calcula, os valores de 2023 a 2025 e uma dica de leitura.</p>
+      </div>
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="Filtrar por eixo"></div>
+        <input class="search" id="q" type="search" placeholder="Buscar: microempresa, solar, pregão, E7…" aria-label="Buscar indicador">
+        <div class="list-tools"><button type="button" class="tool-btn" id="abrir-todos">Abrir todas</button><button type="button" class="tool-btn" id="fechar-todos">Fechar todas</button></div>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="lista" id="cards"></div>
+    </section>
+
+    <!-- ============ PENDENTES ============ -->
+    <section id="pendentes">
+      <div class="sec-head">
+        <span class="eyebrow">Parte 5</span>
+        <h2>O que ainda não medimos</h2>
+        <p class="lede">Alguns indicadores foram aprovados nas etapas anteriores, mas ficaram fora dos 67 porque os dados necessários não estão no BDNCP ou a classificação ainda não existe.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="list">
+          <thead><tr><th>Código</th><th>Indicador</th><th>O que falta</th></tr></thead>
+          <tbody>
+            <tr><td>G7–G9</td><td>Número médio de licitantes (por modalidade, objeto e porte)</td><td>O PNCP registra quem venceu, não quantos disputaram. O dado está só nas plataformas de pregão.</td></tr>
+            <tr><td>G2</td><td>Intensidade financeira de soluções inovadoras</td><td>Identificar contratos de inovação exige ler o Diário Oficial da União.</td></tr>
+            <tr><td>E12</td><td>Dependência externa</td><td>Coeficientes de importação por setor (IBGE e Comex Stat).</td></tr>
+            <tr><td>E15</td><td>Compras de energia</td><td>Lista de códigos de catálogo de energia, ainda não preparada.</td></tr>
+            <tr><td>E20</td><td>Racionalização de bens móveis</td><td>A base não identifica bens recebidos por cessão ou transferência.</td></tr>
+            <tr><td>A13–A17</td><td>Energia de alta emissão e concentração carbônica</td><td>Classificação de itens e setores por intensidade de carbono.</td></tr>
+            <tr><td>S5</td><td>Compras junto a negócios de impacto</td><td>Cadastro de negócios de impacto (CADIMPACTO).</td></tr>
+            <tr><td>S10, S12</td><td>Publicações com menção a inclusão e a grupos tradicionais</td><td>Leitura do Diário Oficial da União. Parte disso foi aproximada pelo indicador 039.S.016, com busca no próprio PNCP.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ UM PASSO ALÉM ============ -->
+    <section id="alem">
+      <div class="beyond-hero">
+        <span class="eyebrow">Parte 6 · Um passo além</span>
+        <h2>Construindo novos indicadores</h2>
+        <p>O decreto pede contratações que priorizem <b>a regeneração do meio ambiente, a economia circular e a inovação em tecnologias limpas</b> (art. 5º, III, a) e que promovam <b>o trabalho decente</b> (art. 5º, II, c). Hoje esses temas são medidos por A4, A2, A1 e S14. Os três ambientais dão números minúsculos, entre 0,0002% e 0,05% do valor comprado. Esta parte mostra por que isso acontece e como ir além, com números exploratórios calculados na mesma base.</p>
+        <div class="themes">
+          <a href="#t-trabalho" class="k-soc">Trabalho decente</a>
+          <a href="#t-regeneracao" class="k-amb">Regeneração</a>
+          <a href="#t-circular" class="k-amb">Economia circular</a>
+          <a href="#t-limpas" class="k-amb">Tecnologias limpas</a>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="eyebrow">Atenção</span>
+        <p>Todos os números desta parte são <b>exploratórios, não oficiais</b>. Servem para mostrar o caminho e o tamanho do ganho. Os valores oficiais continuam sendo os das fichas da Parte 4.</p>
+      </div>
+
+      <div class="sec-head">
+        <h3>O método, em seis passos</h3>
+        <p class="lede">Vale para qualquer indicador novo. Usamos a economia circular como exemplo ao longo dos passos.</p>
+      </div>
+      <ol class="steps">
+        <li><h4>Fazer a pergunta</h4><p>Que decisão o número vai ajudar a tomar? Uma boa pergunta cabe numa linha e tem um “quanto” ou um “quantos”.</p>
+          <div class="ex"><b>Exemplo:</b> quanto do que o governo compra é reciclado, remanufaturado, reparado ou volta para a cadeia produtiva?</div></li>
+        <li><h4>Definir o que conta</h4><p>Escrever, sem ambiguidade, o que entra no numerador e o que entra no denominador.</p>
+          <div class="ex"><b>Exemplo:</b> entram papel reciclado, toner remanufaturado, recapagem de pneus, compostagem e coleta seletiva. Não entram incineração e aterro, que são gestão de resíduos, não circularidade.</div></li>
+        <li><h4>Achar a fonte</h4><p>Em que campo da base essa informação aparece, e para quantos registros ela está preenchida?</p>
+          <div class="ex"><b>Exemplo:</b> o código de catálogo (CATMAT/CATSER) está preenchido em cerca de 91% dos materiais, mas em só 6% dos serviços. Por isso o A2 oficial deixa quase todos os serviços de fora.</div></li>
+        <li><h4>Classificar os itens</h4><p>Criar regras que digam, item a item, se ele entra ou não: lista de códigos, palavras-chave, exclusões.</p>
+          <div class="ex"><b>Exemplo:</b> “reciclad”, “remanufatur”, “recapagem”, “compostagem”… mas não “não reciclável”, nem “curso de reciclagem de brigadistas”.</div></li>
+        <li><h4>Calcular</h4><p>Somar o valor homologado dos itens classificados, dividir pelo denominador e repetir para cada ano.</p>
+          <div class="ex"><b>Exemplo:</b> 0,031% (só código, oficial) passa a 0,043% em 2025 com descrição e objeto.</div></li>
+        <li><h4>Validar</h4><p>Conferir se o cálculo reproduz o indicador oficial e ler, uma a uma, amostras do que foi capturado. Esse é o passo que mais muda o resultado.</p>
+          <div class="ex"><b>Exemplo:</b> a primeira versão contava refil de insulina como economia circular, por causa da palavra “refil”. A revisão das amostras pegou o erro, e o termo saiu da lista.</div></li>
+      </ol>
+
+      <div class="sec-head">
+        <h3>Quatro peneiras, aplicadas em sequência</h3>
+        <p class="lede">Para os temas ambientais, cada camada pega itens que a anterior deixou passar. O resultado da camada 1 é exatamente o indicador oficial; o ganho das outras camadas é o que o indicador oficial não enxerga.</p>
+      </div>
+      <div class="layers">
+        <div class="layer"><span class="n">1</span><p><b>Código de catálogo.</b> O item tem um código CATMAT/CATSER da lista curada do tema. É o método dos indicadores oficiais A1, A2 e A4.</p><span class="verdict ok">oficial</span></div>
+        <div class="layer"><span class="n">2</span><p><b>+ Descrição do item.</b> Palavras-chave na descrição de qualquer item, com lista de exclusões. Pega materiais sem código e serviços descritos em texto.</p><span class="verdict ok">aprovada</span></div>
+        <div class="layer"><span class="n">3</span><p><b>+ Objeto da contratação.</b> Para itens de serviço, lê também o objeto do processo (“implantação de usina fotovoltaica…”), onde o serviço costuma estar explicado.</p><span class="verdict ok">aprovada</span></div>
+        <div class="layer off"><span class="n">4</span><p><b>+ Ramo do fornecedor.</b> Conta tudo o que foi comprado de empresas do ramo (por exemplo, recicladoras). A revisão mostrou que não funciona: recicladoras também vendem medalhas, papel higiênico e ferramentas.</p><span class="verdict no">descartada</span></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="list" style="min-width:520px">
+          <thead><tr><th>Revisão manual</th><th>Camadas 2 e 3</th><th>Camada 4 (fornecedor)</th></tr></thead>
+          <tbody>
+            <tr><td>Tecnologias limpas</td><td>cerca de 47 em 50 itens corretos</td><td>não se aplica</td></tr>
+            <tr><td>Economia circular</td><td>cerca de 9 em cada 10</td><td>cerca de 1 em cada 10</td></tr>
+            <tr><td>Regeneração</td><td>cerca de 27 em 28</td><td>cerca de metade</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="vnote" style="max-width:76ch">Revisão de 30 itens sorteados e dos 20 de maior valor por tema, entre os capturados só pelas camadas novas. Os falsos positivos encontrados foram retirados dos dicionários antes do cálculo final. Detalhes e amostras: <code>tasks/novos-indicadores/outputs/novos_indicadores_exploratorio.xlsx</code>.</p>
+
+      <!-- ===== TRABALHO DECENTE ===== -->
+      <article class="theme" id="t-trabalho">
+        <div class="theme-head">
+          <span class="eyebrow">Tema 1 · Eixo Social</span>
+          <h3>Trabalho decente</h3>
+        </div>
+        <p class="decree-quote soc">“promover a responsabilidade social e o trabalho decente nas contratações públicas”<cite>Decreto nº 12.771/2025, art. 5º, II, c</cite></p>
+        <div class="cols-2">
+          <div class="panel">
+            <span class="eyebrow">O que medimos hoje</span>
+            <h4>S14 · formalização nas maiores fornecedoras</h4>
+            <p>Compara a proporção de vínculos estáveis (CLT por prazo indeterminado e estatutários) nos 10% maiores fornecedores com a de empresas do mesmo setor que não vendem ao governo. Ficou em <b class="num">1,11</b>, <b class="num">1,11</b> e <b class="num">1,13*</b>: as grandes fornecedoras têm cerca de 11% a 13% mais emprego formal estável.</p>
+          </div>
+          <div class="panel">
+            <span class="eyebrow">Por que é pouco</span>
+            <h4>O PNCP não vê o trabalhador</h4>
+            <p>Salário, jornada, rotatividade e acidentes estão na RAIS e no eSocial, não na base de compras. As cláusulas trabalhistas da Lei nº 14.133 (reserva de vagas, art. 25, §9º; cota de pessoas com deficiência, art. 63, IV) ficam no edital, que também não está no BDNCP. Formalização é só uma das dimensões do trabalho decente.</p>
+          </div>
+        </div>
+        <h4>O que a base de compras já mostra</h4>
+        <div class="kpis" id="td-kpis"></div>
+        <p class="vnote" style="max-width:76ch">Serviços com dedicação exclusiva de mão de obra (limpeza, vigilância, apoio administrativo terceirizados) são onde o risco trabalhista se concentra. Identificados pela expressão “dedicação exclusiva de mão de obra” no objeto. Menções a egressos do sistema prisional, vítimas de violência ou trabalho escravo/infantil no objeto aparecem em poucas contratações por ano, quase sempre em projetos de pesquisa sobre o tema.</p>
+        <h4>Indicadores propostos</h4>
+        <div class="proposals" id="prop-trabalho"></div>
+      </article>
+
+      <!-- ===== REGENERAÇÃO ===== -->
+      <article class="theme" id="t-regeneracao">
+        <div class="theme-head">
+          <span class="eyebrow">Tema 2 · Eixo Ambiental</span>
+          <h3>Regeneração do meio ambiente</h3>
+        </div>
+        <p class="decree-quote">“promover contratações públicas sustentáveis que priorizem a regeneração do meio ambiente, a economia circular e a inovação em tecnologias limpas”<cite>Decreto nº 12.771/2025, art. 5º, III, a</cite></p>
+        <div class="cols-2">
+          <div class="panel">
+            <span class="eyebrow">O que medimos hoje</span>
+            <h4>A4 · contratações para regeneração ambiental</h4>
+            <p>Valor de itens com código de catálogo da lista de regeneração sobre o total: <b class="num">0,0002%</b>, <b class="num">0,003%</b> e <b class="num">0,029%*</b>.</p>
+          </div>
+          <div class="panel">
+            <span class="eyebrow">Por que é pouco</span>
+            <h4>Regeneração é serviço, e serviço quase não tem código</h4>
+            <p>A lista curada tem só 3 códigos, todos de serviço. Mas reflorestamento, recuperação de áreas degradadas e plantio de mudas nativas são contratados como “serviço de engenharia” ou “apoio técnico”, e o tema só aparece no texto do objeto.</p>
+          </div>
+        </div>
+        <div class="chart" data-tema="regeneracao"></div>
+        <h4>Indicadores propostos</h4>
+        <div class="proposals" id="prop-regeneracao"></div>
+      </article>
+
+      <!-- ===== ECONOMIA CIRCULAR ===== -->
+      <article class="theme" id="t-circular">
+        <div class="theme-head">
+          <span class="eyebrow">Tema 3 · Eixo Ambiental</span>
+          <h3>Economia circular</h3>
+        </div>
+        <p class="decree-quote">“promover contratações públicas sustentáveis que priorizem a regeneração do meio ambiente, a economia circular e a inovação em tecnologias limpas”<cite>Decreto nº 12.771/2025, art. 5º, III, a</cite></p>
+        <div class="cols-2">
+          <div class="panel">
+            <span class="eyebrow">O que medimos hoje</span>
+            <h4>A2 · itens de economia circular · A10 · conteúdo reciclado</h4>
+            <p>A2 dá <b class="num">0,052%</b>, <b class="num">0,033%</b> e <b class="num">0,031%*</b> do total. A10 mostra que, dentro desse conjunto, a fatia de produtos com conteúdo reciclado subiu de 6,8% para 18,9%.</p>
+          </div>
+          <div class="panel">
+            <span class="eyebrow">Por que é pouco</span>
+            <h4>O ganho existe, mas é modesto</h4>
+            <p>Aqui a lista curada já cobre bem os materiais (294 códigos). O texto acrescenta sobretudo serviços: recapagem de pneus, peças recondicionadas em manutenção, coleta seletiva e centrais de compostagem. Mesmo assim, o total continua abaixo de 0,05%. O limite está mais na prática de compra do que na medição.</p>
+          </div>
+        </div>
+        <div class="chart" data-tema="economia_circular"></div>
+        <h4>Indicadores propostos</h4>
+        <div class="proposals" id="prop-circular"></div>
+      </article>
+
+      <!-- ===== TECNOLOGIAS LIMPAS ===== -->
+      <article class="theme" id="t-limpas">
+        <div class="theme-head">
+          <span class="eyebrow">Tema 4 · Eixo Ambiental</span>
+          <h3>Inovação em tecnologias limpas</h3>
+        </div>
+        <p class="decree-quote">“promover contratações públicas sustentáveis que priorizem a regeneração do meio ambiente, a economia circular e a inovação em tecnologias limpas”<cite>Decreto nº 12.771/2025, art. 5º, III, a</cite></p>
+        <div class="cols-2">
+          <div class="panel">
+            <span class="eyebrow">O que medimos hoje</span>
+            <h4>A1 · tecnologias limpas</h4>
+            <p>Valor de itens com código da lista de tecnologias limpas sobre o total: <b class="num">0,020%</b>, <b class="num">0,025%</b> e <b class="num">0,025%*</b>.</p>
+          </div>
+          <div class="panel">
+            <span class="eyebrow">Por que é pouco</span>
+            <h4>As usinas solares estão nos serviços de engenharia</h4>
+            <p>O governo compra muitas usinas fotovoltaicas, mas como “obra” ou “serviço de engenharia”, sem código de painel solar. A descrição e o objeto revelam esse volume: em 2025, só os serviços cujo objeto fala de energia solar somam cerca de R$ 120 milhões.</p>
+          </div>
+        </div>
+        <div class="chart" data-tema="tecnologias_limpas"></div>
+        <h4>Indicadores propostos</h4>
+        <div class="proposals" id="prop-limpas"></div>
+      </article>
+
+      <div class="callout">
+        <span class="eyebrow">Próximos passos sugeridos</span>
+        <ul class="tight">
+          <li><b>Curadoria temática dos dicionários</b> com as áreas responsáveis por clima, resíduos e trabalho. Os termos usados aqui foram calibrados na própria base, sem revisão de especialistas.</li>
+          <li><b>Estender a camada 3 a materiais:</b> insumos comprados “para o Plano de Recuperação de Áreas Degradadas” só aparecem no objeto.</li>
+          <li><b>Adotar as camadas 2 e 3 no cálculo oficial</b> de A1, A2 e A4, publicando lado a lado o valor só por código, para manter a série comparável.</li>
+          <li><b>Ligar a base de compras à RAIS e ao Cadastro de Empregadores</b> pelo CNPJ para os indicadores de trabalho decente. A RAIS identificada já é usada nos indicadores sociais do projeto.</li>
+          <li><b>Incluir o texto dos editais</b> (termo de referência) na base, para medir cláusulas trabalhistas e critérios de sustentabilidade exigidos, e não só o que foi comprado.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SABER MAIS ============ -->
+    <section id="saber">
+      <div class="sec-head">
+        <span class="eyebrow">Parte 7</span>
+        <h2>Para saber mais</h2>
+        <p class="lede">Documentos do repositório do projeto, para quem quiser ir aos detalhes.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="list">
+          <thead><tr><th>Arquivo</th><th>O que tem</th></tr></thead>
+          <tbody>
+            <tr><td>Base_Final_67_Indicadores_ENCP.xlsx</td><td>Fichas oficiais dos 67 indicadores, com os valores usados neste guia.</td></tr>
+            <tr><td>metodologia_indicadores_BDNCP.md</td><td>Metodologia completa de cada indicador calculado com a base de compras.</td></tr>
+            <tr><td>metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md</td><td>Metodologia dos quocientes locacionais sociais, que cruzam compras e RAIS.</td></tr>
+            <tr><td>nota_sql_indicadores.md</td><td>A consulta SQL de cada indicador e as retificações (errata).</td></tr>
+            <tr><td>GUIA_PIPELINE_BDNCP.md</td><td>Como a base foi construída, do download ao tratamento de duplicatas.</td></tr>
+            <tr><td>R/10_exploracao_novos_indicadores.R</td><td>O cálculo exploratório da Parte 6, com dicionários e amostras de revisão.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="foot">
+        <p>Projeto MGI/CEPAL. Universo: Poder Executivo Federal, 2023–2025, a partir da BDNCP. * 2025 provisório.</p>
+        <p>Valores oficiais: Base_Final_67_Indicadores_ENCP.xlsx. Valores da Parte 6: exploratórios, calculados em outubro de 2026.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const IND = [{"Codigo_Final":"001.E.001","Codigo_Referencia":"E1","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, b","Excerto_Literal_Decreto":"promover a redução de desigualdades regionais e a desconcentração de renda","Nome_Indicador":"Quociente locacional de fornecedores por hierarquia urbana (REGIC)","Objetivo_Indicador":"Avaliar a distribuição relativa dos fornecedores vencedores entre as categorias da hierarquia urbana REGIC, tomando a população como referência.","Unidade_Medida":"Quociente locacional","Formula_Calculo":"[(fornecedores vencedores da categoria REGIC / total de fornecedores vencedores) / (população da categoria REGIC / população total)]","Interpretacao":"Valor superior a 1 indica sobrerrepresentação relativa no grupo analisado; valor inferior a 1 indica sub-representação; 1 indica equivalência ao mercado ou à referência.","Valor_2023":"Metrópole: 1,5823; Capital Regional: 1,1896; Centro Sub-regional: 0,8255; Centro de Zona: 0,4362; Centro Local: 0,2378","Valor_2024":"Metrópole: 1,5049; Capital Regional: 1,2541; Centro Sub-regional: 0,8832; Centro de Zona: 0,4466; Centro Local: 0,2384","Valor_2025":"Metrópole: 1,4903; Capital Regional: 1,2657; Centro Sub-regional: 0,8738; Centro de Zona: 0,4578; Centro Local: 0,2513","Observacao":"Recorte dos resultados: Poder Executivo federal. As cinco categorias REGIC são resultados de um único indicador e devem permanecer na mesma ficha.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"IBGE"},{"Codigo_Final":"002.E.002","Codigo_Referencia":"E2","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, b","Excerto_Literal_Decreto":"promover a redução de desigualdades regionais e a desconcentração de renda","Nome_Indicador":"Quociente locacional do valor médio por fornecedor por hierarquia urbana (REGIC)","Objetivo_Indicador":"Comparar o valor homologado médio por fornecedor em cada categoria REGIC com a média nacional.","Unidade_Medida":"Quociente locacional","Formula_Calculo":"[(valor homologado da categoria REGIC / fornecedores da categoria) / (valor homologado total / total de fornecedores)]","Interpretacao":"Valor superior a 1 indica sobrerrepresentação relativa no grupo analisado; valor inferior a 1 indica sub-representação; 1 indica equivalência ao mercado ou à referência.","Valor_2023":"Metrópole: 1,3630; Capital Regional: 0,7406; Centro Sub-regional: 0,4753; Centro de Zona: 0,1015; Centro Local: 0,1532","Valor_2024":"Metrópole: 1,3389; Capital Regional: 0,7241; Centro Sub-regional: 0,6015; Centro de Zona: 0,3120; Centro Local: 0,3599","Valor_2025":"Metrópole: 1,3951; Capital Regional: 0,5238; Centro Sub-regional: 0,6381; Centro de Zona: 0,3150; Centro Local: 0,7627","Observacao":"Recorte dos resultados: Poder Executivo federal. As cinco categorias REGIC são resultados de um único indicador e devem permanecer na mesma ficha.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"IBGE"},{"Codigo_Final":"003.E.003","Codigo_Referencia":"E3","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, b","Excerto_Literal_Decreto":"promover a redução de desigualdades regionais e a desconcentração de renda","Nome_Indicador":"Participação de fornecedores sediados no Norte e Nordeste","Objetivo_Indicador":"Mensurar a participação de fornecedores sediados no Norte e Nordeste no valor homologado total.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado a fornecedores sediados no Norte e Nordeste / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"8.2748144065887903","Valor_2024":"16.362466497497302","Valor_2025":"17.0677866042608","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"004.E.004","Codigo_Referencia":"E4","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, b","Excerto_Literal_Decreto":"promover a redução de desigualdades regionais e a desconcentração de renda","Nome_Indicador":"Participação de fornecedores sediados no Sudeste","Objetivo_Indicador":"Mensurar a participação de fornecedores sediados no Sudeste no valor homologado total.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado a fornecedores sediados no Sudeste / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"54.3751225359484","Valor_2024":"45.791532579180704","Valor_2025":"48.6891641901423","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"005.E.005","Codigo_Referencia":"E5","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, b","Excerto_Literal_Decreto":"promover a redução de desigualdades regionais e a desconcentração de renda","Nome_Indicador":"Índice de concentração geográfica (HHI) por UF do fornecedor","Objetivo_Indicador":"Mensurar a concentração territorial do valor homologado entre as unidades da Federação.","Unidade_Medida":"Índice HHI (0 a 1)","Formula_Calculo":"Σᵢ (valor homologado a fornecedores da UF i / valor homologado total)²","Interpretacao":"Valores mais elevados indicam maior concentração; valores mais baixos indicam maior dispersão. A comparação exige manter a mesma escala e o mesmo conjunto de categorias.","Valor_2023":"0.14938464963401499","Valor_2024":"0.10307706182432599","Valor_2025":"0.114990604120977","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"006.E.006","Codigo_Referencia":"E6","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, c","Excerto_Literal_Decreto":"ampliar o acesso de microempreendedores individuais, microempresas, empresas de pequeno porte, negócios locais e negócios de impacto às contratações públicas","Nome_Indicador":"Participação de fornecedores classificados como Empresário Individual (proxy de MEI)","Objetivo_Indicador":"Mensurar a participação de fornecedores classificados como Empresário Individual no valor homologado, registrando essa natureza jurídica como proxy de MEI.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado a fornecedores de natureza jurídica Empresário Individual / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"0.48414421844810401","Valor_2024":"0.67572978146622797","Valor_2025":"0.67760497864539104","Observacao":"Recorte dos resultados: Poder Executivo federal. A natureza jurídica “Empresário Individual” é usada como proxy; ela não identifica MEI de forma perfeita.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"007.E.007","Codigo_Referencia":"E7","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, c","Excerto_Literal_Decreto":"ampliar o acesso de microempreendedores individuais, microempresas, empresas de pequeno porte, negócios locais e negócios de impacto às contratações públicas","Nome_Indicador":"Participação de microempresas","Objetivo_Indicador":"Mensurar a participação das microempresas no valor homologado total.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado a microempresas / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"8.2022432329450208","Valor_2024":"14.3849489869549","Valor_2025":"14.545710220606299","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"008.E.008","Codigo_Referencia":"E8","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, c","Excerto_Literal_Decreto":"ampliar o acesso de microempreendedores individuais, microempresas, empresas de pequeno porte, negócios locais e negócios de impacto às contratações públicas","Nome_Indicador":"Participação de empresas de pequeno porte","Objetivo_Indicador":"Mensurar a participação das empresas de pequeno porte no valor homologado total.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado a empresas de pequeno porte / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"0.45067170161252901","Valor_2024":"0.117549378780125","Valor_2025":"6.3912468456193305E-2","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"009.E.009","Codigo_Referencia":"E9","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, c","Excerto_Literal_Decreto":"ampliar o acesso de microempreendedores individuais, microempresas, empresas de pequeno porte, negócios locais e negócios de impacto às contratações públicas","Nome_Indicador":"Participação de micro e pequenas empresas nas contratações não exclusivas","Objetivo_Indicador":"Avaliar a presença competitiva de micro e pequenas empresas nas contratações não exclusivas.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado a ME/EPP em contratações não exclusivas / valor homologado total das contratações não exclusivas] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"7.5278678093970104","Valor_2024":"13.067407213412499","Valor_2025":"13.189809555891101","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"010.E.010","Codigo_Referencia":"E10","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, c","Excerto_Literal_Decreto":"ampliar o acesso de microempreendedores individuais, microempresas, empresas de pequeno porte, negócios locais e negócios de impacto às contratações públicas","Nome_Indicador":"Participação de fornecedores classificados como “Demais”","Objetivo_Indicador":"Mensurar a participação dos fornecedores classificados pelo BDNCP como “Demais” no valor homologado total.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado a fornecedores classificados como “Demais” / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"91.182454213023604","Valor_2024":"78.327346517052604","Valor_2025":"80.845585029560894","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"011.E.011","Codigo_Referencia":"E11","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, a","Excerto_Literal_Decreto":"incentivar a realização de investimentos estratégicos para a soberania produtiva e tecnológica, o desenvolvimento tecnológico, o adensamento produtivo e a geração de emprego e renda","Nome_Indicador":"Participação das contratações com margem de preferência","Objetivo_Indicador":"Mensurar a utilização efetiva da margem de preferência no valor homologado total.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado com aplicação formal de margem de preferência / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"0","Valor_2024":"1.32480524821829E-5","Valor_2025":"2.1238791058437099E-2","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"012.E.012","Codigo_Referencia":"E13","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, a","Excerto_Literal_Decreto":"incentivar a realização de investimentos estratégicos para a soberania produtiva e tecnológica, o desenvolvimento tecnológico, o adensamento produtivo e a geração de emprego e renda","Nome_Indicador":"Índice de intensidade tecnológica das compras públicas","Objetivo_Indicador":"Mensurar a intensidade tecnológica média das compras públicas, segundo a classificação tecnológica das atividades econômicas dos fornecedores.","Unidade_Medida":"Índice ponderado","Formula_Calculo":"Σ(valor homologado × peso de intensidade tecnológica da CNAE) / Σ(valor homologado com CNAE classificada)","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"0.6522","Valor_2024":"0.44330000000000003","Valor_2025":"0.52180000000000004","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"IBGE"},{"Codigo_Final":"013.E.013","Codigo_Referencia":"E14","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, a","Excerto_Literal_Decreto":"incentivar a realização de investimentos estratégicos para a soberania produtiva e tecnológica, o desenvolvimento tecnológico, o adensamento produtivo e a geração de emprego e renda","Nome_Indicador":"Participação das compras de defesa","Objetivo_Indicador":"Mensurar a participação das compras de defesa no valor homologado total.","Unidade_Medida":"Percentual (%)","Formula_Calculo":"[valor homologado de itens correspondentes ao catálogo de defesa / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"7.5285424629777603E-3","Valor_2024":"4.5090310362270999E-2","Valor_2025":"4.1787964114304701E-2","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"014.E.014","Codigo_Referencia":"E17","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, a","Excerto_Literal_Decreto":"incentivar a realização de investimentos estratégicos para a soberania produtiva e tecnológica, o desenvolvimento tecnológico, o adensamento produtivo e a geração de emprego e renda","Nome_Indicador":"Participação das PDPs nas compras do Ministério da Saúde","Objetivo_Indicador":"Mensurar o peso das Parcerias para o Desenvolvimento Produtivo na demanda pública do Ministério da Saúde.","Unidade_Medida":"Percentual (%)","Formula_Calculo":"[valor homologado de itens associados a PDPs vigentes / valor homologado pelo Ministério da Saúde] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"29.1344354738535","Valor_2024":"17.713393443553699","Valor_2025":"14.426216831947601","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"015.E.015","Codigo_Referencia":"E18","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, a","Excerto_Literal_Decreto":"incentivar a realização de investimentos estratégicos para a soberania produtiva e tecnológica, o desenvolvimento tecnológico, o adensamento produtivo e a geração de emprego e renda","Nome_Indicador":"Participação das PDPs em estágio avançado de internalização","Objetivo_Indicador":"Mensurar o grau de internalização produtiva das PDPs por meio da participação da Fase IV.","Unidade_Medida":"Percentual (%)","Formula_Calculo":"[valor homologado de PDPs em Fase IV / valor homologado total de PDPs vigentes] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"21.817378610154801","Valor_2024":"14.064175740584099","Valor_2025":"7.2379203887336097","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"016.E.016","Codigo_Referencia":"E19","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, a","Excerto_Literal_Decreto":"incentivar a realização de investimentos estratégicos para a soberania produtiva e tecnológica, o desenvolvimento tecnológico, o adensamento produtivo e a geração de emprego e renda","Nome_Indicador":"Participação dos itens com margem de preferência entre os itens elegíveis","Objetivo_Indicador":"Mensurar a aplicação de margem de preferência apenas no universo de itens elegíveis.","Unidade_Medida":"Percentual (%)","Formula_Calculo":"[valor homologado com aplicação de margem / valor homologado dos NCMs elegíveis] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"","Valor_2024":"","Valor_2025":"2.6534649854488598E-2","Observacao":"A primeira lista de produtos elegíveis, definida pela Resolução SEGES-CICS/MGI nº 1/2024, entrou em vigor em setembro de 2024; por isso, reporta-se apenas 2025.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"017.E.017","Codigo_Referencia":"E21","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, a","Excerto_Literal_Decreto":"incentivar a realização de investimentos estratégicos para a soberania produtiva e tecnológica, o desenvolvimento tecnológico, o adensamento produtivo e a geração de emprego e renda","Nome_Indicador":"Participação dos cinco maiores fornecedores (CR5)","Objetivo_Indicador":"Mensurar a concentração do valor homologado nos cinco maiores fornecedores.","Unidade_Medida":"Percentual (%)","Formula_Calculo":"[valor homologado aos cinco maiores fornecedores / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"36.048268207931301","Valor_2024":"12.070957403292701","Valor_2025":"11.661402696654299","Observacao":"Recorte dos resultados: Poder Executivo federal. Proposto na linha 16 do eixo econômico do Produto 2 e calculado posteriormente.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"018.E.018","Codigo_Referencia":"E22","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, b","Excerto_Literal_Decreto":"promover a redução de desigualdades regionais e a desconcentração de renda","Nome_Indicador":"Índice de concentração geográfica (HHI) por macrorregião do fornecedor","Objetivo_Indicador":"Mensurar a concentração do valor homologado entre as macrorregiões de sede dos fornecedores.","Unidade_Medida":"Índice HHI (0 a 1)","Formula_Calculo":"Σᵣ (valor homologado a fornecedores da região r / valor homologado total)²; inclui “Sem UF” como categoria","Interpretacao":"Valores mais elevados indicam maior concentração; valores mais baixos indicam maior dispersão. A comparação exige manter a mesma escala e o mesmo conjunto de categorias.","Valor_2023":"0.35840062857690502","Valor_2024":"0.27522294905811601","Valor_2025":"0.29892860416969103","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"019.E.019","Codigo_Referencia":"E23","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, b","Excerto_Literal_Decreto":"promover a redução de desigualdades regionais e a desconcentração de renda","Nome_Indicador":"Participação de fornecedores sediados no Sul","Objetivo_Indicador":"Mensurar a participação de fornecedores sediados no Sul no valor homologado total.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado a fornecedores sediados no Sul / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"8.3663685253790696","Valor_2024":"9.9989734651045001","Valor_2025":"9.9494811415446094","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"020.E.020","Codigo_Referencia":"E24","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, b","Excerto_Literal_Decreto":"promover a redução de desigualdades regionais e a desconcentração de renda","Nome_Indicador":"Participação de fornecedores sediados no Centro-Oeste","Objetivo_Indicador":"Mensurar a participação de fornecedores sediados no Centro-Oeste no valor homologado total.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado a fornecedores sediados no Centro-Oeste / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"21.4252901260367","Valor_2024":"16.799503755451202","Valor_2025":"17.627196150483702","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"021.E.021","Codigo_Referencia":"E25","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, b","Excerto_Literal_Decreto":"promover a redução de desigualdades regionais e a desconcentração de renda","Nome_Indicador":"Participação das quatro principais UFs dos fornecedores (CR4)","Objetivo_Indicador":"Mensurar a parcela do valor homologado concentrada nas quatro UFs de fornecedores mais representativas.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado às quatro UFs mais representativas / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"70.594379473351097","Valor_2024":"54.753580850150797","Valor_2025":"59.761943826337301","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"022.E.022","Codigo_Referencia":"E26","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, c","Excerto_Literal_Decreto":"ampliar o acesso de microempreendedores individuais, microempresas, empresas de pequeno porte, negócios locais e negócios de impacto às contratações públicas","Nome_Indicador":"Participação de pessoas físicas","Objetivo_Indicador":"Mensurar a participação das pessoas físicas no valor homologado total.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado a pessoas físicas / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"1.4055915921073401","Valor_2024":"0.33865990859601203","Valor_2025":"0.813222070611198","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"023.E.023","Codigo_Referencia":"G5","Eixo":"Eixo Econômico","Dispositivo_Decreto":"Art. 5º, I, a","Excerto_Literal_Decreto":"incentivar a realização de investimentos estratégicos para a soberania produtiva e tecnológica, o desenvolvimento tecnológico, o adensamento produtivo e a geração de emprego e renda","Nome_Indicador":"Participação de editais com previsão de margem de preferência","Objetivo_Indicador":"Mensurar o grau de incorporação do instrumento de margem de preferência no desenho das contratações públicas","Unidade_Medida":"Percentual","Formula_Calculo":"[contratações com previsão de margem normal ou adicional / contratações analisadas] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"0","Valor_2024":"0.141041088725119","Valor_2025":"1.0904822494220501","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"024.S.001","Codigo_Referencia":"P_familiar_indig_quil_ass","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, b","Excerto_Literal_Decreto":"promover a adoção de práticas de equidade e inclusão nas contratações públicas, com vistas a ampliar a representatividade racial, de gênero e social da base de fornecedores","Nome_Indicador":"Participação de fornecedores da agricultura familiar, indígenas, quilombolas e assentados nas compras de alimentos","Objetivo_Indicador":"Mensurar a participação de fornecedores da agricultura familiar, indígenas, quilombolas e assentados no valor homologado das compras de alimentos.","Unidade_Medida":"Percentual (%)","Formula_Calculo":"[contratações de alimentos com fornecedores identificados como agricultura familiar, indígenas, quilombolas ou assentados / contratações de alimentos] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"7.7456647398843899","Valor_2024":"4.8735632183908004","Valor_2025":"6.78219940094138","Observacao":"Recorte dos resultados: Poder Executivo federal. Resultado adicional calculado; confirmar sobreposição com S15.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"CATMAT"},{"Codigo_Final":"025.S.002","Codigo_Referencia":"S1","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, a","Excerto_Literal_Decreto":"incentivar a economia de impacto e promover a inovação social","Nome_Indicador":"Participação de organizações da sociedade civil","Objetivo_Indicador":"Mensurar a capacidade do governo de incentivar negócios com modelos de governança voltados à economia de impacto e à inovação social.","Unidade_Medida":"Percentual (%)","Formula_Calculo":"[valor homologado a organizações da sociedade civil / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"16.831970857183101","Valor_2024":"7.50861951580554","Valor_2025":"7.0265581252224001","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"026.S.003","Codigo_Referencia":"S2","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, a","Excerto_Literal_Decreto":"incentivar a economia de impacto e promover a inovação social","Nome_Indicador":"Participação de cooperativas","Objetivo_Indicador":"Mensurar a capacidade do governo de incentivar negócios com modelos de governança cooperativa, economia de impacto e inovação social.","Unidade_Medida":"Percentual (%)","Formula_Calculo":"[valor homologado a cooperativas / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"0.45096602561157101","Valor_2024":"0.42166867372906602","Valor_2025":"1.1099448992745899","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"027.S.004","Codigo_Referencia":"S4","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, b","Excerto_Literal_Decreto":"promover a adoção de práticas de equidade e inclusão nas contratações públicas, com vistas a ampliar a representatividade racial, de gênero e social da base de fornecedores","Nome_Indicador":"Índice relativo de participação feminina na força de trabalho dos fornecedores","Objetivo_Indicador":"Mensurar se as empresas fornecedoras do Estado empregam proporcionalmente mais, menos ou o mesmo volume relativo de mulheres do que as demais empresas do mesmo mercado de referência. Se o QL for maior que 1, a participação feminina é relativamente maior entre fornecedoras; se for igual a 1, é semelhante; se for menor que 1, é relativamente menor.","Unidade_Medida":"Quociente locacional","Formula_Calculo":"[(mulheres / vínculos nas empresas fornecedoras) / (mulheres / vínculos no mercado de referência)]","Interpretacao":"Valor superior a 1 indica sobrerrepresentação relativa no grupo analisado; valor inferior a 1 indica sub-representação; 1 indica equivalência ao mercado ou à referência.","Valor_2023":"1.0822710270176099","Valor_2024":"1.07592214393858","Valor_2025":"1.0715511913770199","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"RAIS"},{"Codigo_Final":"028.S.005","Codigo_Referencia":"S6","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, b","Excerto_Literal_Decreto":"promover a adoção de práticas de equidade e inclusão nas contratações públicas, com vistas a ampliar a representatividade racial, de gênero e social da base de fornecedores","Nome_Indicador":"Índice relativo de representatividade feminina na direção das empresas fornecedoras","Objetivo_Indicador":"Mensurar se as empresas contratadas pelo Estado têm maior, menor ou igual representatividade feminina nos cargos de direção em comparação com as demais empresas do mesmo mercado de referência. Se o QL for maior que 1, a liderança feminina é relativamente maior entre empresas contratadas; se for igual a 1, é semelhante; se for menor que 1, é relativamente menor.","Unidade_Medida":"Quociente locacional","Formula_Calculo":"[(mulheres em cargos de direção / cargos de direção nas fornecedoras) / mesma razão no mercado de referência]","Interpretacao":"Valor superior a 1 indica sobrerrepresentação relativa no grupo analisado; valor inferior a 1 indica sub-representação; 1 indica equivalência ao mercado ou à referência.","Valor_2023":"1.0840932912702399","Valor_2024":"1.09243742830192","Valor_2025":"0.99226117294607696","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"RAIS"},{"Codigo_Final":"029.S.006","Codigo_Referencia":"S7","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, b","Excerto_Literal_Decreto":"promover a adoção de práticas de equidade e inclusão nas contratações públicas, com vistas a ampliar a representatividade racial, de gênero e social da base de fornecedores","Nome_Indicador":"Índice relativo de participação de pessoas negras na força de trabalho dos fornecedores","Objetivo_Indicador":"Mensurar se as empresas fornecedoras do Estado empregam proporcionalmente mais, menos ou o mesmo volume relativo de pessoas negras do que as demais empresas do mesmo mercado de referência. Se o QL for maior que 1, a inclusão racial é relativamente maior entre fornecedoras; se for igual a 1, é semelhante; se for menor que 1, é relativamente menor.","Unidade_Medida":"Quociente locacional","Formula_Calculo":"[(pessoas negras / vínculos com raça declarada nas fornecedoras) / mesma razão no mercado de referência]","Interpretacao":"Valor superior a 1 indica sobrerrepresentação relativa no grupo analisado; valor inferior a 1 indica sub-representação; 1 indica equivalência ao mercado ou à referência.","Valor_2023":"0.94493100990158996","Valor_2024":"0.96094412040446398","Valor_2025":"0.99293777719267795","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"RAIS"},{"Codigo_Final":"030.S.007","Codigo_Referencia":"S8","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, b","Excerto_Literal_Decreto":"promover a adoção de práticas de equidade e inclusão nas contratações públicas, com vistas a ampliar a representatividade racial, de gênero e social da base de fornecedores","Nome_Indicador":"Índice relativo de igualdade salarial racial entre fornecedores","Objetivo_Indicador":"Mensurar se as empresas fornecedoras do Estado apresentam igualdade salarial racial maior, menor ou semelhante à observada no mercado de referência. Se o QL for maior que 1, os fornecedores do Estado estão relativamente mais próximos da igualdade salarial racial; se for igual a 1, têm padrão semelhante; se for menor que 1, têm padrão inferior ao do mercado de referência.","Unidade_Medida":"Quociente locacional","Formula_Calculo":"[(remuneração média de pessoas negras / brancas nas fornecedoras) / mesma razão no mercado de referência]","Interpretacao":"Valor superior a 1 indica sobrerrepresentação relativa no grupo analisado; valor inferior a 1 indica sub-representação; 1 indica equivalência ao mercado ou à referência.","Valor_2023":"0.82034664351210995","Valor_2024":"0.802192866059527","Valor_2025":"0.82261702653742197","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"RAIS"},{"Codigo_Final":"031.S.008","Codigo_Referencia":"S9","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, b","Excerto_Literal_Decreto":"promover a adoção de práticas de equidade e inclusão nas contratações públicas, com vistas a ampliar a representatividade racial, de gênero e social da base de fornecedores","Nome_Indicador":"Índice relativo de representatividade negra em cargos de chefia dos fornecedores","Objetivo_Indicador":"Mensurar se as empresas fornecedoras do Estado apresentam maior, menor ou igual representatividade de pessoas negras em cargos de chefia em comparação com as demais empresas do mesmo mercado de referência. Se o QL for maior que 1, a representatividade negra em chefia é relativamente maior entre fornecedoras; se for igual a 1, é semelhante; se for menor que 1, é relativamente menor.","Unidade_Medida":"Quociente locacional","Formula_Calculo":"[(pessoas negras em cargos de chefia / chefias com raça declarada nas fornecedoras) / mesma razão no mercado de referência]","Interpretacao":"Valor superior a 1 indica sobrerrepresentação relativa no grupo analisado; valor inferior a 1 indica sub-representação; 1 indica equivalência ao mercado ou à referência.","Valor_2023":"0.71279779622463402","Valor_2024":"0.70506452656549001","Valor_2025":"0.79812346690740898","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"RAIS; IBGE"},{"Codigo_Final":"032.S.009","Codigo_Referencia":"S11","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, b","Excerto_Literal_Decreto":"promover a adoção de práticas de equidade e inclusão nas contratações públicas, com vistas a ampliar a representatividade racial, de gênero e social da base de fornecedores","Nome_Indicador":"Participação da agricultura familiar","Objetivo_Indicador":"Mensurar a participação da agricultura familiar no valor homologado total.","Unidade_Medida":"Percentual (%)","Formula_Calculo":"[valor homologado com amparo legal da agricultura familiar / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"1.57116411880636E-3","Valor_2024":"5.8979459400951097E-2","Valor_2025":"8.2765614701162005E-2","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"033.S.010","Codigo_Referencia":"S13","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, b","Excerto_Literal_Decreto":"promover a adoção de práticas de equidade e inclusão nas contratações públicas, com vistas a ampliar a representatividade racial, de gênero e social da base de fornecedores","Nome_Indicador":"Índice de focalização das contratações em empresas inclusivas","Objetivo_Indicador":"Verificar se as compras públicas estão relativamente mais concentradas em empresas com melhores atributos de inclusão do que seria esperado a partir da estrutura do mercado de referência.","Unidade_Medida":"Quociente locacional","Formula_Calculo":"[participação das empresas inclusivas no valor das compras / participação das empresas inclusivas no mercado de referência]","Interpretacao":"Valor superior a 1 indica sobrerrepresentação relativa no grupo analisado; valor inferior a 1 indica sub-representação; 1 indica equivalência ao mercado ou à referência.","Valor_2023":"1.0628568617685701","Valor_2024":"1.02125808127085","Valor_2025":"1.03632955387159","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"RAIS"},{"Codigo_Final":"034.S.011","Codigo_Referencia":"S14","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, c","Excerto_Literal_Decreto":"promover a responsabilidade social e o trabalho decente nas contratações públicas","Nome_Indicador":"Índice relativo de formalização ampliada entre os principais fornecedores","Objetivo_Indicador":"Mensurar se as empresas campeãs em vendas ao Estado apresentam maior, menor ou igual nível de formalização ampliada do trabalho em comparação com as demais empresas do mesmo mercado de referência. Se o QL for maior que 1, a formalização ampliada é relativamente maior entre as campeãs em vendas; se for igual a 1, é semelhante; se for menor que 1, é relativamente menor.","Unidade_Medida":"Quociente locacional","Formula_Calculo":"[formalização ampliada entre os 10% maiores fornecedores / formalização ampliada no mercado de referência]","Interpretacao":"Valor superior a 1 indica sobrerrepresentação relativa no grupo analisado; valor inferior a 1 indica sub-representação; 1 indica equivalência ao mercado ou à referência.","Valor_2023":"1.1106964703886399","Valor_2024":"1.1136256408212699","Valor_2025":"1.1327375559311199","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"RAIS"},{"Codigo_Final":"035.S.012","Codigo_Referencia":"S15","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, b","Excerto_Literal_Decreto":"promover a adoção de práticas de equidade e inclusão nas contratações públicas, com vistas a ampliar a representatividade racial, de gênero e social da base de fornecedores","Nome_Indicador":"Participação da agricultura familiar nas compras de alimentos","Objetivo_Indicador":"Mensurar a participação da agricultura familiar no valor homologado das compras de alimentos.","Unidade_Medida":"Percentual (%)","Formula_Calculo":"[valor homologado da agricultura familiar em itens de alimentos / valor homologado total de alimentos] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"8.7760810429487204E-2","Valor_2024":"1.7095213620588601","Valor_2025":"2.1420790363925799","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"CATMAT"},{"Codigo_Final":"036.S.013","Codigo_Referencia":"S16","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, b","Excerto_Literal_Decreto":"promover a adoção de práticas de equidade e inclusão nas contratações públicas, com vistas a ampliar a representatividade racial, de gênero e social da base de fornecedores","Nome_Indicador":"Índice relativo de igualdade salarial de gênero entre fornecedores ME/EPP","Objetivo_Indicador":"Comparar a igualdade salarial de gênero nas fornecedoras ME/EPP com o respectivo mercado de referência.","Unidade_Medida":"Quociente locacional","Formula_Calculo":"[(remuneração média feminina / masculina nas fornecedoras ME/EPP) / mesma razão nas ME/EPP de referência]","Interpretacao":"Valor superior a 1 indica sobrerrepresentação relativa no grupo analisado; valor inferior a 1 indica sub-representação; 1 indica equivalência ao mercado ou à referência.","Valor_2023":"1.0956005859121201","Valor_2024":"1.03398813167266","Valor_2025":"1.03228025026856","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"RAIS"},{"Codigo_Final":"037.S.014","Codigo_Referencia":"S17","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, b","Excerto_Literal_Decreto":"promover a adoção de práticas de equidade e inclusão nas contratações públicas, com vistas a ampliar a representatividade racial, de gênero e social da base de fornecedores","Nome_Indicador":"Índice relativo de igualdade salarial de gênero entre fornecedores classificados como “Demais”","Objetivo_Indicador":"Comparar a igualdade salarial de gênero nas fornecedoras classificadas como “Demais” com o respectivo mercado de referência.","Unidade_Medida":"Quociente locacional","Formula_Calculo":"[(remuneração média feminina / masculina nas fornecedoras “Demais”) / mesma razão nas empresas “Demais” de referência]","Interpretacao":"Valor superior a 1 indica sobrerrepresentação relativa no grupo analisado; valor inferior a 1 indica sub-representação; 1 indica equivalência ao mercado ou à referência.","Valor_2023":"0.93816094654980797","Valor_2024":"0.94913823196379699","Valor_2025":"0.97230093630065695","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"RAIS"},{"Codigo_Final":"038.S.015","Codigo_Referencia":"S18","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, a","Excerto_Literal_Decreto":"incentivar a economia de impacto e promover a inovação social","Nome_Indicador":"Participação de cooperativas e organizações da sociedade civil","Objetivo_Indicador":"Mensurar conjuntamente a participação de cooperativas e organizações da sociedade civil no valor homologado.","Unidade_Medida":"Percentual","Formula_Calculo":"[(valor homologado a cooperativas + valor homologado a OSCs) / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"17.282936882794701","Valor_2024":"7.9302881895345996","Valor_2025":"8.1365030244969905","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"039.S.016","Codigo_Referencia":"S-DOU","Eixo":"Eixo Social","Dispositivo_Decreto":"Art. 5º, II, b","Excerto_Literal_Decreto":"promover a adoção de práticas de equidade e inclusão nas contratações públicas, com vistas a ampliar a representatividade racial, de gênero e social da base de fornecedores","Nome_Indicador":"Participação de contratações com menção a inclusão e equidade","Objetivo_Indicador":"Mensurar a participação de contratações cujo objeto ou cujos itens contêm menção a critérios de inclusão e equidade.","Unidade_Medida":"Percentual (%)","Formula_Calculo":"[contratações com menção a termos de inclusão e equidade / contratações com texto analisável] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"0.12273912821124799","Valor_2024":"0.22230317295747301","Valor_2025":"0.247307395924804","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"040.A.001","Codigo_Referencia":"A1","Eixo":"Eixo Ambiental","Dispositivo_Decreto":"Art. 5º, III, a","Excerto_Literal_Decreto":"promover contratações públicas sustentáveis que priorizem a regeneração do meio ambiente, a economia circular e a inovação em tecnologias limpas","Nome_Indicador":"Participação de tecnologias limpas","Objetivo_Indicador":"Mensurar o peso das compras públicas voltadas a tecnologias limpas e soluções tecnológicas ambientais no total contratado.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado de itens classificados como tecnologias limpas / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"2.0026900615263701E-2","Valor_2024":"2.5065562814431602E-2","Valor_2025":"2.4720721860211799E-2","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"CATMAT; CATSER"},{"Codigo_Final":"041.A.002","Codigo_Referencia":"A2","Eixo":"Eixo Ambiental","Dispositivo_Decreto":"Art. 5º, III, a","Excerto_Literal_Decreto":"promover contratações públicas sustentáveis que priorizem a regeneração do meio ambiente, a economia circular e a inovação em tecnologias limpas","Nome_Indicador":"Participação de itens associados à economia circular","Objetivo_Indicador":"Mensurar o peso das compras públicas associadas a cadeias produtivas de circularidade, reaproveitamento de materiais e redução de resíduos.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado de itens classificados como economia circular / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"5.1875713432386401E-2","Valor_2024":"3.2654009967738797E-2","Valor_2025":"3.0687424282387001E-2","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"CATMAT; CATSER"},{"Codigo_Final":"042.A.003","Codigo_Referencia":"A3","Eixo":"Eixo Ambiental","Dispositivo_Decreto":"Art. 5º, III, b","Excerto_Literal_Decreto":"incorporar critérios de mitigação, adaptação e resiliência climáticas às contratações públicas, com vistas à sua adequação às políticas de clima e de gestão ambiental e territorial","Nome_Indicador":"Participação de itens de monitoramento e gestão ambiental e territorial","Objetivo_Indicador":"Mensurar a participação das compras públicas destinadas a serviços, instrumentos e tecnologias voltados ao monitoramento, controle, planejamento e gestão ambiental e territorial no total das compras governamentais, evidenciando o grau de incorporação de capacidades estatais de governança ambiental, ordenamento do território e acompanhamento de impactos ambientais nas aquisições públicas.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado de itens de monitoramento e gestão ambiental e territorial / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"0.194670295991662","Valor_2024":"0.13846784495834","Valor_2025":"0.65512910253518697","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"CATMAT; CATSER"},{"Codigo_Final":"043.A.004","Codigo_Referencia":"A4","Eixo":"Eixo Ambiental","Dispositivo_Decreto":"Art. 5º, III, a","Excerto_Literal_Decreto":"promover contratações públicas sustentáveis que priorizem a regeneração do meio ambiente, a economia circular e a inovação em tecnologias limpas","Nome_Indicador":"Participação de contratações voltadas à regeneração ambiental","Objetivo_Indicador":"Avaliar o uso do poder de compra do Estado para a recuperação e a regeneração ambiental.","Unidade_Medida":"Percentual (%)","Formula_Calculo":"[valor homologado de itens voltados à regeneração ambiental / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"2.0385659236754901E-4","Valor_2024":"2.8936774960148801E-3","Valor_2025":"2.8708496468476501E-2","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"044.A.005","Codigo_Referencia":"A5","Eixo":"Eixo Ambiental","Dispositivo_Decreto":"Art. 5º, III, b","Excerto_Literal_Decreto":"incorporar critérios de mitigação, adaptação e resiliência climáticas às contratações públicas, com vistas à sua adequação às políticas de clima e de gestão ambiental e territorial","Nome_Indicador":"Participação de itens associados à mitigação climática","Objetivo_Indicador":"Mensurar a participação das compras públicas em bens e serviços classificados como associados à mitigação das mudanças climáticas, com base em critérios de enquadramento estruturados e alinhados aos setores definidos no Plano Clima, de modo a avaliar o grau de incorporação desses itens nas contratações públicas.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado de itens associados à mitigação climática / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"0.48294495449698899","Valor_2024":"0.30183911509528599","Valor_2025":"0.27457377429913898","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"CATMAT; CATSER"},{"Codigo_Final":"045.A.006","Codigo_Referencia":"A6","Eixo":"Eixo Ambiental","Dispositivo_Decreto":"Art. 5º, III, b","Excerto_Literal_Decreto":"incorporar critérios de mitigação, adaptação e resiliência climáticas às contratações públicas, com vistas à sua adequação às políticas de clima e de gestão ambiental e territorial","Nome_Indicador":"Participação de itens associados à adaptação e à resiliência climática","Objetivo_Indicador":"O objetivo desse indicador é medir a priorização climática no gasto público, avaliando o quanto a estrutura de compras do Estado está sendo de fato convertida em resiliência e adaptação.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado de itens associados à adaptação e resiliência climáticas / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"1.40792552633624E-2","Valor_2024":"8.2732524075974506E-2","Valor_2025":"2.82116874280007E-2","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"CATMAT; CATSER"},{"Codigo_Final":"046.A.007","Codigo_Referencia":"A7","Eixo":"Eixo Ambiental","Dispositivo_Decreto":"Art. 5º, III, b","Excerto_Literal_Decreto":"incorporar critérios de mitigação, adaptação e resiliência climáticas às contratações públicas, com vistas à sua adequação às políticas de clima e de gestão ambiental e territorial","Nome_Indicador":"Participação de mitigação, adaptação e resiliência nas compras ambientais","Objetivo_Indicador":"Mensurar o peso relativo da dimensão climática dentro das compras públicas verdes, permitindo acompanhar quanto da cesta de compras sustentáveis do Estado está direcionada à mitigação das emissões, à adaptação e ao fortalecimento da resiliência frente às mudanças do clima.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado de mitigação, adaptação e resiliência / valor homologado das compras ambientais] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"24.410363185883799","Valor_2024":"35.129107874943998","Valor_2025":"25.489050826155001","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"CATMAT; CATSER; IBGE"},{"Codigo_Final":"047.A.008","Codigo_Referencia":"A8","Eixo":"Eixo Ambiental","Dispositivo_Decreto":"Art. 5º, III, a","Excerto_Literal_Decreto":"promover contratações públicas sustentáveis que priorizem a regeneração do meio ambiente, a economia circular e a inovação em tecnologias limpas","Nome_Indicador":"Participação de energia renovável nas compras ambientais","Objetivo_Indicador":"Mensurar a participação das compras públicas verdes destinadas à aquisição de energia proveniente de fontes renováveis (como solar, eólica, biomassa e pequenas centrais hidrelétricas) na matriz de compras governamentais.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado de energia renovável / valor homologado das compras ambientais] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"0.85349041550167803","Valor_2024":"4.8229216216252402","Valor_2025":"2.52265442907321","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"CATMAT; CATSER; IBGE"},{"Codigo_Final":"048.A.009","Codigo_Referencia":"A9","Eixo":"Eixo Ambiental","Dispositivo_Decreto":"Art. 5º, III, a","Excerto_Literal_Decreto":"promover contratações públicas sustentáveis que priorizem a regeneração do meio ambiente, a economia circular e a inovação em tecnologias limpas","Nome_Indicador":"Índice de concentração geográfica (HHI) das compras ambientais por região do fornecedor","Objetivo_Indicador":"Avaliar o grau de concentração regional das compras públicas verdes, identificando se os contratos estão distribuídos de forma equilibrada entre as regiões ou concentrados em poucos territórios. Valores mais elevados indicam maior concentração regional, enquanto valores mais baixos indicam maior dispersão territorial das compras.","Unidade_Medida":"Índice HHI (0 a 1)","Formula_Calculo":"Σᵣ (valor homologado das compras ambientais a fornecedores da região r / valor homologado total das compras ambientais)²","Interpretacao":"Valores mais elevados indicam maior concentração; valores mais baixos indicam maior dispersão. A comparação exige manter a mesma escala e o mesmo conjunto de categorias.","Valor_2023":"0.47348085103043003","Valor_2024":"0.24614669388545499","Valor_2025":"0.52490570757944399","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"CATMAT; CATSER; IBGE"},{"Codigo_Final":"049.A.010","Codigo_Referencia":"A10","Eixo":"Eixo Ambiental","Dispositivo_Decreto":"Art. 5º, III, a","Excerto_Literal_Decreto":"promover contratações públicas sustentáveis que priorizem a regeneração do meio ambiente, a economia circular e a inovação em tecnologias limpas","Nome_Indicador":"Participação de produtos com conteúdo reciclado entre os itens de economia circular","Objetivo_Indicador":"Mensurar compra de produtos com conteúdo reciclado. Mensurar a participação, no conjunto das compras públicas associadas à economia circular, de produtos que incorporam conteúdo reciclado, de modo a avaliar em que medida a demanda estatal contribui para o desenvolvimento de mercados de materiais reciclados, para a valorização de resíduos como insumos produtivos e para o fortalecimento das cadeias de reciclagem, em linha com as diretrizes da Estratégia Nacional de Economia Circular.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado de produtos com conteúdo reciclado / valor homologado dos itens de economia circular] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"6.7586631021931796","Valor_2024":"13.6455397800668","Valor_2025":"18.851783061793","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"CATMAT; CATSER"},{"Codigo_Final":"050.A.011","Codigo_Referencia":"A11","Eixo":"Eixo Ambiental","Dispositivo_Decreto":"Art. 5º, III, c","Excerto_Literal_Decreto":"incentivar a contratação pública de soluções da bioindústria e da bioeconomia, com vistas à promoção do uso sustentável dos recursos da natureza, da rastreabilidade ambiental e da inovação biotecnológica","Nome_Indicador":"Participação de produtos da bioeconomia","Objetivo_Indicador":"Medir o volume de compras de produtos da bioeconomia, segundo o Plano Nacional de Desenvolvimento da Bioeconomia - PNDBio (produtos ou insumos de origem biológica, produtos de biotecnologia, produtos das cadeias de processamento da biomassa, produtos da bioquímica de renováveis, produtos da sociobiodiversidade","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado de produtos da bioeconomia / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"4.7035681421948904E-3","Valor_2024":"1.0004182313299401E-2","Valor_2025":"8.8026534525831607E-3","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"CATMAT; CATSER"},{"Codigo_Final":"051.A.012","Codigo_Referencia":"A12","Eixo":"Eixo Ambiental","Dispositivo_Decreto":"Art. 5º, III, c","Excerto_Literal_Decreto":"incentivar a contratação pública de soluções da bioindústria e da bioeconomia, com vistas à promoção do uso sustentável dos recursos da natureza, da rastreabilidade ambiental e da inovação biotecnológica","Nome_Indicador":"Participação de produtos da bioindústria","Objetivo_Indicador":"Mensurar a participação das compras públicas de produtos da bioindústria no total das compras homologadas, de modo a avaliar em que medida a demanda estatal contribui para o fortalecimento de setores industriais baseados em biotecnologia e biomassa, estimulando a produção de bens de maior intensidade tecnológica, a agregação de valor aos recursos biológicos e o desenvolvimento de capacidades produtivas alinhadas às estratégias nacionais de inovação, sustentabilidade e transformação produtiva.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado de produtos da bioindústria / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"1.3047611568988799","Valor_2024":"0.71042891130853902","Valor_2025":"0.57668221918849605","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"CATMAT; CATSER"},{"Codigo_Final":"052.G.001","Codigo_Referencia":"E16","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Diferença relativa entre o valor estimado e o valor homologado","Objetivo_Indicador":"Mensurar a diferença relativa entre o valor estimado e o valor homologado das contratações.","Unidade_Medida":"Percentual (%)","Formula_Calculo":"[(valor homologado − valor estimado) / valor estimado] × 100, após o tratamento de valores extremos pela regra do intervalo interquartil","Interpretacao":"Zero indica igualdade entre valor homologado e estimado; valores negativos indicam homologação abaixo da estimativa; positivos, acima. A série utiliza a regra do intervalo interquartil para tratamento de valores extremos.","Valor_2023":"-6.9116999999999997","Valor_2024":"-16.4193","Valor_2025":"-14.0725","Observacao":"Antes do cálculo, excluíram-se, sem substituição, os itens cuja razão VE/VH superou Q3 + 1,5 × IQR. O corte pelo p95 produziu resultados semelhantes.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"053.G.002","Codigo_Referencia":"G1","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Tempo médio da fase externa das contratações","Objetivo_Indicador":"Avaliar a agilidade dos processos de contratação pública.","Unidade_Medida":"Dias","Formula_Calculo":"média, por contratação, dos dias entre a publicação no PNCP e o último resultado/homologação","Interpretacao":"Valores menores indicam menor duração média da fase externa. Mudanças na composição dos processos podem afetar a comparação anual.","Valor_2023":"21.6","Valor_2024":"30.3","Valor_2025":"37.299999999999997","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"054.G.003","Codigo_Referencia":"G3","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Taxa de itens desertos","Objetivo_Indicador":"Identificar falhas de planejamento ou baixa atratividade das licitações.","Unidade_Medida":"Percentual","Formula_Calculo":"[itens com situação deserta / itens concluídos nas situações adjudicado, anulado, deserto ou fracassado] × 100","Interpretacao":"Valores maiores indicam maior frequência do desfecho entre os itens concluídos no universo especificado.","Valor_2023":"12.3199819324843","Valor_2024":"7.4628601126638996","Valor_2025":"4.8369529599380803","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"055.G.004","Codigo_Referencia":"G4","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Taxa de itens fracassados","Objetivo_Indicador":"Avaliar dificuldades de competição ou inadequações no desenho do processo licitatório.","Unidade_Medida":"Percentual","Formula_Calculo":"[itens com situação fracassada / itens concluídos nas situações adjudicado, anulado, deserto ou fracassado] × 100","Interpretacao":"Valores maiores indicam maior frequência do desfecho entre os itens concluídos no universo especificado.","Valor_2023":"7.6197021585619202","Valor_2024":"8.6756486542433908","Valor_2025":"9.5591639125464098","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"056.G.005","Codigo_Referencia":"G6","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Taxa de itens adjudicados","Objetivo_Indicador":"Mensurar a efetividade dos processos licitatórios, indicando a proporção de licitações que resultam em contratação bem-sucedida.","Unidade_Medida":"Percentual","Formula_Calculo":"[itens adjudicados / itens concluídos nas situações adjudicado, anulado, deserto ou fracassado] × 100","Interpretacao":"Valores maiores indicam maior proporção de itens adjudicados entre os itens concluídos no universo especificado.","Valor_2023":"78.285883390540604","Valor_2024":"81.510700427664801","Valor_2025":"83.514600738385099","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"057.G.006","Codigo_Referencia":"G10","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Participação do sistema de registro de preços","Objetivo_Indicador":"Mensurar a intensidade de utilização do sistema de registro de preços no valor homologado das contratações públicas.","Unidade_Medida":"Percentual (%)","Formula_Calculo":"[valor homologado em contratações com sistema de registro de preços / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"27.989789316075399","Valor_2024":"37.746409630664701","Valor_2025":"33.935370024180003","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"058.G.007","Codigo_Referencia":"G11","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Participação do pregão","Objetivo_Indicador":"Mensurar a participação do pregão no valor homologado total.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado em pregões / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"37.117981323898803","Valor_2024":"53.818609856566901","Valor_2025":"47.036923554759397","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"059.G.008","Codigo_Referencia":"G12","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Participação da concorrência","Objetivo_Indicador":"Mensurar a participação da concorrência no valor homologado total.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado em concorrências / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"0.41506270492346498","Valor_2024":"5.4015815200190698","Valor_2025":"9.2245205254658007","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"060.G.009","Codigo_Referencia":"G13","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Participação da dispensa","Objetivo_Indicador":"Mensurar a participação da dispensa no valor homologado total.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado em dispensas / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"40.4310053989851","Valor_2024":"21.153340548816502","Valor_2025":"19.349878981803801","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"061.G.010","Codigo_Referencia":"G14","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Participação da inexigibilidade","Objetivo_Indicador":"Mensurar a participação da inexigibilidade no valor homologado total.","Unidade_Medida":"Percentual","Formula_Calculo":"[valor homologado em inexigibilidades / valor homologado total] × 100","Interpretacao":"Valores maiores indicam maior participação do fenômeno medido no universo definido pela fórmula; a interpretação substantiva deve considerar o denominador e os recortes da ficha.","Valor_2023":"22.035950572193201","Valor_2024":"19.625452535007302","Valor_2025":"24.388673468256702","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"062.G.011","Codigo_Referencia":"G15","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Taxa de itens desertos em pregões","Objetivo_Indicador":"Mensurar a frequência de itens desertos nos pregões concluídos.","Unidade_Medida":"Percentual","Formula_Calculo":"[itens desertos em pregões / itens concluídos em pregões] × 100","Interpretacao":"Valores maiores indicam maior frequência do desfecho entre os itens concluídos no universo especificado.","Valor_2023":"8.7996415168318993","Valor_2024":"4.6889498002234502","Valor_2025":"3.4576715106454898","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"063.G.012","Codigo_Referencia":"G16","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Taxa de itens desertos em concorrências","Objetivo_Indicador":"Mensurar a frequência de itens desertos nas concorrências concluídas.","Unidade_Medida":"Percentual","Formula_Calculo":"[itens desertos em concorrências / itens concluídos em concorrências] × 100","Interpretacao":"Valores maiores indicam maior frequência do desfecho entre os itens concluídos no universo especificado.","Valor_2023":"4.0723981900452504","Valor_2024":"1.33904659882164","Valor_2025":"1.08820160366552","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"064.G.013","Codigo_Referencia":"G17","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Taxa de itens fracassados em pregões","Objetivo_Indicador":"Mensurar a frequência de itens fracassados nos pregões concluídos.","Unidade_Medida":"Percentual","Formula_Calculo":"[itens fracassados em pregões / itens concluídos em pregões] × 100","Interpretacao":"Valores maiores indicam maior frequência do desfecho entre os itens concluídos no universo especificado.","Valor_2023":"12.8665144431155","Valor_2024":"11.645742203033601","Valor_2025":"12.142585574277","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"065.G.014","Codigo_Referencia":"G18","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Taxa de itens fracassados em concorrências","Objetivo_Indicador":"Mensurar a frequência de itens fracassados nas concorrências concluídas.","Unidade_Medida":"Percentual","Formula_Calculo":"[itens fracassados em concorrências / itens concluídos em concorrências] × 100","Interpretacao":"Valores maiores indicam maior frequência do desfecho entre os itens concluídos no universo especificado.","Valor_2023":"19.4570135746606","Valor_2024":"4.76700589180503","Valor_2025":"4.46735395189003","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"066.G.015","Codigo_Referencia":"G19","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Taxa de itens adjudicados em pregões","Objetivo_Indicador":"Mensurar a frequência de itens adjudicados nos pregões concluídos.","Unidade_Medida":"Percentual","Formula_Calculo":"[itens adjudicados em pregões / itens concluídos em pregões] × 100","Interpretacao":"Valores maiores indicam maior proporção de itens adjudicados entre os itens concluídos no universo especificado.","Valor_2023":"75.350328334997201","Valor_2024":"80.5920865761518","Valor_2025":"81.880944334475899","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"},{"Codigo_Final":"067.G.016","Codigo_Referencia":"G20","Eixo":"Eixo de Gestão","Dispositivo_Decreto":"Art. 5º, IV, c","Excerto_Literal_Decreto":"aprimorar a eficiência das contratações públicas","Nome_Indicador":"Taxa de itens adjudicados em concorrências","Objetivo_Indicador":"Mensurar a frequência de itens adjudicados nas concorrências concluídas.","Unidade_Medida":"Percentual","Formula_Calculo":"[itens adjudicados em concorrências / itens concluídos em concorrências] × 100","Interpretacao":"Valores maiores indicam maior proporção de itens adjudicados entre os itens concluídos no universo especificado.","Valor_2023":"74.660633484162901","Valor_2024":"92.447777182646007","Valor_2025":"90.206185567010294","Observacao":"Recorte dos resultados: Poder Executivo federal.","Fonte_Primaria":"BDNCP","Fontes_Complementares":"Não se aplica"}];
+const EXPLO = {"funil":[{"tema":"tecnologias_limpas","indicador_oficial":"A1","camada":"1_codigo_catalogo","ano":2023,"n_itens":1598,"valor":11199376.2067,"pct_total":0.0200269},{"tema":"tecnologias_limpas","indicador_oficial":"A1","camada":"1_codigo_catalogo","ano":2024,"n_itens":3068,"valor":37023021.596,"pct_total":0.02506556},{"tema":"tecnologias_limpas","indicador_oficial":"A1","camada":"1_codigo_catalogo","ano":2025,"n_itens":3781,"valor":42748333.3681,"pct_total":0.02472072},{"tema":"tecnologias_limpas","indicador_oficial":"A1","camada":"2_mais_descricao_item","ano":2023,"n_itens":1712,"valor":24484430.5917,"pct_total":0.04378344},{"tema":"tecnologias_limpas","indicador_oficial":"A1","camada":"2_mais_descricao_item","ano":2024,"n_itens":3294,"valor":133556367.6216,"pct_total":0.09042119},{"tema":"tecnologias_limpas","indicador_oficial":"A1","camada":"2_mais_descricao_item","ano":2025,"n_itens":4245,"valor":127592728.905,"pct_total":0.07378497},{"tema":"tecnologias_limpas","indicador_oficial":"A1","camada":"3_mais_objeto_servico","ano":2023,"n_itens":1755,"valor":28988179.3717,"pct_total":0.05183712},{"tema":"tecnologias_limpas","indicador_oficial":"A1","camada":"3_mais_objeto_servico","ano":2024,"n_itens":3388,"valor":184223468.57600001,"pct_total":0.12472415},{"tema":"tecnologias_limpas","indicador_oficial":"A1","camada":"3_mais_objeto_servico","ano":2025,"n_itens":4691,"valor":252307743.37779999,"pct_total":0.14590579},{"tema":"tecnologias_limpas","indicador_oficial":"A1","camada":"4_mais_fornecedor","ano":2023,"n_itens":1755,"valor":28988179.3717,"pct_total":0.05183712},{"tema":"tecnologias_limpas","indicador_oficial":"A1","camada":"4_mais_fornecedor","ano":2024,"n_itens":3388,"valor":184223468.57600001,"pct_total":0.12472415},{"tema":"tecnologias_limpas","indicador_oficial":"A1","camada":"4_mais_fornecedor","ano":2025,"n_itens":4691,"valor":252307743.37779999,"pct_total":0.14590579},{"tema":"economia_circular","indicador_oficial":"A2","camada":"1_codigo_catalogo","ano":2023,"n_itens":1441,"valor":29009762.513,"pct_total":0.05187571},{"tema":"economia_circular","indicador_oficial":"A2","camada":"1_codigo_catalogo","ano":2024,"n_itens":2599,"valor":48231516.8896,"pct_total":0.03265401},{"tema":"economia_circular","indicador_oficial":"A2","camada":"1_codigo_catalogo","ano":2025,"n_itens":2627,"valor":53066259.5878,"pct_total":0.03068742},{"tema":"economia_circular","indicador_oficial":"A2","camada":"2_mais_descricao_item","ano":2023,"n_itens":1481,"valor":29756734.2098,"pct_total":0.05321146},{"tema":"economia_circular","indicador_oficial":"A2","camada":"2_mais_descricao_item","ano":2024,"n_itens":2806,"valor":52934083.2996,"pct_total":0.03583777},{"tema":"economia_circular","indicador_oficial":"A2","camada":"2_mais_descricao_item","ano":2025,"n_itens":2939,"valor":64961405.0562,"pct_total":0.03756621},{"tema":"economia_circular","indicador_oficial":"A2","camada":"3_mais_objeto_servico","ano":2023,"n_itens":1494,"valor":30019804.2198,"pct_total":0.05368189},{"tema":"economia_circular","indicador_oficial":"A2","camada":"3_mais_objeto_servico","ano":2024,"n_itens":2881,"valor":55266254.2098,"pct_total":0.03741671},{"tema":"economia_circular","indicador_oficial":"A2","camada":"3_mais_objeto_servico","ano":2025,"n_itens":2986,"valor":73437218.80490001,"pct_total":0.04246765},{"tema":"economia_circular","indicador_oficial":"A2","camada":"4_mais_fornecedor","ano":2023,"n_itens":1520,"valor":30260210.4598,"pct_total":0.05411178},{"tema":"economia_circular","indicador_oficial":"A2","camada":"4_mais_fornecedor","ano":2024,"n_itens":2932,"valor":57159362.2699,"pct_total":0.0386984},{"tema":"economia_circular","indicador_oficial":"A2","camada":"4_mais_fornecedor","ano":2025,"n_itens":3202,"valor":79212409.5254,"pct_total":0.04580735},{"tema":"regeneracao","indicador_oficial":"A4","camada":"1_codigo_catalogo","ano":2023,"n_itens":1,"valor":114000,"pct_total":0.00020386},{"tema":"regeneracao","indicador_oficial":"A4","camada":"1_codigo_catalogo","ano":2024,"n_itens":6,"valor":4274098.5,"pct_total":0.00289368},{"tema":"regeneracao","indicador_oficial":"A4","camada":"1_codigo_catalogo","ano":2025,"n_itens":37,"valor":49644196.657,"pct_total":0.0287085},{"tema":"regeneracao","indicador_oficial":"A4","camada":"2_mais_descricao_item","ano":2023,"n_itens":1,"valor":114000,"pct_total":0.00020386},{"tema":"regeneracao","indicador_oficial":"A4","camada":"2_mais_descricao_item","ano":2024,"n_itens":20,"valor":7290897.9,"pct_total":0.00493613},{"tema":"regeneracao","indicador_oficial":"A4","camada":"2_mais_descricao_item","ano":2025,"n_itens":42,"valor":53156160.847,"pct_total":0.03073941},{"tema":"regeneracao","indicador_oficial":"A4","camada":"3_mais_objeto_servico","ano":2023,"n_itens":10,"valor":29560998.04,"pct_total":0.05286144},{"tema":"regeneracao","indicador_oficial":"A4","camada":"3_mais_objeto_servico","ano":2024,"n_itens":53,"valor":48423967.4205,"pct_total":0.0327843},{"tema":"regeneracao","indicador_oficial":"A4","camada":"3_mais_objeto_servico","ano":2025,"n_itens":57,"valor":62184349.3511,"pct_total":0.03596028},{"tema":"regeneracao","indicador_oficial":"A4","camada":"4_mais_fornecedor","ano":2023,"n_itens":41,"valor":31325794.88,"pct_total":0.05601728},{"tema":"regeneracao","indicador_oficial":"A4","camada":"4_mais_fornecedor","ano":2024,"n_itens":70,"valor":49127150.2005,"pct_total":0.03326038},{"tema":"regeneracao","indicador_oficial":"A4","camada":"4_mais_fornecedor","ano":2025,"n_itens":108,"valor":78434438.8484,"pct_total":0.04535746}],"td":{"universo":[{"ano":2023,"n_contratacoes_mao_obra":364,"valor_mao_obra":969980172.28830004,"pct_valor_mao_obra":1.73453379},{"ano":2024,"n_contratacoes_mao_obra":1071,"valor_mao_obra":4385805383.9091997,"pct_valor_mao_obra":2.969306},{"ano":2025,"n_contratacoes_mao_obra":1375,"valor_mao_obra":5442336144.8267002,"pct_valor_mao_obra":3.1472216}],"catadores":[{"ano":2023,"n_itens":1,"valor":0.01},{"ano":2024,"n_itens":3,"valor":10537.4002},{"ano":2025,"n_itens":9,"valor":38547.0002}],"mencoes":[{"mencao":"egressos_prisional","ano":2023,"n_contratacoes":3,"valor":8192908.75},{"mencao":"egressos_prisional","ano":2024,"n_contratacoes":6,"valor":4138576.22},{"mencao":"egressos_prisional","ano":2025,"n_contratacoes":3,"valor":2004672.11},{"mencao":"vitimas_violencia","ano":2024,"n_contratacoes":11,"valor":731348.64},{"mencao":"vitimas_violencia","ano":2025,"n_contratacoes":5,"valor":208243.05},{"mencao":"trabalho_escravo_inf","ano":2023,"n_contratacoes":2,"valor":31865},{"mencao":"trabalho_escravo_inf","ano":2024,"n_contratacoes":6,"valor":454960},{"mencao":"trabalho_escravo_inf","ano":2025,"n_contratacoes":8,"valor":929907.52}]}};
+
+const EIXOS = {
+  "Eixo Econômico": { k: "eco", nome: "Econômico", inciso: "I" },
+  "Eixo Social": { k: "soc", nome: "Social", inciso: "II" },
+  "Eixo Ambiental": { k: "amb", nome: "Ambiental", inciso: "III" },
+  "Eixo de Gestão": { k: "ges", nome: "Gestão", inciso: "IV" }
+};
+// eixo oficial de cada código (de cálculo ou final); fora da lista dos 67, vale a letra
+const EIXO_DE = {};
+IND.forEach(r => { const k = EIXOS[r.Eixo].k; EIXO_DE[r.Codigo_Referencia] = k; EIXO_DE[r.Codigo_Final] = k; });
+const LETRA = { E: "eco", S: "soc", A: "amb", G: "ges" };
+function eixoDe(c) {
+  if (EIXO_DE[c]) return EIXO_DE[c];
+  const m = c.match(/^\d{3}\.([ESAG])\./);
+  return LETRA[m ? m[1] : c[0]] || "eco";
+}
+
+// Linguagem simples: pergunta (p) e dica de leitura (l), por código de cálculo.
+const S = {
+  E1: { p: "Os fornecedores que vencem estão nas grandes cidades ou espalhados pelo país?", l: "Acima de 1, a categoria de cidade tem mais fornecedores do que sua população faria esperar. Em 2025, metrópoles ficaram em 1,49 e centros locais em 0,25: quem vende ao governo federal está nas grandes cidades." },
+  E2: { p: "Um fornecedor de cidade pequena recebe contratos de valor parecido com os de uma metrópole?", l: "Acima de 1, o fornecedor típico daquela categoria recebe mais que a média nacional. As metrópoles ficam acima de 1 nos três anos." },
+  E3: { p: "Quanto do dinheiro vai para empresas sediadas no Norte e no Nordeste?", l: "Mais alto quer dizer compras menos concentradas no Centro-Sul. Dobrou entre 2023 e 2025." },
+  E4: { p: "Quanto do dinheiro vai para empresas sediadas no Sudeste?", l: "Mais alto quer dizer mais concentração no Sudeste. Fica perto da metade do valor." },
+  E5: { p: "O dinheiro está espalhado entre os estados ou concentrado em poucos?", l: "Vai de 0 a 1. Perto de 0, bem distribuído entre as UFs; perto de 1, tudo numa só. Leia a tendência: caiu de 0,15 para 0,11." },
+  E6: { p: "Quanto vai para empresários individuais, o mais perto de MEI que a base permite ver?", l: "Mais alto quer dizer mais espaço para os menores negócios. Fica abaixo de 1% do valor." },
+  E7: { p: "Quanto do dinheiro vai para microempresas?", l: "Subiu de 8,2% para 14,5% entre 2023 e 2025." },
+  E8: { p: "Quanto do dinheiro vai para empresas de pequeno porte?", l: "Valores baixos e em queda. Leia junto com E7 e E10, que completam o retrato por porte." },
+  E9: { p: "Quando a disputa é aberta a todos, sem cota exclusiva, as micro e pequenas ainda ganham?", l: "Mais alto quer dizer pequenas empresas competindo de igual para igual com as grandes." },
+  E10: { p: "Quanto vai para empresas que não são micro nem pequenas?", l: "É o complemento dos indicadores de porte: cerca de 80% do valor vai para as “Demais”." },
+  E11: { p: "Em quanto do valor comprado o governo aplicou a margem de preferência (pagar um pouco mais por produto nacional)?", l: "Quase zero: o instrumento existe, mas praticamente não é aplicado." },
+  E13: { p: "As empresas que vendem ao governo são de setores de alta tecnologia?", l: "Compare os anos, não o número isolado. Subir quer dizer mais compras de indústrias de maior intensidade tecnológica." },
+  E14: { p: "Quanto das compras é de produtos da indústria de defesa?", l: "Participação pequena. Identificada por comparação de texto com o catálogo de produtos de defesa, um método ainda preliminar." },
+  E17: { p: "Das compras do Ministério da Saúde, quanto é de produtos de Parcerias para o Desenvolvimento Produtivo (PDP)?", l: "Caiu de 29% para 14% entre 2023 e 2025." },
+  E18: { p: "Dentro das PDPs, quanto já está na fase final, com a tecnologia transferida para o Brasil (Fase IV)?", l: "Mais alto quer dizer mais produção internalizada. Caiu de 22% para 7%." },
+  E19: { p: "Entre os produtos que podem receber margem de preferência, em quanto ela foi aplicada?", l: "Só há dado para 2025, quando a lista de produtos elegíveis passou a valer. Muito baixo." },
+  E21: { p: "Quanto do dinheiro vai para os cinco maiores fornecedores?", l: "Mais alto quer dizer mais concentração. Um único contrato muito grande pode mover esse número, como em 2023." },
+  E22: { p: "O dinheiro está concentrado em alguma das cinco regiões?", l: "De 0 a 1. Com cinco regiões e a categoria “sem UF”, o menor valor possível fica perto de 0,17." },
+  E23: { p: "Quanto do dinheiro vai para empresas sediadas no Sul?", l: "Estável, perto de 10% do valor." },
+  E24: { p: "Quanto do dinheiro vai para empresas sediadas no Centro-Oeste?", l: "Entre 17% e 21% do valor." },
+  E25: { p: "Quanto do dinheiro vai para as quatro UFs que mais vendem ao governo?", l: "Mais da metade do valor. Mais alto quer dizer mais concentração." },
+  E26: { p: "Quanto do dinheiro vai para pessoas físicas, e não para empresas?", l: "Menos de 1,5% do valor." },
+  G5: { p: "Em quantos editais o governo previu margem de preferência?", l: "Diferente de E11, mede a intenção no edital, não a aplicação no resultado. Chegou a 1,1% das contratações em 2025." },
+  P_familiar_indig_quil_ass: { p: "Nas compras de alimentos, quantas contratações foram com agricultura familiar, indígenas, quilombolas e assentados?", l: "Conta contratações, não valor. Fica entre 5% e 8%." },
+  S1: { p: "Quanto do dinheiro vai para organizações da sociedade civil (associações e fundações)?", l: "Inclui fundações de apoio a universidades, que recebem contratos grandes. Caiu de 17% para 7%." },
+  S2: { p: "Quanto do dinheiro vai para cooperativas?", l: "Em torno de 0,4% a 1,1% do valor." },
+  S4: { p: "As fornecedoras empregam mais mulheres que empresas parecidas que não vendem ao governo?", l: "Acima de 1, sim. Fica perto de 1,07: um pouco mais de mulheres que no mercado." },
+  S6: { p: "As fornecedoras têm mais mulheres na direção que o mercado?", l: "Acima de 1 em 2023 e 2024; perto de 1 em 2025." },
+  S7: { p: "As fornecedoras empregam mais pessoas negras que o mercado?", l: "Um pouco abaixo de 1, mas se aproximando da igualdade com o mercado." },
+  S8: { p: "Nas fornecedoras, a diferença de salário entre pessoas negras e brancas é menor que no mercado?", l: "Perto de 0,82: as fornecedoras estão mais longe da igualdade salarial racial que o mercado." },
+  S9: { p: "Há mais pessoas negras em cargos de chefia nas fornecedoras que no mercado?", l: "Entre 0,70 e 0,80: bem menos que no mercado." },
+  S11: { p: "Quanto do total comprado veio da agricultura familiar (PAA e PNAE)?", l: "Muito pequeno no total, porque a maior parte do PAA e do PNAE é executada por estados e municípios, fora deste recorte." },
+  S13: { p: "As compras vão mais para empresas inclusivas do que a estrutura do mercado faria esperar?", l: "Pouco acima de 1: uma leve preferência." },
+  S14: { p: "Os maiores fornecedores têm mais emprego formal estável que o mercado?", l: "Entre 1,11 e 1,13: cerca de 11% a 13% mais." },
+  S15: { p: "Nas compras de alimentos, quanto vem da agricultura familiar?", l: "Subiu de 0,09% para 2,1%." },
+  S16: { p: "Nas micro e pequenas fornecedoras, a diferença de salário entre mulheres e homens é menor que no mercado?", l: "Acima de 1: a diferença é um pouco menor que no mercado." },
+  S17: { p: "Nas grandes fornecedoras, a diferença de salário entre mulheres e homens é menor que no mercado?", l: "Abaixo de 1: a diferença é um pouco maior que no mercado, mas vem diminuindo." },
+  S18: { p: "Quanto do dinheiro vai para cooperativas e organizações da sociedade civil, somadas?", l: "Junta S1 e S2 num único número." },
+  "S-DOU": { p: "Em quantas contratações o objeto ou os itens mencionam inclusão e equidade?", l: "Menos de 0,25% das contratações, mas em alta. Feito por busca de termos no texto." },
+  A1: { p: "Quanto do valor foi para tecnologias limpas, como painéis solares e veículos elétricos?", l: "Menos de 0,03%. É um piso: só conta itens com código de catálogo da lista curada. Veja a Parte 6." },
+  A2: { p: "Quanto do valor foi para itens de economia circular, como reciclados e remanufaturados?", l: "Entre 0,03% e 0,05%. Também é um piso. Veja a Parte 6." },
+  A3: { p: "Quanto do valor foi para monitoramento e gestão ambiental e territorial?", l: "Serviços quase nunca têm código de catálogo, então o valor real tende a ser maior." },
+  A4: { p: "Quanto do valor foi para recuperar e regenerar o meio ambiente?", l: "É o indicador mais afetado pela falta de código em serviços. Veja a Parte 6." },
+  A5: { p: "Quanto do valor foi para itens que reduzem emissões (mitigação climática)?", l: "Entre 0,3% e 0,5% do valor." },
+  A6: { p: "Quanto do valor foi para adaptação e resiliência às mudanças do clima?", l: "Abaixo de 0,1% do valor." },
+  A7: { p: "Das compras verdes, quanto tem a ver com o clima?", l: "O denominador é só a cesta de compras verdes, não o total. Por isso os valores são bem maiores: 25% a 35%." },
+  A8: { p: "Das compras verdes, quanto é energia renovável?", l: "Denominador é a cesta verde. Entre 0,9% e 4,8%." },
+  A9: { p: "As compras verdes estão concentradas em alguma região?", l: "De 0 a 1. Varia muito entre os anos porque poucos contratos grandes definem a cesta verde." },
+  A10: { p: "Entre as compras de economia circular, quanto é de produtos com conteúdo reciclado?", l: "Subiu de 6,8% para 18,9%." },
+  A11: { p: "Quanto do valor foi para produtos da bioeconomia?", l: "Abaixo de 0,01% do valor." },
+  A12: { p: "Quanto do valor foi para produtos da bioindústria?", l: "Entre 0,6% e 1,3% do valor." },
+  E16: { p: "O governo pagou mais ou menos do que estimou?", l: "Negativo quer dizer que pagou menos que o estimado. Em 2025, −14%: em média, 14% abaixo da estimativa." },
+  G1: { p: "Quanto tempo leva entre publicar a licitação e ter o resultado?", l: "Menor é melhor. Subiu de 22 para 37 dias. Em 2025 ainda há processos em andamento, o que pode mudar o número." },
+  G3: { p: "Em quantos itens ninguém apareceu para disputar?", l: "Menor é melhor. Caiu de 12,3% para 4,8%." },
+  G4: { p: "Em quantos itens houve proposta, mas nenhuma serviu?", l: "Menor é melhor. Subiu de 7,6% para 9,6%." },
+  G6: { p: "Em quantos itens a licitação terminou com um vencedor?", l: "Maior é melhor. G6, G3, G4 e a taxa de anulados somam exatamente 100%." },
+  G10: { p: "Quanto do valor passa por registro de preços (atas para compras futuras)?", l: "Cerca de um terço do valor." },
+  G11: { p: "Quanto do valor foi contratado por pregão?", l: "A modalidade mais usada: cerca de metade do valor. G11 a G14 somam perto de 100%." },
+  G12: { p: "Quanto do valor foi contratado por concorrência?", l: "Subiu de 0,4% para 9,2%." },
+  G13: { p: "Quanto do valor foi contratado sem licitação, por dispensa?", l: "Caiu de 40% para 19%." },
+  G14: { p: "Quanto do valor foi contratado por inexigibilidade, quando não há competição possível?", l: "Entre 20% e 24% do valor." },
+  G15: { p: "Nos pregões, em quantos itens ninguém apareceu?", l: "Menor é melhor. Caiu de 8,8% para 3,5%." },
+  G16: { p: "Nas concorrências, em quantos itens ninguém apareceu?", l: "Menor é melhor. Caiu de 4,1% para 1,1%." },
+  G17: { p: "Nos pregões, em quantos itens nenhuma proposta serviu?", l: "Menor é melhor. Estável, perto de 12%." },
+  G18: { p: "Nas concorrências, em quantos itens nenhuma proposta serviu?", l: "Menor é melhor. Caiu de 19,5% para 4,5%; em 2023 havia poucas concorrências na nova lei." },
+  G19: { p: "Nos pregões, em quantos itens houve vencedor?", l: "Maior é melhor. Subiu de 75% para 82%." },
+  G20: { p: "Nas concorrências, em quantos itens houve vencedor?", l: "Maior é melhor. Acima de 90% em 2024 e 2025." }
+};
+
+const nf = (d, opt = {}) => new Intl.NumberFormat("pt-BR", opt).format(d);
+function tipo(r) {
+  const u = r.Unidade_Medida.toLowerCase();
+  if (u.includes("quociente")) return "ql";
+  if (u.includes("hhi")) return "hhi";
+  if (u.includes("dias")) return "dias";
+  if (u.includes("ponderado")) return "idx";
+  return "pct";
+}
+function fmt(v, t) {
+  if (v === null || isNaN(v)) return "—";
+  if (t === "pct") {
+    if (v === 0) return "0%";
+    const a = Math.abs(v);
+    return (a >= 1 ? nf(v, { maximumFractionDigits: 1 }) : nf(v, { maximumSignificantDigits: 2 })) + "%";
+  }
+  if (t === "ql") return nf(v, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (t === "hhi") return nf(v, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  if (t === "idx") return nf(v, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (t === "dias") return nf(v, { maximumFractionDigits: 1 }) + " dias";
+  return String(v);
+}
+const num = s => (s === "" || s == null) ? null : parseFloat(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ANOS = ["2023", "2024", "2025"];
+const anoLbl = a => a === "2025" ? "2025*" : a;
+
+function valores(r) {
+  const t = tipo(r);
+  const raw = ANOS.map(a => r["Valor_" + a]);
+  if (raw.some(s => s.includes(":"))) {
+    // indicador com categorias (REGIC): "Metrópole: 1,5823; Capital Regional: ..."
+    const parse = s => Object.fromEntries(s.split(";").map(p => p.split(":").map(x => x.trim())).filter(p => p.length === 2).map(([k, v]) => [k, parseFloat(v.replace(",", "."))]));
+    const cols = raw.map(parse);
+    const cats = Object.keys(cols[0]);
+    return `<table class="cattab"><thead><tr><th>Categoria</th>${ANOS.map(a => `<th>${anoLbl(a)}</th>`).join("")}</tr></thead><tbody>${cats.map(c => `<tr><td>${esc(c)}</td>${cols.map(o => `<td>${fmt(o[c], t)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  }
+  const vs = raw.map(num);
+  const ok = vs.filter(v => v !== null);
+  const base = t === "ql" ? 1 : 0;
+  let lo = Math.min(base, ...ok), hi = Math.max(base, ...ok);
+  if (t === "ql") { const span = Math.max(0.25, ...ok.map(v => Math.abs(v - 1))) * 1.1; lo = 1 - span; hi = 1 + span; }
+  if (hi === lo) hi = lo + 1;
+  const pos = v => (v - lo) / (hi - lo) * 100;
+  const rows = ANOS.map((a, i) => {
+    const v = vs[i];
+    if (v === null) return `<div class="vrow"><span class="y">${anoLbl(a)}</span><span class="vnote">sem dado</span><span class="v">—</span></div>`;
+    const b = pos(base), p = pos(v);
+    const left = Math.min(b, p), w = Math.max(Math.abs(p - b), v === base ? 0 : 0.8);
+    return `<div class="vrow"><span class="y">${anoLbl(a)}</span><span class="vbar" aria-hidden="true"><i class="base" style="left:${b}%"></i><i class="fill ${v < base ? "neg" : "pos"}" style="left:${left}%;width:${w}%"></i></span><span class="v">${fmt(v, t)}</span></div>`;
+  }).join("");
+  const nota = t === "ql" ? `<span class="vnote">A linha vertical marca 1 (igual à referência).</span>` : "";
+  return rows + nota;
+}
+
+function card(r) {
+  const e = EIXOS[r.Eixo];
+  const s = S[r.Codigo_Referencia] || { p: r.Objetivo_Indicador, l: r.Interpretacao };
+  const id = "ind-" + r.Codigo_Referencia;
+  const t = tipo(r);
+  const ult = [...ANOS].reverse().find(a => r["Valor_" + a] !== "");
+  const resumo = r["Valor_" + ult].includes(":") ? "5 categorias" : `${anoLbl(ult)}: <b>${fmt(num(r["Valor_" + ult]), t)}</b>`;
+  const ref = r.Codigo_Referencia === "P_familiar_indig_quil_ass" ? "P_familiar" : r.Codigo_Referencia;
+  return `<details class="row k-${e.k}" id="${esc(id)}" data-eixo="${e.k}">
+    <summary><span class="r-cod"><span class="cod k-${e.k}" data-fixo title="Código usado nos cálculos">${esc(ref)}</span></span><span class="r-eixo">${e.nome}</span><span class="r-nome">${esc(r.Nome_Indicador)}</span><span class="r-val">${resumo}</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="row-body">
+      <div class="col">
+        <p class="q">${esc(s.p)}</p>
+        <div><div class="lbl">Como se calcula</div><p class="formula">${esc(r.Formula_Calculo)}</p></div>
+        <p class="read"><b>Como ler:</b> ${esc(s.l)}</p>
+      </div>
+      <div class="col"><div class="vals"><div class="lbl">Valores · ${esc(r.Unidade_Medida)}</div>${valores(r)}</div></div>
+      <details class="more full"><summary>Ficha oficial · <span class="cod k-${e.k}" data-fixo>${esc(r.Codigo_Final)}</span></summary><div class="more-body">
+        <p><b>Objetivo:</b> ${esc(r.Objetivo_Indicador)}</p>
+        <p><b>Decreto:</b> ${esc(r.Dispositivo_Decreto)} · “${esc(r.Excerto_Literal_Decreto)}”</p>
+        <p><b>Fonte:</b> ${esc(r.Fonte_Primaria)}${r.Fontes_Complementares ? " · " + esc(r.Fontes_Complementares) : ""}</p>
+        ${r.Observacao ? `<p><b>Observação:</b> ${esc(r.Observacao)}</p>` : ""}
+      </div></details>
+    </div>
+  </details>`;
+}
+
+// ---------- catálogo ----------
+const cardsEl = document.getElementById("cards");
+const state = { eixo: "todos", q: "" };
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+IND.forEach(r => { r._txt = norm([r.Codigo_Final, r.Codigo_Referencia, r.Nome_Indicador, r.Objetivo_Indicador, (S[r.Codigo_Referencia] || {}).p || ""].join(" ")); });
+const GRUPOS = [["eco", "Econômico", "I"], ["soc", "Social", "II"], ["amb", "Ambiental", "III"], ["ges", "Gestão", "IV"]];
+IND.forEach((r, i) => { r._i = i; });
+cardsEl.innerHTML = GRUPOS.map(([k, nome, inc]) => {
+  const rs = IND.filter(r => EIXOS[r.Eixo].k === k);
+  return `<div class="grupo k-${k}" data-eixo="${k}"><h3 class="grupo-h">${nome} <span class="n">${rs.length}</span> <small>art. 5º, ${inc}</small></h3>${rs.map(r => card(r).replace("<details ", `<details data-i="${r._i}" `)).join("")}</div>`;
+}).join("") + `<p class="empty" id="empty" hidden>Nenhum indicador encontrado. Tente outra palavra ou volte para “Todos”.</p>`;
+const filtersEl = document.getElementById("filters");
+const contagem = { todos: IND.length };
+IND.forEach(r => { const k = EIXOS[r.Eixo].k; contagem[k] = (contagem[k] || 0) + 1; });
+const opts = [["todos", "Todos"], ["eco", "Econômico"], ["soc", "Social"], ["amb", "Ambiental"], ["ges", "Gestão"]];
+filtersEl.innerHTML = opts.map(([k, n]) => `<button type="button" class="filter k-${k}" data-k="${k}" aria-pressed="${k === "todos"}">${k !== "todos" ? '<i class="dot"></i>' : ""}${n}<span class="n">${contagem[k]}</span></button>`).join("");
+function aplicar() {
+  let n = 0;
+  const q = norm(state.q.trim());
+  cardsEl.querySelectorAll("details.row").forEach(c => {
+    const r = IND[+c.dataset.i];
+    const vis = (state.eixo === "todos" || c.dataset.eixo === state.eixo) && (!q || r._txt.includes(q));
+    c.hidden = !vis; if (vis) n++;
+  });
+  cardsEl.querySelectorAll(".grupo").forEach(g => { g.hidden = !g.querySelector("details.row:not([hidden])"); });
+  document.getElementById("empty").hidden = n > 0;
+  document.getElementById("count").textContent = n === IND.length ? `${n} indicadores` : `${n} de ${IND.length}`;
+  filtersEl.querySelectorAll(".filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === state.eixo)));
+}
+filtersEl.addEventListener("click", ev => { const b = ev.target.closest(".filter"); if (!b) return; state.eixo = b.dataset.k; aplicar(); });
+document.getElementById("q").addEventListener("input", ev => { state.q = ev.target.value; aplicar(); });
+aplicar();
+const todasLinhas = on => cardsEl.querySelectorAll("details.row:not([hidden])").forEach(d => { d.open = on; });
+document.getElementById("abrir-todos").addEventListener("click", () => todasLinhas(true));
+document.getElementById("fechar-todos").addEventListener("click", () => todasLinhas(false));
+
+function irPara(ref) {
+  state.eixo = "todos"; state.q = ""; document.getElementById("q").value = ""; aplicar();
+  const el = document.getElementById("ind-" + ref);
+  if (!el) return;
+  el.open = true;
+  el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1800);
+}
+
+// ---------- decreto ----------
+(function () {
+  const porInciso = {};
+  IND.forEach(r => {
+    const e = EIXOS[r.Eixo];
+    const m = r.Dispositivo_Decreto.match(/Art\. 5º, ([IV]+), ([a-z])/);
+    const inc = m[1], al = m[2];
+    porInciso[inc] = porInciso[inc] || { e, al: {} };
+    const a = porInciso[inc].al[al] = porInciso[inc].al[al] || { txt: r.Excerto_Literal_Decreto, cods: [] };
+    a.cods.push(r.Codigo_Referencia);
+  });
+  // o inciso IV reúne também E16, por isso a cor vem do eixo do inciso, não do indicador
+  const corInc = { I: "eco", II: "soc", III: "amb", IV: "ges" };
+  const nomeInc = { I: "Econômico", II: "Social", III: "Ambiental", IV: "Gestão" };
+  document.getElementById("decree").innerHTML = ["I", "II", "III", "IV"].map(inc => {
+    const g = porInciso[inc];
+    const als = Object.keys(g.al).sort();
+    return `<div class="inciso k-${corInc[inc]}"><div class="inciso-head"><b>${inc}</b><span>${nomeInc[inc]}</span></div>${als.map(al => `<div class="alinea"><span class="ref">art. 5º, ${inc}, ${al}</span><q>${esc(g.al[al].txt)}</q><div class="codes">${g.al[al].cods.map(c => `<button type="button" class="code-btn cod k-${eixoDe(c)}" data-fixo data-ref="${esc(c)}">${esc(c === "P_familiar_indig_quil_ass" ? "024.S.001" : c)}</button>`).join("")}</div></div>`).join("")}</div>`;
+  }).join("");
+  document.getElementById("decree").addEventListener("click", ev => { const b = ev.target.closest(".code-btn"); if (b) irPara(b.dataset.ref); });
+})();
+
+// ---------- um passo além: gráficos ----------
+const tip = document.getElementById("tip");
+function mostrarTip(ev, html) {
+  tip.innerHTML = html; tip.hidden = false;
+  const r = (ev.currentTarget || ev.target).getBoundingClientRect();
+  const x = Math.min(window.innerWidth - tip.offsetWidth - 12, Math.max(12, r.left));
+  const y = r.top - tip.offsetHeight - 8 < 8 ? r.bottom + 8 : r.top - tip.offsetHeight - 8;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const esconderTip = () => { tip.hidden = true; };
+const mi = v => "R$ " + nf(v / 1e6, { maximumFractionDigits: v < 1e7 ? 1 : 0 }) + " mi";
+const pctFmt = v => nf(v, { maximumSignificantDigits: 2 }) + "%";
+
+document.querySelectorAll(".chart[data-tema]").forEach(el => {
+  const tema = el.dataset.tema;
+  const rows = EXPLO.funil.filter(r => r.tema === tema);
+  const get = (cam, ano) => rows.find(r => r.camada === cam && r.ano === ano);
+  const C1 = "1_codigo_catalogo", C3 = "3_mais_objeto_servico", C4 = "4_mais_fornecedor";
+  const ofi = rows[0].indicador_oficial;
+  const max = Math.max(...rows.filter(r => r.camada === C3).map(r => r.pct_total));
+  const linha = (r, cor, nome) => {
+    const w = Math.max(r.pct_total / max * 100, 0.6);
+    return `<div class="bar-line"><span class="bar" tabindex="0" style="--c:var(${cor});width:calc(${w}% - 7.5rem)" data-tip="${esc(`<b>${nome}</b><br>${r.ano === 2025 ? "2025 (provisório)" : r.ano}: <b>${pctFmt(r.pct_total)}</b> do valor homologado<br>${mi(r.valor)} · ${nf(r.n_itens)} itens`)}"></span><span class="bar-v">${pctFmt(r.pct_total)} <em>${mi(r.valor)}</em></span></div>`;
+  };
+  const anos = [2023, 2024, 2025];
+  const corpo = anos.map(a => {
+    const h = get(C1, a), p = get(C3, a);
+    const x = p.pct_total / h.pct_total;
+    return `<div class="yr"><span class="y">${a === 2025 ? "2025*" : a}</span>${linha(h, "--hoje", `Hoje: ${ofi}, só código`)}${linha(p, "--amb", "Proposta: código + descrição + objeto")}</div><div class="yr" style="margin-top:-6px"><span></span><span class="mult">${x >= 1.05 ? "× " + nf(x, { maximumFractionDigits: x >= 10 ? 0 : 1 }) + " o valor oficial" : "praticamente igual ao oficial"}</span></div>`;
+  }).join("");
+  const tab = `<details><summary>Ver em tabela, com a camada descartada</summary><div class="tbl-wrap" style="margin-top:8px"><table class="list" style="min-width:520px"><thead><tr><th>Ano</th><th>Camada</th><th style="text-align:right">% do total</th><th style="text-align:right">Valor</th><th style="text-align:right">Itens</th></tr></thead><tbody>${anos.map(a => ["1_codigo_catalogo", "2_mais_descricao_item", "3_mais_objeto_servico", "4_mais_fornecedor"].map((c, i) => { const r = get(c, a); const nome = ["1 · código (oficial)", "2 · + descrição", "3 · + objeto (proposta)", "4 · + fornecedor (descartada)"][i]; return `<tr><td>${a === 2025 ? "2025*" : a}</td><td>${nome}</td><td class="r">${pctFmt(r.pct_total)}</td><td class="r">${mi(r.valor)}</td><td class="r">${nf(r.n_itens)}</td></tr>`; }).join("")).join("")}</tbody></table></div></details>`;
+  el.innerHTML = `<div class="chart-title">Quanto do valor homologado o tema representa, antes e depois das novas camadas</div>
+    <div class="legend"><span><i class="sw" style="--c:var(--hoje)"></i>Hoje: ${ofi} oficial, só código de catálogo</span><span><i class="sw" style="--c:var(--amb)"></i>Proposta: código + descrição + objeto</span></div>
+    ${corpo}${tab}`;
+});
+document.querySelectorAll(".bar[data-tip]").forEach(b => {
+  const on = ev => mostrarTip(ev, b.dataset.tip);
+  b.addEventListener("mouseenter", on); b.addEventListener("focus", on);
+  b.addEventListener("mouseleave", esconderTip); b.addEventListener("blur", esconderTip);
+});
+window.addEventListener("scroll", esconderTip, { passive: true });
+
+// ---------- trabalho decente: números ----------
+(function () {
+  const u = EXPLO.td.universo, c = EXPLO.td.catadores, m = EXPLO.td.mencoes;
+  const u25 = u.find(r => r.ano === 2025), u23 = u.find(r => r.ano === 2023);
+  const catTot = c.reduce((s, r) => s + r.valor, 0), catN = c.reduce((s, r) => s + r.n_itens, 0);
+  const menN = m.reduce((s, r) => s + r.n_contratacoes, 0);
+  const bi = v => "R$ " + nf(v / 1e9, { maximumFractionDigits: 1 }) + " bi";
+  document.getElementById("td-kpis").innerHTML = [
+    [bi(u25.valor_mao_obra), `em serviços com dedicação exclusiva de mão de obra em 2025*, ${nf(u25.pct_valor_mao_obra, { maximumFractionDigits: 1 })}% do total (${nf(u23.pct_valor_mao_obra, { maximumFractionDigits: 1 })}% em 2023)`],
+    [nf(u25.n_contratacoes_mao_obra), "contratações desse tipo em 2025*, onde cláusulas trabalhistas mais pesam"],
+    ["R$ " + nf(catTot / 1e3, { maximumFractionDigits: 0 }) + " mil", `em ${catN} itens contratados com cooperativas de catadores por dispensa (art. 75, IV, j) em três anos`],
+    [nf(menN), "contratações em três anos citam egressos do sistema prisional, vítimas de violência ou trabalho escravo/infantil no objeto"]
+  ].map(([b, s]) => `<div class="kpi"><b class="num">${b}</b><span>${s}</span></div>`).join("");
+})();
+
+// ---------- propostas ----------
+const PROP = {
+  "prop-trabalho": [
+    { c: "TD-1", n: "Fornecedores no Cadastro de Empregadores", v: "alta", q: "Quanto do dinheiro foi para empresas ou pessoas flagradas com trabalho análogo à escravidão?", f: "valor homologado a CNPJs e CPFs presentes no Cadastro de Empregadores do Ministério do Trabalho na data do resultado ÷ valor homologado total × 100", fonte: "BDNCP + Cadastro de Empregadores (público, atualizado a cada semestre)", ler: "A meta natural é zero. Qualquer valor acima disso é um alerta a investigar caso a caso." },
+    { c: "TD-2", n: "Peso dos serviços com mão de obra exclusiva", v: "alta", q: "Quanto das compras está em contratos em que o governo depende diretamente do trabalho de terceirizados?", f: "valor homologado de serviços com dedicação exclusiva de mão de obra ÷ valor homologado total × 100", fonte: "BDNCP (objeto da contratação). Calculado acima: 1,7%, 3,0% e 3,1%*", ler: "Não é bom nem ruim. Define o universo onde TD-3 e TD-4 importam e onde a fiscalização trabalhista deve se concentrar." },
+    { c: "TD-3", n: "Remuneração nas fornecedoras de mão de obra", v: "media", q: "Os terceirizados que trabalham para o governo ganham mais ou menos que trabalhadores da mesma ocupação no mercado?", f: "remuneração média nas fornecedoras de TD-2 ÷ remuneração média da mesma ocupação (CBO) e UF no mercado. É um quociente locacional, como S4 a S9", fonte: "BDNCP + RAIS identificada, cruzadas pelo CNPJ (mesma rotina dos indicadores sociais do projeto)", ler: "Acima de 1, os terceirizados do governo ganham mais que o mercado." },
+    { c: "TD-4", n: "Rotatividade nas fornecedoras de mão de obra", v: "media", q: "As empresas que prestam serviço ao governo trocam mais ou menos de trabalhadores que o mercado?", f: "desligamentos no ano ÷ vínculos médios, nas fornecedoras de TD-2, comparado à mesma razão no mercado do mesmo setor", fonte: "BDNCP + RAIS identificada", ler: "Abaixo de 1 é melhor: menos rotatividade que o mercado sugere vínculos mais estáveis." },
+    { c: "TD-5", n: "Contratações com reserva de vagas", v: "baixa", q: "Em quantos editais o governo exigiu contratar mulheres vítimas de violência ou egressos do sistema prisional (art. 25, §9º)?", f: "contratações cujo edital prevê a reserva ÷ contratações de serviços com mão de obra × 100", fonte: "Texto dos editais e termos de referência, hoje fora do BDNCP. No objeto, a menção é rara", ler: "Mais alto quer dizer uso maior do instrumento previsto na lei." }
+  ],
+  "prop-regeneracao": [
+    { c: "RG-1", n: "A4 ampliado", v: "alta", q: "Quanto do valor foi para recuperar e regenerar o meio ambiente, contando também o que só aparece no texto?", f: "valor homologado de itens com código da lista de regeneração, ou com termos de regeneração na descrição, ou (serviços) no objeto ÷ valor homologado total × 100", fonte: "BDNCP. Calculado no gráfico acima: 0,053%, 0,033% e 0,036%*", ler: "Publicar ao lado do A4 oficial, para manter a série comparável. Boa parte do valor de 2023 e 2024 vem de contratos de apoio técnico aos programas ambientais da transposição do rio São Francisco." },
+    { c: "RG-2", n: "Área em recuperação contratada", v: "media", q: "Quantos hectares o governo contratou para reflorestar ou recuperar?", f: "soma dos hectares citados no objeto das contratações de RG-1 (por exemplo, “reflorestamento em área de 26 hectares”)", fonte: "BDNCP, com extração do número de hectares do texto", ler: "Indicador físico, não monetário. Mostra a escala da ação, que o valor sozinho esconde." },
+    { c: "RG-3", n: "Mudas nativas nas compras de mudas", v: "media", q: "Das mudas que o governo compra, quanto é de espécies nativas?", f: "valor de mudas com espécie nativa na descrição ÷ valor total de mudas × 100", fonte: "BDNCP (descrição do item, campo “espécie”) + lista de espécies nativas por bioma", ler: "Mais alto quer dizer compras que de fato ajudam a regenerar ecossistemas, e não só paisagismo." }
+  ],
+  "prop-circular": [
+    { c: "EC-1", n: "A2 ampliado", v: "alta", q: "Quanto do valor foi para reciclar, reparar, remanufaturar ou compostar, contando também o que só aparece no texto?", f: "valor homologado de itens com código da lista de economia circular, ou com termos na descrição, ou (serviços) no objeto ÷ valor homologado total × 100", fonte: "BDNCP. Calculado no gráfico acima: 0,054%, 0,037% e 0,043%*", ler: "O ganho sobre o A2 é pequeno: o limite está mais na prática de compra do que na medição." },
+    { c: "EC-2", n: "Contratação de cooperativas de catadores", v: "alta", q: "O governo usa a dispensa de licitação que a lei criou para contratar catadores?", f: "valor homologado com amparo no art. 75, IV, j da Lei nº 14.133 por ano, e número de órgãos que usaram", fonte: "BDNCP (amparo legal, campo nativo)", ler: "Hoje é quase nada: cerca de R$ 49 mil em três anos. Liga economia circular e trabalho decente." },
+    { c: "EC-3", n: "Reparo antes da compra nova", v: "media", q: "Quanto do gasto com manutenção usa peças recondicionadas, recapagem e remanufatura?", f: "valor de serviços de manutenção com reúso (recapagem, peças recondicionadas, toner remanufaturado) ÷ valor total de manutenção × 100", fonte: "BDNCP (descrição e objeto)", ler: "Mais alto quer dizer bens que duram mais e menos compras de itens novos." }
+  ],
+  "prop-limpas": [
+    { c: "TL-1", n: "A1 ampliado", v: "alta", q: "Quanto do valor foi para tecnologias limpas, contando usinas solares e veículos elétricos contratados como serviço?", f: "valor homologado de itens com código da lista de tecnologias limpas, ou com termos na descrição, ou (serviços) no objeto ÷ valor homologado total × 100", fonte: "BDNCP. Calculado no gráfico acima: 0,052%, 0,125% e 0,146%*", ler: "Cerca de seis vezes o A1 oficial em 2025. A maior parte do ganho vem de energia solar (78% do valor capturado por texto em 2025)." },
+    { c: "TL-2", n: "Potência solar contratada", v: "media", q: "Quantos quilowatts-pico (kWp) de geração solar o governo contratou por ano?", f: "soma da potência citada no objeto ou na descrição (por exemplo, “usina fotovoltaica on grid de 247,80 kWp”)", fonte: "BDNCP, com extração do número e da unidade do texto", ler: "Indicador físico: permite estimar energia gerada e emissões evitadas." },
+    { c: "TL-3", n: "Eletrificação da frota", v: "media", q: "Dos veículos que o governo compra ou aluga, quanto é elétrico ou híbrido?", f: "valor de compra e locação de veículos elétricos ou híbridos ÷ valor total de compra e locação de veículos × 100", fonte: "BDNCP (códigos de veículos e locação + termos “elétrico”, “híbrido”)", ler: "Usa um denominador próprio, os veículos, e por isso não fica minúsculo como os indicadores sobre o total." }
+  ]
+};
+const VI = { alta: "Viabilidade alta", media: "Viabilidade média", baixa: "Viabilidade baixa" };
+Object.entries(PROP).forEach(([id, lista]) => {
+  document.getElementById(id).innerHTML = lista.map(p => `<div class="prop"><div class="prop-top"><h4><span class="cod k-${p.c.startsWith("TD") ? "soc" : "amb"}" data-fixo style="margin-right:8px">${p.c}</span>${esc(p.n)}</h4><span class="viab ${p.v}">${VI[p.v]}</span></div>
+    <dl><dt>Pergunta</dt><dd>${esc(p.q)}</dd><dt>Cálculo</dt><dd>${esc(p.f)}</dd><dt>Fonte</dt><dd>${esc(p.fonte)}</dd><dt>Como ler</dt><dd>${esc(p.ler)}</dd></dl></div>`).join("");
+});
+
+// ---------- códigos no texto: sempre com a cor do eixo ----------
+(function () {
+  document.querySelectorAll(".cod[data-c]").forEach(el => el.classList.add("k-" + eixoDe(el.dataset.c)));
+  const re = /\b(\d{3}\.[ESAG]\.\d{3}|[ESAG]\d{1,2})\b/g;
+  const pular = "script, style, code, .cod, button, textarea, input, .tip";
+  const walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT, {
+    acceptNode: n => (re.lastIndex = 0, re.test(n.nodeValue) && !n.parentElement.closest(pular)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+  });
+  const nos = []; while (walker.nextNode()) nos.push(walker.currentNode);
+  nos.forEach(n => {
+    const frag = document.createDocumentFragment();
+    let i = 0; const s = n.nodeValue; re.lastIndex = 0; let m;
+    while ((m = re.exec(s))) {
+      frag.append(s.slice(i, m.index));
+      const sp = document.createElement("span");
+      sp.className = "cod k-" + eixoDe(m[1]); sp.textContent = m[1];
+      frag.append(sp); i = m.index + m[1].length;
+    }
+    frag.append(s.slice(i));
+    n.replaceWith(frag);
+  });
+})();
+
+// ---------- códigos: passar o mouse mostra o nome do indicador ----------
+(function () {
+  const porCod = {};
+  IND.forEach(r => {
+    const info = { ref: r.Codigo_Referencia, fin: r.Codigo_Final, nome: r.Nome_Indicador, eixo: EIXOS[r.Eixo].nome, p: (S[r.Codigo_Referencia] || {}).p, ficha: true };
+    porCod[r.Codigo_Referencia] = info; porCod[r.Codigo_Final] = info;
+  });
+  Object.values(PROP).flat().forEach(p => { porCod[p.c] = { ref: p.c, nome: p.n, eixo: p.c.startsWith("TD") ? "Social" : "Ambiental", p: p.q, prop: true }; });
+  const PEND = {
+    G2: "Intensidade financeira de soluções inovadoras", G7: "Número médio de licitantes por modalidade", G8: "Número médio de licitantes por objeto", G9: "Número médio de licitantes por porte",
+    E12: "Dependência externa", E15: "Compras de energia", E20: "Racionalização de bens móveis",
+    A13: "Energia de alta emissão e concentração carbônica", A14: "Energia de alta emissão e concentração carbônica", A15: "Energia de alta emissão e concentração carbônica", A16: "Energia de alta emissão e concentração carbônica", A17: "Energia de alta emissão e concentração carbônica",
+    S5: "Compras junto a negócios de impacto", S10: "Publicações com menção a inclusão", S12: "Publicações com menção a grupos tradicionais"
+  };
+  const nomeEixo = { eco: "Econômico", soc: "Social", amb: "Ambiental", ges: "Gestão" };
+  Object.entries(PEND).forEach(([c, n]) => { if (!porCod[c]) porCod[c] = { ref: c, nome: n, eixo: nomeEixo[eixoDe(c)], pend: true }; });
+
+  const html = i => `<b>${esc(i.ref)}${i.fin ? " · " + esc(i.fin) : ""}</b> <span style="opacity:.75">· ${esc(i.eixo)}</span><br><b>${esc(i.nome)}</b>`
+    + (i.p ? `<br><span style="opacity:.85">${esc(i.p)}</span>` : "")
+    + `<br><span style="opacity:.65;font-size:.76rem">${i.ficha ? "Clique para abrir a ficha" : i.prop ? "Indicador proposto (Parte 6)" : "Ainda não calculado (Parte 5)"}</span>`;
+
+  document.querySelectorAll(".cod").forEach(el => {
+    const c = el.dataset.ref || el.dataset.c || el.textContent.trim();
+    const i = porCod[c === "024.S.001" ? "P_familiar_indig_quil_ass" : c];
+    if (!i) return;
+    el.classList.add("has-info");
+    el.setAttribute("aria-label", `${c}: ${i.nome}`);
+    if (el.tagName !== "BUTTON") el.tabIndex = 0;
+    const on = ev => mostrarTip(ev, html(i));
+    el.addEventListener("mouseenter", on); el.addEventListener("focus", on);
+    el.addEventListener("mouseleave", esconderTip); el.addEventListener("blur", esconderTip);
+    if (i.ficha && el.tagName !== "BUTTON" && !el.closest("#cards summary")) {
+      el.addEventListener("click", () => { esconderTip(); irPara(i.ref); });
+      el.addEventListener("keydown", ev => { if (ev.key === "Enter") { esconderTip(); irPara(i.ref); } });
+    }
+  });
+  window.addEventListener("scroll", esconderTip, { passive: true });
+})();
+
+// ---------- sumário: marca a seção visível ----------
+(function () {
+  const links = [...document.querySelectorAll(".toc a")];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const io = new IntersectionObserver(ents => {
+    ents.forEach(en => { if (en.isIntersecting) { links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + en.target.id)); } });
+  }, { rootMargin: "-30% 0px -60% 0px" });
+  secs.forEach(s => s && io.observe(s));
+})();
+</script>
+
+
+</body>
+</html>

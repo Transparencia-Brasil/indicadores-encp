@@ -21,80 +21,116 @@ contando variantes e especificações alternativas).
 
 ## Por onde começar
 
+A documentação para leitura está publicada em
+**<https://transparencia-brasil.github.io/indicadores-encp/>** (índice em
+[`docs/index.html`](docs/index.html)).
+
 | Se você quer… | Vá para |
 |---|---|
-| uma explicação simples de cada indicador | [`guia_didatico_indicadores_ENCP.html`](guia_didatico_indicadores_ENCP.html) |
-| ler os resultados | [`Relat_planilhas/Produto_3_JO_267665_final_assinado.pdf`](Relat_planilhas/Produto_3_JO_267665_final_assinado.pdf) |
-| consultar um indicador específico | [`Relat_planilhas/Base_Final_67_Indicadores_ENCP.xlsx`](Relat_planilhas/Base_Final_67_Indicadores_ENCP.xlsx) |
-| entender como um indicador é definido | [`metodologia_indicadores_BDNCP.md`](metodologia_indicadores_BDNCP.md) |
-| entender os indicadores sociais que usam a RAIS | [`metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md`](metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md) |
-| ver a consulta SQL que o produz | [`nota_sql_indicadores.md`](nota_sql_indicadores.md) |
-| saber como a base foi construída | [`GUIA_PIPELINE_BDNCP.md`](GUIA_PIPELINE_BDNCP.md) |
-| conhecer a estrutura da base | [`Memória_Base_BDNCP.md`](Mem%C3%B3ria_Base_BDNCP.md) |
-| rodar ou auditar o código | [`R/`](R/), na ordem numérica |
+| uma explicação simples de cada indicador | [`guia_didatico_indicadores_ENCP.html`](docs/tasks/indicadores-encp/docs/guia_didatico_indicadores_ENCP.html) |
+| ler os resultados | [`Produto_3_JO_267665_final_assinado.pdf`](docs/referencias/Produto_3_JO_267665_final_assinado.pdf) |
+| consultar um indicador específico | [`Base_Final_67_Indicadores_ENCP.xlsx`](tasks/indicadores-encp/inputs/Base_Final_67_Indicadores_ENCP.xlsx) |
+| entender como um indicador é definido | [`metodologia_indicadores_BDNCP.md`](tasks/indicadores-encp/docs/metodologia_indicadores_BDNCP.md) |
+| entender os indicadores sociais que usam a RAIS | [`metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md`](tasks/indicadores-encp/docs/metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md) |
+| ver a consulta SQL que o produz | [`nota_sql_indicadores.md`](tasks/indicadores-encp/docs/nota_sql_indicadores.md) |
+| saber como a base foi construída | [`GUIA_PIPELINE_BDNCP.md`](src/ETL/construcao-bdncp/docs/GUIA_PIPELINE_BDNCP.md) |
+| conhecer a estrutura da base | [`Memória_Base_BDNCP.md`](src/ETL/construcao-bdncp/docs/Mem%C3%B3ria_Base_BDNCP.md) |
+| rodar ou auditar o código | [`src/ETL/`](src/ETL/) e [`tasks/`](tasks/), na ordem numérica |
 
-Todos os documentos têm versão `.html` para leitura no navegador. Os `.md` são a
-fonte — é neles que se edita. A exceção é o `guia_didatico_indicadores_ENCP.html`,
+Os `.md` são a fonte — é neles que se edita. A versão `.html` de cada um fica em
+`docs/`, no mesmo caminho relativo, e é a que o site publica (veja
+[Publicação](#publicação)). A exceção é o `guia_didatico_indicadores_ENCP.html`,
 escrito direto em HTML e sem `.md` correspondente: é o material didático para
 gestores, com os 67 indicadores em linguagem simples e uma seção exploratória de
 novos indicadores (trabalho decente, regeneração, economia circular e tecnologias
-limpas), cujos números vêm de `R/10_exploracao_novos_indicadores.R`.
+limpas), cujos números vêm de `tasks/novos-indicadores/src/10_exploracao_novos_indicadores.R`.
 
 ---
 
 ## Estrutura
 
+```text
+src/ETL/construcao-bdncp/      etapas 01–06c: dos CSVs à base do Executivo Federal
+  src/R/                       scripts
+  docs/                        guia do pipeline e memória da base (.md)
+  outputs/diagnosticos/        conferências de cada etapa (.xlsx)
+tasks/
+  tabulacoes-preliminares/     07: tabulações exploratórias da base
+  indicadores-encp/            08–09: cálculo, consolidação e entrega dos indicadores
+    src/                       scripts 08_* e 09_*
+    inputs/                    base dos 67, comparativos e planilhas de curadoria
+    outputs/                   planilhas de indicadores (indicadores_total.xlsx)
+    docs/                      metodologias, nota SQL e dashboard (.md/.Rmd)
+  novos-indicadores/           10: exploração de novos indicadores (não oficiais)
+docs/                          site publicado (GitHub Pages): HTMLs + index.html
+  referencias/                 PDFs de acesso restrito — não publicados no site
+dados/                         base em parquet — fora do Git (veja dados/README.md)
 ```
-raiz/              documentação metodológica e referências
-R/                 19 scripts, do download à entrega
-dados/             base construída, parquets e diagnósticos
-Relat_planilhas/   relatório final, base dos 67 e curadoria
-```
 
-**Raiz** — cinco documentos metodológicos, cada um em `.md` + `.html`:
+Cada task segue o padrão `src/` (código), `inputs/` (o que ela lê além da base),
+`outputs/` (o que ela grava) e `docs/` (fontes da documentação).
 
-- `GUIA_PIPELINE_BDNCP` — como a base foi montada, decisão a decisão
-- `Memória_Base_BDNCP` — estrutura, campos e grain da base
-- `metodologia_indicadores_BDNCP` — definição de cada indicador, com errata
-- `metodologia_indicadores_sociais_RAIS_CNPJ_COMP` — os que exigem a RAIS
-- `nota_sql_indicadores` — as consultas SQL (também em `.xlsx`)
+**O pipeline em ordem:**
 
-Mais três PDFs de referência (plano de trabalho, manual da API, capítulo de
-livro) e o `.Rproj`.
+| Scripts | Etapa | Onde |
+|---|---|---|
+| `01`–`05` | download dos CSVs, conversão em parquet, API de fornecedores, construção do BDNCP | `src/ETL/construcao-bdncp/src/R/` |
+| `06`–`06c` | tratamento, deduplicação e recorte do Executivo Federal | `src/ETL/construcao-bdncp/src/R/` |
+| `07` | tabulações preliminares | `tasks/tabulacoes-preliminares/src/` |
+| `08_*` | cálculo dos indicadores — cinco scripts | `tasks/indicadores-encp/src/` |
+| `09_*` | consolidação, planilha de entrega e dashboard | `tasks/indicadores-encp/src/` e `docs/` |
+| `10` | exploração de novos indicadores (não oficiais) | `tasks/novos-indicadores/src/` |
 
-**`R/`** — o pipeline em ordem:
+O dashboard é a saída renderizada de `tasks/indicadores-encp/docs/09_dashboard.Rmd`,
+publicada em `docs/tasks/indicadores-encp/docs/09_dashboard.html`.
 
-| Scripts | Etapa |
-|---|---|
-| `01`–`05` | download dos CSVs, conversão em parquet, API de fornecedores, construção do BDNCP |
-| `06`–`06c` | tratamento, deduplicação e recorte do Executivo Federal |
-| `07` | tabulações preliminares |
-| `08_*` | cálculo dos indicadores — cinco scripts |
-| `09_*` | consolidação, planilha de entrega e dashboard |
-| `10` | exploração de novos indicadores (não oficiais) → `dados/diagnosticos/novos_indicadores_exploratorio.xlsx` |
+**`tasks/indicadores-encp/inputs/`** — base dos 67 indicadores (que também é a
+tabela De-Para entre códigos oficiais e códigos dos scripts), dois comparativos
+(OCP e iniciativas da ENCP) e as planilhas de curadoria lidas pelos scripts 08.
+Tem README próprio descrevendo cada arquivo.
 
-O `09_dashboard.html` é a saída renderizada do `.Rmd` — abre direto no navegador,
-sem precisar rodar nada.
-
-**`dados/`** — `parquet/` guarda a base bruta particionada por ano (2021 a 2025,
-janela mais larga que a analítica), com os fornecedores em blocos;
-`parquet_familia/` traz os parquets consolidados por família — contratações,
-itens, resultados e fornecedores, um arquivo cada, reunindo todos os anos;
-`bdncp_executivo_federal.parquet` é a base analítica final; `diagnosticos/`
-reúne as conferências feitas ao longo do tratamento; e `indicadores/` traz a
-planilha consolidada, `indicadores_total.xlsx`.
-
-**`Relat_planilhas/`** — a entrega: relatório assinado, base dos 67 indicadores,
-dois comparativos (OCP e iniciativas da ENCP) e a subpasta de curadoria. Tem
-README próprio descrevendo cada arquivo.
+**`docs/referencias/`** — relatório final assinado (Produto 3), plano de
+trabalho, manual da API e um capítulo de livro. Ficam no repositório, mas o
+`docs/_config.yml` os exclui do site.
 
 ---
 
-## Três coisas a saber antes de usar
+## Dados
 
-**Git LFS é obrigatório.** Os parquets somam cerca de 2,6 GB e estão sob LFS.
-Sem `git lfs install` antes do clone, você recebe ponteiros de texto no lugar
-dos dados.
+A base não está no GitHub: os parquets somam cerca de 2,6 GB e estão no
+`.gitignore`. O [`dados/README.md`](dados/README.md) diz onde obtê-los e onde
+colocá-los. Com `dados/bdncp_executivo_federal.parquet` no lugar, as tasks 07–10
+rodam direto; as etapas 01–06c reconstroem a base do zero (~20 GB de CSV).
+
+O `.gitattributes` mantém os parquets configurados para **Git LFS** — a forma
+que o projeto previa para versioná-los. Hoje nenhum parquet é versionado, então
+o LFS não envia nada; para versionar, basta tirar os parquets do `.gitignore`
+(com `git lfs install` feito na máquina).
+
+---
+
+## Publicação
+
+O site é servido pelo GitHub Pages a partir de `docs/` no branch `main`.
+**Atenção:** no plano da organização, o site é **público** mesmo com o
+repositório privado. Só entra em `docs/` o que pode ser lido por qualquer pessoa;
+dados com CPF ou nomes de pessoas físicas (como a amostra em
+`tasks/tabulacoes-preliminares/outputs/`) nunca vão para lá.
+
+Para publicar um documento editado:
+
+```sh
+Rscript _render-docs.R tasks/indicadores-encp/docs/metodologia_indicadores_BDNCP.md
+```
+
+O script gera o HTML no caminho espelhado em `docs/`, reescreve os links (`.md` →
+`.html`; código → URL no GitHub, via `_links.lua`) e atualiza o
+`docs/file-structure.json`, que alimenta o índice. Títulos e descrições do índice
+são editados à mão nesse JSON; documentos novos entram em "Sem classificação".
+
+---
+
+## Quatro coisas a saber antes de usar
 
 **A base só tem grain de item sob `OutMGI = 0`.** O arquivo bruto tem 13,6
 milhões de linhas para bem menos itens distintos: além das duplicatas já
@@ -105,6 +141,10 @@ preservar a informação em vez de apagá-la. As duplicatas e demais ocorrência
 problemáticas são marcadas, não excluídas, e o `OutMGI` recupera a
 granularidade desejada no momento das tabulações e da construção dos
 indicadores. Assim toda exclusão permanece auditável.
+
+**Alguns insumos ficam fora do repositório.** A RAIS identificada, usada por
+`08_indicadores_aprovados_RAIS_CNPJ_COMP.R`, é indicada pela variável de ambiente
+`DIR_RAIS`. O mapa do dashboard lê `dados/assets/brazil-states.geojson`.
 
 **O G6 foi retificado em agosto de 2026.** Passou do grain de contratação para o
 de item: de 84,99 / 88,19 / 88,60 para **78,29 / 81,51 / 83,51**. Se você

@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Guia do Pipeline BDNCP — MGI/CEPAL</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root {
+--fg: #1a1d21;
+--fg-soft: #5b6570;
+--bg: #ffffff;
+--bg-soft: #f6f7f9;
+--border: #dfe3e8;
+--accent: #1f5fa8;
+--accent-soft: #eaf1f9;
+--warn-bg: #fdf6e3;
+--warn-border: #e0b84c;
+--code-bg: #f2f4f6;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--fg: #dfe4ea;
+--fg-soft: #9aa4b0;
+--bg: #16191d;
+--bg-soft: #1e2228;
+--border: #333a43;
+--accent: #6fa8e0;
+--accent-soft: #1c2733;
+--warn-bg: #2a2418;
+--warn-border: #8a6f2a;
+--code-bg: #21262d;
+}
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+margin: 0 auto;
+padding: 3rem 1.5rem 6rem;
+max-width: 54rem;
+background: var(--bg);
+color: var(--fg);
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto,
+"Helvetica Neue", Arial, sans-serif;
+font-size: 16.5px;
+line-height: 1.65;
+overflow-wrap: break-word;
+}
+h1, h2, h3, h4 {
+line-height: 1.25;
+font-weight: 650;
+margin: 2.4em 0 0.7em;
+letter-spacing: -0.011em;
+}
+h1 {
+font-size: 2.05rem;
+margin-top: 0;
+padding-bottom: 0.5rem;
+border-bottom: 2px solid var(--border);
+}
+h2 {
+font-size: 1.5rem;
+padding-bottom: 0.3rem;
+border-bottom: 1px solid var(--border);
+}
+h3 { font-size: 1.18rem; }
+h4 { font-size: 1.02rem; color: var(--fg-soft); }
+p { margin: 0.85em 0; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+hr {
+border: 0;
+border-top: 1px solid var(--border);
+margin: 2.6em 0;
+}
+
+.table-wrap, table { display: block; }
+table {
+width: 100%;
+overflow-x: auto;
+border-collapse: collapse;
+margin: 1.4em 0;
+font-size: 0.92em;
+font-variant-numeric: tabular-nums;
+}
+thead th {
+background: var(--bg-soft);
+text-align: left;
+font-weight: 620;
+white-space: nowrap;
+}
+th, td {
+border: 1px solid var(--border);
+padding: 0.44em 0.7em;
+vertical-align: top;
+}
+tbody tr:nth-child(even) { background: var(--bg-soft); }
+
+td[style*="right"], th[style*="right"] { text-align: right !important; }
+
+code {
+background: var(--code-bg);
+border-radius: 4px;
+padding: 0.13em 0.36em;
+font-size: 0.88em;
+font-family: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas,
+"Liberation Mono", monospace;
+}
+pre {
+background: var(--code-bg);
+border: 1px solid var(--border);
+border-radius: 7px;
+padding: 0.9rem 1rem;
+overflow-x: auto;
+line-height: 1.5;
+font-size: 0.86em;
+}
+pre code { background: none; padding: 0; font-size: 1em; }
+
+blockquote {
+margin: 1.3em 0;
+padding: 0.75em 1.1em;
+background: var(--accent-soft);
+border-left: 4px solid var(--accent);
+border-radius: 0 6px 6px 0;
+color: var(--fg);
+}
+blockquote > :first-child { margin-top: 0; }
+blockquote > :last-child { margin-bottom: 0; }
+blockquote table { font-size: 0.88em; }
+
+blockquote:has(strong:first-child) { background: var(--warn-bg); border-left-color: var(--warn-border); }
+ul, ol { padding-left: 1.5em; }
+li { margin: 0.3em 0; }
+li > ul, li > ol { margin: 0.3em 0; }
+
+nav#TOC {
+background: var(--bg-soft);
+border: 1px solid var(--border);
+border-radius: 8px;
+padding: 1.1rem 1.4rem;
+margin: 2rem 0 3rem;
+font-size: 0.94em;
+}
+nav#TOC > ul { margin: 0; padding-left: 1.2em; }
+nav#TOC ul { list-style: none; padding-left: 1.1em; }
+nav#TOC > ul > li { margin: 0.28em 0; }
+nav#TOC a { text-decoration: none; }
+nav#TOC a:hover { text-decoration: underline; }
+
+header#title-block-header h1.title {
+margin-bottom: 0.2em;
+}
+@media print {
+body { max-width: none; padding: 0; font-size: 11pt; }
+pre, table, blockquote { page-break-inside: avoid; }
+h1, h2, h3 { page-break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Guia do Pipeline BDNCP — MGI/CEPAL</h1>
+</header>
+<p><strong>Projeto:</strong> Análise de Compras Públicas (Lei
+14.133/2021)<br />
+<strong>Scripts:</strong> <code>src/ETL/construcao-bdncp/src/R/</code> (01–06c) e <code>tasks/*/src/</code> (07–10)<br />
+<strong>Última atualização:</strong> agosto de 2026</p>
+<hr />
+<h2 id="sumário">Sumário</h2>
+<ol type="1">
+<li><a href="#1-visão-geral">Visão geral</a></li>
+<li><a href="#2-pré-requisitos">Pré-requisitos</a></li>
+<li><a href="#3-estrutura-de-pastas">Estrutura de pastas</a></li>
+<li><a href="#4-script-01--download-dos-csvs">Script 01 — Download dos
+CSVs</a></li>
+<li><a href="#5-script-02--conversão-csv--parquet">Script 02 — Conversão
+CSV → Parquet</a></li>
+<li><a href="#6-script-03--fornecedores-via-api">Script 03 —
+Fornecedores via API</a></li>
+<li><a href="#7-script-04--normalização-de-colunas">Script 04 —
+Normalização de colunas</a></li>
+<li><a href="#8-script-05--construção-do-bdncp">Script 05 — Construção
+do BDNCP</a></li>
+<li><a href="#9-script-06--tratamento-de-qualidade">Script 06 —
+Tratamento de qualidade</a></li>
+<li><a href="#10-script-06b--reclassificação-de-duplicatas">Script 06b —
+Reclassificação de duplicatas</a></li>
+<li><a href="#11-script-06c--base-executivo-federal">Script 06c — Base
+Executivo Federal</a></li>
+<li><a href="#12-script-07--tabulações-preliminares-simples">Script 07 —
+Tabulações preliminares simples</a></li>
+<li><a href="#13-problemas-encontrados-e-soluções">Problemas encontrados
+e soluções</a></li>
+<li><a href="#14-reprodutibilidade">Reprodutibilidade</a></li>
+</ol>
+<hr />
+<h2 id="1-visão-geral">1. Visão geral</h2>
+<p>Este pipeline constrói o <strong>BDNCP</strong> (Base de Dados de
+Contratações do PNCP) a partir dos dados abertos do ComprasGov/SEGES,
+referentes à <strong>Lei 14.133/2021</strong> (Nova Lei de Licitações).
+O objetivo é produzir uma base analítica unificada e limpa, a partir da
+qual são geradas tabulações preliminares para o relatório MGI/CEPAL.</p>
+<h3 id="fontes-de-dados">Fontes de dados</h3>
+<table>
+<thead>
+<tr>
+<th>Fonte</th>
+<th>Tipo</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>repositorio.dados.gov.br/seges/comprasgov</td>
+<td>CSV (bulk)</td>
+<td>Contratações, itens e resultados por ano (2021–2025)</td>
+</tr>
+<tr>
+<td>dadosabertos.compras.gov.br (API REST)</td>
+<td>JSON paginado</td>
+<td>Cadastro de fornecedores ativos</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fluxo-resumido">Fluxo resumido</h3>
+<pre><code>01_download_csvs.R
+      ↓
+02_csv_para_parquet.R    03_fornecedores_api.R
+      ↓                           ↓
+04_normalizacao_nomes.R           |
+      ↓                           |
+05_construir_bdncp.R  ←-----------+
+      ↓
+06_tratamento_bdncp.R
+      ↓
+06b_reclassificacao_duplicatas.R
+      ↓
+      ├─→ 07_tabulacoes_preliminares_simples.R  ← lê bdncp_tratado.parquet
+      ↓
+06c_base_executivo_federal.R   → bdncp_executivo_federal.parquet
+      ↓
+(série 08 — indicadores)       ← lê bdncp_executivo_federal.parquet</code></pre>
+<blockquote>
+<p>O script 06c <strong>não é opcional</strong> no pipeline como um
+todo: é ele que produz a base sobre a qual roda toda a série 08 de
+indicadores. Ele é dispensável apenas para o script 07, que lê o
+<code>bdncp_tratado.parquet</code> (universo nacional) e aplica o
+recorte Executivo Federal dentro das próprias queries.</p>
+</blockquote>
+<hr />
+<h2 id="2-pré-requisitos">2. Pré-requisitos</h2>
+<h3 id="pacotes-r-necessários">Pacotes R necessários</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;DBI&quot;</span>, <span class="st">&quot;duckdb&quot;</span>, <span class="st">&quot;arrow&quot;</span>, <span class="st">&quot;dplyr&quot;</span>, <span class="st">&quot;purrr&quot;</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;httr2&quot;</span>, <span class="st">&quot;fs&quot;</span>, <span class="st">&quot;glue&quot;</span>, <span class="st">&quot;here&quot;</span>, <span class="st">&quot;openxlsx&quot;</span>, <span class="st">&quot;writexl&quot;</span>, <span class="st">&quot;readxl&quot;</span>, <span class="st">&quot;stringdist&quot;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div>
+<h3 id="versões-relevantes">Versões relevantes</h3>
+<ul>
+<li><strong>DuckDB ≥ 0.9.0</strong> — necessário para
+<code>rejects_table</code> (script 02). Os scripts 05/06/06b usam
+<code>ROW_NUMBER()</code>, <code>COUNT(*) OVER</code>,
+<code>SELECT * EXCLUDE</code> e <code>SELECT * RENAME</code>, também
+disponíveis a partir dessa faixa de versão.</li>
+<li><strong>R ≥ 4.1</strong> — para uso do pipe nativo
+<code>|&gt;</code>.</li>
+</ul>
+<h3 id="espaço-em-disco-valores-medidos-nesta-execução">Espaço em disco
+(valores medidos nesta execução)</h3>
+<ul>
+<li>CSVs brutos: ~15–20 GB</li>
+<li>Parquets por ano (zstd): ~3–5 GB</li>
+<li><code>bdncp_raw.parquet</code>: <strong>1,42 GB</strong> ·
+<code>bdncp_tratado.parquet</code>: <strong>1,84 GB</strong> ·
+<code>bdncp_executivo_federal.parquet</code>: <strong>0,84
+GB</strong></li>
+<li><code>dados/parquet_familia/</code>: ~0,5 GB</li>
+<li>Durante os scripts 06 e 06b existe um intermediário adicional
+(<code>bdncp_tmp.parquet</code> / <code>bdncp_tmp2.parquet</code>) do
+mesmo porte do <code>bdncp_tratado.parquet</code>, apagado ao final —
+reserve ~2 GB extras.</li>
+</ul>
+<hr />
+<h2 id="3-estrutura-de-pastas">3. Estrutura de pastas</h2>
+<pre><code>projeto mgi cepal/
+├── dados/
+│   ├── raw_csv/                   ← CSVs originais (script 01)
+│   ├── parquet/
+│   │   ├── contratacoes/ano=YYYY/dados.parquet
+│   │   ├── itens/ano=YYYY/dados.parquet
+│   │   ├── resultados/ano=YYYY/dados.parquet
+│   │   └── fornecedores/bloco_NNNN.parquet
+│   ├── parquet_normalizado/       ← Parquets com colunas renomeadas (script 04)
+│   │   ├── contratacoes/ano=YYYY/dados.parquet
+│   │   ├── itens/ano=YYYY/dados.parquet
+│   │   └── resultados/ano=YYYY/dados.parquet
+│   ├── parquet_familia/           ← Parquets consolidados por família (script 05)
+│   │   ├── contratacoes.parquet
+│   │   ├── itens.parquet
+│   │   ├── resultados.parquet
+│   │   └── fornecedores.parquet
+│   ├── bdncp_executivo_federal.parquet  ← Subconjunto EF (script 06c) — entrada da série 08
+│   ├── bdncp_raw.parquet          ← Base unificada bruta (script 05)
+│   ├── bdncp_tratado.parquet      ← Base com ObsMGI e OutMGI (scripts 06/06b)
+│   ├── bdncp.duckdb               ← Views DuckDB para consultas interativas (script 05)
+│   └── diagnosticos/
+│       ├── ...                    ← Diagnósticos dos scripts 02–06c
+│       └── tabulacoes_preliminares_simples_2025.xlsx  ← Tabulações (script 07)
+└── R/
+    ├── 01_download_csvs.R
+    ├── 02_csv_para_parquet.R
+    ├── 03_fornecedores_api.R
+    ├── 04_normalizacao_nomes.R
+    ├── 05_construir_bdncp.R
+    ├── 06_tratamento_bdncp.R
+    ├── 06b_reclassificacao_duplicatas.R
+    ├── 06c_base_executivo_federal.R
+    ├── 07_tabulacoes_preliminares_simples.R</code></pre>
+<blockquote>
+<p><strong>Atenção:</strong> o projeto usa <code>here::here()</code>
+para caminhos relativos. Abra sempre a partir do arquivo
+<code>.Rproj</code> na raiz do projeto.</p>
+</blockquote>
+<hr />
+<h2 id="4-script-01--download-dos-csvs">4. Script 01 — Download dos
+CSVs</h2>
+<p><strong>Arquivo:</strong> <code>01_download_csvs.R</code><br />
+<strong>Entrada:</strong> nenhuma<br />
+<strong>Saída:</strong> <code>dados/raw_csv/*.csv</code> (15 arquivos,
+~15–20 GB)</p>
+<h3 id="o-que-faz">O que faz</h3>
+<p>Baixa as três famílias de arquivos CSV do repositório de dados
+abertos do SEGES/ComprasGov para os anos 2021 a 2025:</p>
+<table>
+<thead>
+<tr>
+<th>Família</th>
+<th>Arquivo</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contratacoes</code></td>
+<td><code>comprasGOV-anual-VW_FT_PNCP_COMPRA-{ano}.csv</code></td>
+<td>Cabeçalho da contratação</td>
+</tr>
+<tr>
+<td><code>itens</code></td>
+<td><code>comprasGOV-anual-VW_FT_PNCP_COMPRA_ITEM-{ano}.csv</code></td>
+<td>Itens (grain do BDNCP)</td>
+</tr>
+<tr>
+<td><code>resultados</code></td>
+<td><code>comprasGOV-anual-VW_DM_PNCP_ITEM_RESULTADO-{ano}.csv</code></td>
+<td>Resultado por item</td>
+</tr>
+</tbody>
+</table>
+<h3 id="comportamento-de-retomada">Comportamento de retomada</h3>
+<p>O script verifica se o arquivo já existe no disco e tem tamanho &gt;
+0. Se sim, pula o download. Isso permite retomar execuções interrompidas
+sem reprocessar arquivos já baixados.</p>
+<h3 id="parâmetros-configuráveis">Parâmetros configuráveis</h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>anos  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2021</span>, <span class="dv">2022</span>, <span class="dv">2023</span>, <span class="dv">2024</span>, <span class="dv">2025</span>)  <span class="co"># anos a baixar</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">timeout =</span> <span class="dv">60</span> <span class="sc">*</span> <span class="dv">60</span>)                 <span class="co"># timeout de 1 hora por arquivo</span></span></code></pre></div>
+<hr />
+<h2 id="5-script-02--conversão-csv--parquet">5. Script 02 — Conversão
+CSV → Parquet</h2>
+<p><strong>Arquivo:</strong> <code>02_csv_para_parquet.R</code><br />
+<strong>Entrada:</strong> <code>dados/raw_csv/*.csv</code><br />
+<strong>Saída:</strong>
+<code>dados/parquet/{familia}/ano={ano}/dados.parquet</code><br />
+<strong>Diagnóstico:</strong>
+<code>src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_linhas_descartadas.xlsx</code></p>
+<h3 id="o-que-faz-1">O que faz</h3>
+<p>Converte cada CSV em Parquet particionado por ano usando DuckDB em
+modo streaming (sem carregar tudo na RAM). Adiciona uma coluna
+<code>ano</code> inteira como partição.</p>
+<p>A compressão utilizada é <strong>zstd</strong>, que oferece boa taxa
+de compressão com descompressão rápida.</p>
+<h3 id="tratamento-de-erros-de-parsing">Tratamento de erros de
+parsing</h3>
+<p>O DuckDB lê os CSVs com <code>ignore_errors=true</code>: linhas
+malformadas são descartadas silenciosamente em vez de interromper a
+conversão. Para rastrear o descarte real, o script gera um diagnóstico
+com três métodos:</p>
+<table>
+<thead>
+<tr>
+<th>Aba Excel</th>
+<th>Método</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_contagem_binaria</code></td>
+<td>Conta bytes <code>\n</code> no CSV</td>
+<td>Pode superestimar por <code>\n</code> dentro de campos entre
+aspas</td>
+</tr>
+<tr>
+<td><code>02_linhas_rejeitadas</code></td>
+<td><code>rejects_table</code> (DuckDB ≥ 0.9)</td>
+<td>Captura linhas rejeitadas com motivo</td>
+</tr>
+<tr>
+<td><code>03_verificacao_duckdb</code></td>
+<td><code>COUNT(*)</code> DuckDB no CSV vs Parquet</td>
+<td>Método mais confiável; diff = 0 significa sem descarte real</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Regra prática:</strong> confiar no Método 3
+(<code>03_verificacao_duckdb</code>). Se diff = 0, nenhuma linha foi
+perdida.</p>
+</blockquote>
+<hr />
+<h2 id="6-script-03--fornecedores-via-api">6. Script 03 — Fornecedores
+via API</h2>
+<p><strong>Arquivo:</strong> <code>03_fornecedores_api.R</code><br />
+<strong>Entrada:</strong> API REST
+<code>dadosabertos.compras.gov.br</code><br />
+<strong>Saída:</strong>
+<code>dados/parquet/fornecedores/bloco_NNNN.parquet</code></p>
+<h3 id="o-que-faz-2">O que faz</h3>
+<p>Extrai o cadastro de fornecedores ativos via API paginada (até 500
+registros por página). Os dados são salvos em blocos de 40 páginas
+(~20.000 registros por arquivo Parquet), garantindo resiliência: se a
+execução cair, blocos já gravados são pulados na retomada.</p>
+<h3 id="detalhes-técnicos">Detalhes técnicos</h3>
+<ul>
+<li><strong>Throttle:</strong> 120 requisições/minuto (conservador,
+evita bloqueio da API).</li>
+<li><strong>Retry automático:</strong> até 5 tentativas por página, com
+backoff exponencial, em erros HTTP 429/500/502/503/504 e falhas de
+rede.</li>
+<li><strong>HTTP/1.1 forçado:</strong> o servidor do ComprasGov fecha
+conexões HTTP/2 de forma irregular; forçar HTTP/1.1 evita erros de
+stream.</li>
+<li><strong>Chave de join:</strong> coluna <code>cnpj</code>, usada para
+vincular fornecedores aos itens no script 05.</li>
+</ul>
+<hr />
+<h2 id="7-script-04--normalização-de-colunas">7. Script 04 —
+Normalização de colunas</h2>
+<p><strong>Arquivo:</strong> <code>04_normalizacao_nomes.R</code><br />
+<strong>Entrada:</strong>
+<code>dados/parquet/{familia}/ano=*/dados.parquet</code><br />
+<strong>Saída:</strong>
+<code>dados/parquet_normalizado/{familia}/ano=*/dados.parquet</code><br />
+<strong>Diagnóstico:</strong>
+<code>src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_colunas.xlsx</code></p>
+<h3 id="problema-que-resolve">Problema que resolve</h3>
+<p>O SEGES renomeou colunas entre anos (ex.: <code>coluna</code> em anos
+anteriores passou a se chamar <code>coluna_pncp</code> em anos
+posteriores). Sem normalização, o <code>union_by_name</code> do DuckDB
+criaria colunas duplicadas com NAs nos anos errados.</p>
+<h3 id="bloco-1--diagnóstico">Bloco 1 — Diagnóstico</h3>
+<p>Lê apenas o schema (metadados) de cada Parquet e classifica cada
+coluna:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>estavel</code></td>
+<td>Presente em todos os anos disponíveis</td>
+</tr>
+<tr>
+<td><code>candidata_renomeacao</code></td>
+<td>Provavelmente a mesma coluna com nome diferente entre anos</td>
+</tr>
+<tr>
+<td><code>parcial</code></td>
+<td>Presente em mais de um ano, mas não em todos</td>
+</tr>
+<tr>
+<td><code>isolada</code></td>
+<td>Presente em apenas um ano</td>
+</tr>
+</tbody>
+</table>
+<p>A detecção de candidatos usa similaridade
+<strong>Jaro-Winkler</strong> e verificação de sufixos conhecidos
+(<code>_pncp</code>, <code>_resumida</code>), com três níveis de
+confiança (alta, média, baixa). Os sufixos conhecidos podem ser
+alterados manualmente a qualquer momento, caso se verifique, em anos
+posteriores a 2025, novos nomes de colunas.</p>
+<h3 id="bloco-2--normalização">Bloco 2 — Normalização</h3>
+<p>Aplica apenas as renomeações de <strong>alta confiança</strong>
+(sufixos confirmados). A forma canônica escolhida é o <strong>nome mais
+curto</strong> do par (em caso de empate de comprimento, o que apareceu
+primeiro no tempo). Os arquivos originais em <code>dados/parquet/</code>
+são preservados; os normalizados ficam em
+<code>dados/parquet_normalizado/</code>.</p>
+<blockquote>
+<p><strong>O que foi efetivamente renomeado nesta execução.</strong>
+Comparando <code>dados/parquet/</code> com
+<code>dados/parquet_normalizado/</code>, <strong>apenas os arquivos de
+<code>ano=2025</code> sofreram alteração</strong> — 24 colunas ao
+todo:</p>
+<table>
+<thead>
+<tr>
+<th>Família</th>
+<th style="text-align: right;">Nº de colunas renomeadas</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>contratacoes</td>
+<td style="text-align: right;">13</td>
+<td><code>data_inclusao_pncp</code> → <code>data_inclusao</code>;
+<code>situacao_compra_nome_pncp</code> →
+<code>situacao_compra_nome</code>; <code>modalidade_id_pncp</code> →
+<code>modalidade_id</code></td>
+</tr>
+<tr>
+<td>itens</td>
+<td style="text-align: right;">6</td>
+<td><code>data_atualizacao_pncp</code> → <code>data_atualizacao</code>;
+<code>descricao_resumida</code> → <code>descricao</code>;
+<code>numero_item_pncp</code> → <code>numero_item</code></td>
+</tr>
+<tr>
+<td>resultados</td>
+<td style="text-align: right;">5</td>
+<td><code>data_resultado_pncp</code> → <code>data_resultado</code>;
+<code>data_cancelamento_pncp</code> →
+<code>data_cancelamento</code></td>
+</tr>
+</tbody>
+</table>
+<p>Os arquivos de 2021–2024 foram apenas <strong>copiados sem
+alteração</strong>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Atenção — o sufixo <code>_pncp</code> NÃO é removido de forma
+geral.</strong> A remoção só ocorre quando o Bloco 1 detecta um
+<em>par</em> (a mesma coluna com e sem sufixo, em anos que não se
+sobrepõem). Colunas com <code>_pncp</code>/<code>_PNCP</code> que
+<strong>não têm gêmea</strong> em outro ano permanecem intactas e chegam
+assim ao BDNCP. Na base final elas são seis:
+<code>i_srk_pncp_item_compra</code>, <code>i_ID_contratacao_PNCP</code>,
+<code>c_data_publicacao_pncp</code>,
+<code>c_numero_controle_PNCP</code>, <code>r_id_contratacao_pncp</code>,
+<code>r_numero_controle_PNCP_compra</code>. Ao escrever uma query,
+portanto, não presuma nem que o sufixo existe nem que foi removido —
+consulte o schema.</p>
+</blockquote>
+<hr />
+<h2 id="8-script-05--construção-do-bdncp">8. Script 05 — Construção do
+BDNCP</h2>
+<p><strong>Arquivo:</strong> <code>05_construir_bdncp.R</code><br />
+<strong>Entrada:</strong> <code>dados/parquet_normalizado/</code> +
+<code>dados/parquet/fornecedores/</code><br />
+<strong>Saída:</strong> <code>dados/bdncp_raw.parquet</code> +
+<code>dados/bdncp.duckdb</code> +
+<code>dados/parquet_familia/</code><br />
+<strong>Diagnóstico:</strong>
+<code>src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_bdncp_raw.xlsx</code></p>
+<h3 id="estratégia-de-join">Estratégia de JOIN</h3>
+<p>A tabela de <strong>itens</strong> é a tabela principal (fato).
+Contratações, resultados e fornecedores são dimensões que se juntam a
+ela:</p>
+<pre><code>v_itens                    (tabela de fatos)
+  LEFT JOIN v_contratacoes ON id_compra
+  LEFT JOIN v_resultados   ON id_compra_item
+  LEFT JOIN v_fornecedores ON cod_fornecedor = cnpj</code></pre>
+<h3 id="81-o-grain-da-base-construída--leia-antes-de-somar-qualquer-coisa">8.1
+O grain da base construída — leia antes de somar qualquer coisa</h3>
+<p><strong>O <code>bdncp_raw.parquet</code> e o
+<code>bdncp_tratado.parquet</code> NÃO estão no grain
+<code>id_compra_item</code>.</strong> A repetição de
+<code>id_compra_item</code> tem duas origens que se somam:</p>
+<ol type="1">
+<li><strong>Os arquivos brutos já trazem repetições.</strong> Tanto
+<code>itens</code> quanto <code>resultados</code> contêm mais de uma
+linha para o mesmo <code>id_compra_item</code> — a repetição, portanto,
+é <strong>anterior ao JOIN</strong>, não criada por ele.</li>
+<li><strong>Os <code>LEFT JOIN</code> multiplicam ainda mais.</strong>
+Como a chave se repete nos dois lados, o join entre itens e resultados é
+muitos-para-muitos: um item com <em>k</em> linhas de cada lado gera
+<em>k²</em> linhas. Some-se a isso o efeito, bem menor, das versões
+duplicadas de <code>id_compra</code> em contratações.</li>
+</ol>
+<blockquote>
+<p><strong>Consequência prática.</strong> O grain
+<code>id_compra_item</code> só vale <strong>depois</strong> do filtro
+<code>OutMGI = 0</code> — é o critério vi do OutMGI (§9) que reduz cada
+grupo a uma única linha. Qualquer <code>SUM</code>, <code>COUNT</code>
+ou <code>COUNT(DISTINCT)</code> feito sobre a base <strong>sem</strong>
+esse filtro conta a mesma compra várias vezes. É por isso que
+<strong>todas</strong> as queries dos scripts 07 e 08 filtram
+<code>WHERE OutMGI = 0</code>.</p>
+</blockquote>
+<h3 id="referência-estrutura-das-tabelas-na-api">Referência: estrutura
+das tabelas na API</h3>
+<p>Conforme o Manual da API de Dados Abertos do Compras.gov.br (v2.0,
+fev/2026, seções 10.5–10.7):</p>
+<table>
+<thead>
+<tr>
+<th>Tabela</th>
+<th>Chave própria</th>
+<th>Chave para JOIN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contratações</td>
+<td>—</td>
+<td><code>idCompra</code></td>
+</tr>
+<tr>
+<td>Itens</td>
+<td><code>idCompraItem</code></td>
+<td><code>idCompra</code> (→ Contratações)</td>
+</tr>
+<tr>
+<td>Resultados</td>
+<td>—</td>
+<td><code>idCompraItem</code> (→ Itens), <code>niFornecedor</code> (→
+Fornecedores)</td>
+</tr>
+<tr>
+<td>Fornecedores</td>
+<td><code>cnpj</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="esquema-de-prefixos-de-colunas">Esquema de prefixos de
+colunas</h3>
+<p>Para evitar colisão de nomes após o JOIN, todas as colunas recebem
+prefixos conforme sua origem:</p>
+<table>
+<thead>
+<tr>
+<th>Prefixo</th>
+<th>Origem</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i_</code></td>
+<td>Itens</td>
+<td><code>i_id_compra_item</code>, <code>i_valor_total</code>,
+<code>i_material_ou_servico_nome</code></td>
+</tr>
+<tr>
+<td><code>c_</code></td>
+<td>Contratações</td>
+<td><code>c_orgao_entidade_razao_social</code>,
+<code>c_valor_total_homologado</code></td>
+</tr>
+<tr>
+<td><code>r_</code></td>
+<td>Resultados</td>
+<td><code>r_situacao_compra_item_resultado_id</code></td>
+</tr>
+<tr>
+<td><code>f_</code></td>
+<td>Fornecedores</td>
+<td><code>f_razao_social</code>, <code>f_porte</code></td>
+</tr>
+</tbody>
+</table>
+<p>As colunas-chave de JOIN são excluídas das tabelas secundárias:</p>
+<table>
+<thead>
+<tr>
+<th>Tabela secundária</th>
+<th>Colunas-chave excluídas</th>
+<th>Onde a informação permanece</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contratações</td>
+<td><code>id_compra</code>, <code>ano</code></td>
+<td>em itens, como <code>i_id_compra</code> e <code>i_ano</code></td>
+</tr>
+<tr>
+<td>Resultados</td>
+<td><code>id_compra_item</code>, <code>ano</code>,
+<code>ni_fornecedor</code></td>
+<td>em itens, como <code>i_id_compra_item</code>, <code>i_ano</code> e
+<code>i_cod_fornecedor</code></td>
+</tr>
+<tr>
+<td>Fornecedores</td>
+<td><code>cnpj</code></td>
+<td>em itens, como <code>i_cod_fornecedor</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="detecção-dinâmica-das-colunas-de-join-de-fornecedor">Detecção
+dinâmica das colunas de join de fornecedor</h3>
+<p>As colunas que ligam itens e resultados à tabela de fornecedores são
+detectadas dinamicamente por <code>grepl</code> sobre o schema:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>col_forn_iten <span class="ot">&lt;-</span> sc_iten<span class="sc">$</span>column_name[<span class="fu">grepl</span>(<span class="st">&quot;^cod_forn&quot;</span>, sc_iten<span class="sc">$</span>column_name, <span class="at">ignore.case=</span><span class="cn">TRUE</span>)][<span class="dv">1</span>]</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>col_forn_res  <span class="ot">&lt;-</span> sc_res<span class="sc">$</span>column_name[ <span class="fu">grepl</span>(<span class="st">&quot;^ni_forn&quot;</span>,  sc_res<span class="sc">$</span>column_name,  <span class="at">ignore.case=</span><span class="cn">TRUE</span>)][<span class="dv">1</span>]</span></code></pre></div>
+<p>O padrão <code>^cod_forn</code> (início do nome) é mais específico
+que <code>forn</code> genérico, evitando capturar
+<code>nome_fornecedor</code> ou outros campos que contenham &quot;forn&quot; mas
+não sejam a chave de CNPJ. Na execução atual resolveu-se para
+<code>cod_fornecedor</code> (itens) e <code>ni_fornecedor</code>
+(resultados).</p>
+<h3 id="marcação-de-versões-de-contratação-repetições-de-id_compra">Marcação
+de versões de contratação (repetições de <code>id_compra</code>)</h3>
+<p>O parquet de contratações traz mais de uma linha para o mesmo
+<code>id_compra</code>: são <strong>versões sucessivas da mesma
+contratação</strong>, geradas pelas atualizações do processo no sistema
+de origem — cada revisão acrescenta um novo registro, e o arquivo anual
+acumula todos eles. <strong>Nenhuma linha é removida antes do
+JOIN.</strong> Em vez disso, a view <code>v_contratacoes</code> marca
+cada linha com <code>ROW_NUMBER()</code> e adiciona a coluna
+<code>obs_versao_cont</code>:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> EXCLUDE (rn_cont),</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">CASE</span> <span class="cf">WHEN</span> rn_cont <span class="op">=</span> <span class="dv">1</span> <span class="cf">THEN</span> <span class="st">&#39;[VERSAO_MANTIDA_CONT]&#39;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>       <span class="cf">ELSE</span>                  <span class="st">&#39;[VERSAO_EXCLUIDA_CONT]&#39;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">END</span> <span class="kw">AS</span> obs_versao_cont</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> (</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">SELECT</span> <span class="op">*</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROW_NUMBER</span>() <span class="kw">OVER</span> (</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>      <span class="kw">PARTITION</span> <span class="kw">BY</span> id_compra</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>      <span class="kw">ORDER</span> <span class="kw">BY</span> contratacao_excluida <span class="kw">ASC</span>  <span class="kw">NULLS</span> <span class="fu">LAST</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>               data_atualizacao    <span class="kw">DESC</span> <span class="kw">NULLS</span> <span class="fu">LAST</span>,</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>               data_inclusao       <span class="kw">DESC</span> <span class="kw">NULLS</span> <span class="fu">LAST</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    ) <span class="kw">AS</span> rn_cont</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> read_parquet(<span class="st">&#39;{pqt_cont}&#39;</span>, union_by_name<span class="op">=</span><span class="kw">true</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p>O critério triplo garante que a linha com <code>rn_cont = 1</code>
+seja a versão ativa mais recente (<code>contratacao_excluida ASC</code>
+prioriza <code>FALSE</code> sobre <code>TRUE</code>; o desempate usa
+timestamps). Todas as linhas entram no JOIN; a coluna
+<code>c_obs_versao_cont</code> é herdada pelo <code>bdncp_raw</code> e
+usada como critério vii do OutMGI no script 06.</p>
+<p><strong>Escala medida.</strong> A duplicação de contratações é
+pequena: em <code>dados/parquet_familia/contratacoes.parquet</code>
+(775.854 linhas, 772.680 <code>id_compra</code> distintos), apenas
+<strong>3.174 linhas</strong> — distribuídas por <strong>2.214</strong>
+<code>id_compra</code> — receberam <code>[VERSAO_EXCLUIDA_CONT]</code>
+(0,41% das linhas). Depois do fan-out dos resultados, essas linhas
+correspondem a <strong>236.744 linhas</strong> do
+<code>bdncp_tratado.parquet</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Marca em <code>v_contratacoes</code></th>
+<th style="text-align: right;">Linhas</th>
+<th style="text-align: right;"><code>id_compra</code> distintos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[VERSAO_MANTIDA_CONT]</code></td>
+<td style="text-align: right;">772.680</td>
+<td style="text-align: right;">772.680</td>
+</tr>
+<tr>
+<td><code>[VERSAO_EXCLUIDA_CONT]</code></td>
+<td style="text-align: right;">3.174</td>
+<td style="text-align: right;">2.214</td>
+</tr>
+</tbody>
+</table>
+<h3 id="banco-duckdb-persistente">Banco DuckDB persistente</h3>
+<p>Além do Parquet, o script cria <code>bdncp.duckdb</code> com 5 views
+para consultas interativas: <code>v_contratacoes</code>,
+<code>v_itens</code>, <code>v_resultados</code>,
+<code>v_fornecedores</code>, <code>bdncp_raw</code>.</p>
+<h3 id="parquets-intermediários-por-família-fase-3c">Parquets
+intermediários por família (Fase 3c)</h3>
+<p>Após exportar o <code>bdncp_raw.parquet</code>, o script exporta cada
+família em um único Parquet consolidado para
+<code>dados/parquet_familia/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Origem</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contratacoes.parquet</code></td>
+<td><code>v_contratacoes</code></td>
+<td>Todas as contratações com <code>obs_versao_cont</code> já
+calculada</td>
+</tr>
+<tr>
+<td><code>itens.parquet</code></td>
+<td><code>v_itens</code></td>
+<td>Todos os itens de todos os anos (union)</td>
+</tr>
+<tr>
+<td><code>resultados.parquet</code></td>
+<td><code>v_resultados</code></td>
+<td>Todos os resultados de todos os anos (union)</td>
+</tr>
+<tr>
+<td><code>fornecedores.parquet</code></td>
+<td><code>v_fornecedores</code></td>
+<td>Cadastro de fornecedores consolidado</td>
+</tr>
+</tbody>
+</table>
+<p>Esses arquivos são partições por família sem o JOIN — úteis para
+inspecionar cada tabela individualmente ou fazer consultas que não
+precisam das demais famílias (ex.: explorar apenas contratações). São
+arquivos planos (sem particionamento por ano), comprimidos com zstd.
+Dimensões medidas:</p>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th style="text-align: right;">Linhas</th>
+<th style="text-align: right;">Colunas</th>
+<th>Chave</th>
+<th style="text-align: right;">Valores distintos da chave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contratacoes.parquet</code></td>
+<td style="text-align: right;">775.854</td>
+<td style="text-align: right;">61</td>
+<td><code>id_compra</code></td>
+<td style="text-align: right;">772.680</td>
+</tr>
+<tr>
+<td><code>itens.parquet</code></td>
+<td style="text-align: right;">6.855.011</td>
+<td style="text-align: right;">57</td>
+<td><code>id_compra_item</code></td>
+<td style="text-align: right;">6.576.765</td>
+</tr>
+<tr>
+<td><code>resultados.parquet</code></td>
+<td style="text-align: right;">5.025.991</td>
+<td style="text-align: right;">48</td>
+<td><code>id_compra_item</code></td>
+<td style="text-align: right;">4.880.780</td>
+</tr>
+<tr>
+<td><code>fornecedores.parquet</code></td>
+<td style="text-align: right;">801.913</td>
+<td style="text-align: right;">13</td>
+<td><code>cnpj</code></td>
+<td style="text-align: right;">622.390 (+179.523 linhas sem CNPJ)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Distinção em relação ao
+<code>parquet_normalizado/</code>:</strong> os arquivos em
+<code>parquet_familia/</code> já passaram pela view
+(<code>v_contratacoes</code> inclui <code>obs_versao_cont</code>; as
+demais são union de todos os anos). Já <code>parquet_normalizado/</code>
+contém os parquets originais particionados por ano, apenas com colunas
+renomeadas.</p>
+</blockquote>
+<hr />
+<h2 id="9-script-06--tratamento-de-qualidade">9. Script 06 — Tratamento
+de qualidade</h2>
+<p><strong>Arquivo:</strong> <code>06_tratamento_bdncp.R</code><br />
+<strong>Entrada:</strong> <code>dados/bdncp_raw.parquet</code><br />
+<strong>Saída:</strong> <code>dados/bdncp_tratado.parquet</code><br />
+<strong>Diagnóstico:</strong>
+<code>src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_duplicatas.xlsx</code></p>
+<h3 id="configurações-de-memória-do-duckdb">Configurações de memória do
+DuckDB</h3>
+<p>Para bases grandes (&gt; 10 GB), a operação de janela
+(<code>ROW_NUMBER</code>) pode esgotar a RAM disponível. O script
+configura o DuckDB logo após a conexão:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dbExecute</span>(con, <span class="st">&quot;SET threads = 2&quot;</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dbExecute</span>(con, <span class="st">&quot;SET memory_limit = &#39;10GB&#39;&quot;</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dbExecute</span>(con, <span class="st">&quot;SET preserve_insertion_order = false&quot;</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dbExecute</span>(con, <span class="fu">glue</span>(<span class="st">&quot;SET temp_directory = &#39;{dir_dados}&#39;&quot;</span>))</span></code></pre></div>
+<ul>
+<li><code>threads = 2</code> — reduz o paralelismo e o consumo de
+memória por thread.</li>
+<li><code>memory_limit = &#39;10GB&#39;</code> — teto explícito de RAM; força o
+spill to disk antes de lançar OOM.</li>
+<li><code>preserve_insertion_order = false</code> — permite ao DuckDB
+reordenar linhas internamente durante operações de sort/window,
+reduzindo memória intermediária. Não afeta a correção dos resultados — a
+ordem física de linhas em Parquet é irrelevante para análise.</li>
+<li><code>temp_directory</code> — permite ao DuckDB despejar dados no
+disco (spill to disk) quando a RAM esgota, tornando a operação mais
+lenta mas garantindo que termine.</li>
+</ul>
+<h3 id="bloco-3--duplicatas-e-coluna-obsmgi">Bloco 3 — Duplicatas e
+coluna ObsMGI</h3>
+<p>Verifica repetições no nível de item (<code>id_compra_item</code>).
+Repetições no nível de contratação (<code>id_compra</code>) são
+<strong>marcadas no script 05</strong> via
+<code>c_obs_versao_cont</code> — <strong>nenhuma linha é removida em
+nenhum ponto do pipeline</strong>, nem antes nem depois do JOIN. Isso é
+verificável nos arquivos: <code>bdncp_raw.parquet</code> e
+<code>bdncp_tratado.parquet</code> têm exatamente as <strong>mesmas
+19.220.175 linhas</strong>; o <code>bdncp_tratado</code> apenas ganha
+duas colunas (167 → 169: <code>ObsMGI</code> e <code>OutMGI</code>).</p>
+<blockquote>
+<p><strong>O que <code>[DUPLICATA_EXCLUIDA]</code> marca.</strong> Essas
+linhas têm duas origens. A primeira são as <strong>atualizações
+registradas no sistema de origem</strong>: cada revisão de uma
+contratação ou de um resultado gera um novo registro, duplicando os
+itens e os resultados correspondentes. A segunda, e principal, é a
+multiplicação provocada pelo próprio <code>LEFT JOIN</code> com
+<code>v_resultados</code> (§8.1). O <code>ROW_NUMBER()</code> deste
+bloco, portanto, <strong>seleciona o registro mais atual e desfaz a
+multiplicação do JOIN</strong>.</p>
+</blockquote>
+<p><strong>Check 1 — nível item
+(<code>id_compra_item</code>):</strong><br />
+Detecta <code>id_compra_item</code> que aparece mais de uma vez no BDNCP
+unificado. A marcação usa <strong>dois window functions combinados em
+uma única query</strong>: <code>COUNT(*) OVER</code>
+(<code>n_dup</code>) e <code>ROW_NUMBER()</code>
+(<code>rn_dup</code>):</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span>,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> i_id_compra_item) <span class="kw">AS</span> n_dup,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ROW_NUMBER</span>() <span class="kw">OVER</span> (</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PARTITION</span> <span class="kw">BY</span> i_id_compra_item</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ORDER</span> <span class="kw">BY</span> r_data_atualizacao <span class="kw">DESC</span> <span class="kw">NULLS</span> <span class="fu">LAST</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>             r_data_inclusao    <span class="kw">DESC</span> <span class="kw">NULLS</span> <span class="fu">LAST</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>             i_data_atualizacao <span class="kw">DESC</span> <span class="kw">NULLS</span> <span class="fu">LAST</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>             i_data_inclusao    <span class="kw">DESC</span> <span class="kw">NULLS</span> <span class="fu">LAST</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="kw">AS</span> rn_dup</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> read_parquet(<span class="op">..</span>.)</span></code></pre></div>
+<p>O valor de <code>ObsMGI</code> é atribuído por um <code>CASE</code>
+de três condições, nesta ordem:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="cf">CASE</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">WHEN</span> n_dup <span class="op">=</span> <span class="dv">1</span>   <span class="cf">THEN</span> <span class="st">&#39;&#39;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">WHEN</span> rn_dup <span class="op">=</span> <span class="dv">1</span>  <span class="cf">THEN</span> <span class="st">&#39;[DUPLICATA_MANTIDA] id_compra_item=X; id_compra=Y&#39;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">ELSE</span>                  <span class="st">&#39;[DUPLICATA_EXCLUIDA] id_compra_item=X; id_compra=Y&#39;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="cf">END</span></span></code></pre></div>
+<p><strong>Distribuição medida no <code>bdncp_tratado.parquet</code>
+(após o 06b):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Categoria de <code>ObsMGI</code></th>
+<th style="text-align: right;">Linhas</th>
+<th style="text-align: right;">% do total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&#39;&#39;</code> (item único)</td>
+<td style="text-align: right;">6.397.563</td>
+<td style="text-align: right;">33,3%</td>
+</tr>
+<tr>
+<td><code>[DUPLICATA_MANTIDA]</code></td>
+<td style="text-align: right;">179.202</td>
+<td style="text-align: right;">0,9%</td>
+</tr>
+<tr>
+<td><code>[DUPLICATA_EXCLUIDA]</code></td>
+<td style="text-align: right;"><strong>12.643.410</strong></td>
+<td style="text-align: right;"><strong>65,8%</strong></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>19.220.175</strong></td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+<p>Conferência: <code>6.397.563 + 179.202 = 6.576.765</code> =
+exatamente o número de <code>id_compra_item</code> distintos da base. Ou
+seja, a marcação reduz a base a <strong>uma linha por item</strong>,
+como pretendido. Mas note a assimetria: apenas <strong>179.202
+itens</strong> (2,7% dos 6,58 milhões) têm mais de uma linha, e eles
+sozinhos respondem por <strong>12.822.612 linhas</strong> — média de
+71,6 linhas por item. A explicação está na próxima seção.</p>
+<h4 id="por-que-66-da-base-é-marcada-o-produto-cartesiano-itens--resultados">Por
+que 66% da base é marcada: o produto cartesiano itens × resultados</h4>
+<p>O
+<code>LEFT JOIN v_resultados ON i.id_compra_item = r.id_compra_item</code>
+é <strong>muitos-para-muitos</strong>, porque
+<code>id_compra_item</code> se repete nos <strong>dois</strong> lados. A
+tabela de itens do PNCP já traz os campos de resultado consolidados (§8,
+&quot;Referência: estrutura das tabelas na API&quot;): um item com <em>k</em>
+resultados aparece <em>k</em> vezes em <code>itens</code>
+<strong>e</strong> <em>k</em> vezes em <code>resultados</code>. O join
+produz <strong>k² linhas</strong>.</p>
+<p>Distribuição de repetições de <code>id_compra_item</code> (medida nos
+parquets de família):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Repetições</th>
+<th style="text-align: right;">em <code>itens.parquet</code></th>
+<th style="text-align: right;">em <code>resultados.parquet</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6.398.830</td>
+<td style="text-align: right;">4.810.664</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">154.688</td>
+<td style="text-align: right;">54.043</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9.472</td>
+<td style="text-align: right;">7.816</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6.541</td>
+<td style="text-align: right;">2.582</td>
+</tr>
+<tr>
+<td style="text-align: right;">…</td>
+<td style="text-align: right;">…</td>
+<td style="text-align: right;">…</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>máximo</strong></td>
+<td style="text-align: right;"><strong>1.982</strong></td>
+<td style="text-align: right;"><strong>1.982</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Os quatro itens mais repetidos produzem, sozinhos, <strong>6.895.824
+linhas — 36% de toda a base</strong>:</p>
+<table>
+<thead>
+<tr>
+<th><code>i_id_compra_item</code></th>
+<th style="text-align: right;">Repetições na origem</th>
+<th style="text-align: right;">Linhas no <code>bdncp_tratado</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1605520000009202400001</code></td>
+<td style="text-align: right;">1.982</td>
+<td style="text-align: right;">1.982² = <strong>3.928.324</strong></td>
+</tr>
+<tr>
+<td><code>1605520000115202500001</code></td>
+<td style="text-align: right;">1.198</td>
+<td style="text-align: right;">1.198² = <strong>1.435.204</strong></td>
+</tr>
+<tr>
+<td><code>1605570000030202500001</code></td>
+<td style="text-align: right;">1.014</td>
+<td style="text-align: right;">1.014² = <strong>1.028.196</strong></td>
+</tr>
+<tr>
+<td><code>3801090000002202400012</code></td>
+<td style="text-align: right;">710</td>
+<td style="text-align: right;">710² = <strong>504.100</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Isso não enviesa os resultados</strong> — o filtro
+<code>OutMGI = 0</code> mantém exatamente uma linha por item, e a linha
+eleita é uma linha válida. Mas explica o tamanho da base (19,2 milhões
+de linhas para 6,6 milhões de itens), explica por que os scripts 06/06b
+precisam de <code>spill to disk</code>, e situa a origem desses 12,6
+milhões de registros: <strong>decorrem das atualizações feitas no
+sistema, que geram novos registros para o mesmo item, e principalmente
+do fan-out do join</strong>.</p>
+<p><strong>Melhoria possível (não implementada).</strong> Deduplicar
+<code>v_itens</code> e <code>v_resultados</code> por
+<code>id_compra_item</code> <em>antes</em> do join — ou juntar por uma
+chave composta que inclua o identificador de resultado — reduziria a
+base de 19,2 para ~6,9 milhões de linhas sem alterar o conjunto de
+linhas com <code>OutMGI = 0</code>. Enquanto isso não for feito,
+mantém-se o comportamento aqui descrito, que é o que efetivamente gerou
+os arquivos em uso.</p>
+</blockquote>
+<blockquote>
+<p><strong>Por que ROW_NUMBER em vez de MAX(data)?</strong> A abordagem
+anterior comparava timestamps via CAST para VARCHAR, sujeita a
+divergências de formato entre o valor calculado por <code>MAX()</code>
+em R e o valor lido do Parquet pelo DuckDB. O <code>ROW_NUMBER()</code>
+opera inteiramente dentro do DuckDB sobre os tipos temporais nativos,
+eliminando esse risco. Além disso, garante exatamente um vencedor por
+grupo mesmo quando dois registros têm timestamps idênticos.</p>
+</blockquote>
+<h3 id="exportação-em-duas-etapas">Exportação em duas etapas</h3>
+<p>O Bloco 3 e o Bloco 4 são aplicados em etapas separadas para evitar
+uma query monolítica sobre o <code>bdncp_raw.parquet</code>
+multi-GB:</p>
+<ol type="1">
+<li><strong>Bloco 3</strong> → grava <code>bdncp_tmp.parquet</code> com
+a coluna <code>ObsMGI</code> já calculada.</li>
+<li><strong>Bloco 4</strong> → lê <code>bdncp_tmp.parquet</code>,
+adiciona <code>OutMGI</code>, grava
+<code>bdncp_tratado.parquet</code>.</li>
+<li><strong>Limpeza</strong> → <code>bdncp_tmp.parquet</code> é deletado
+ao final.</li>
+</ol>
+<p>O <code>bdncp_tmp.parquet</code> é um arquivo intermediário
+temporário — não deve ser referenciado por scripts downstream.</p>
+<p>O diagnóstico Excel (<code>diagnostico_duplicatas.xlsx</code>) gerado
+por este bloco contém duas abas: <code>01_resumo</code> (contagens
+totais) e <code>02_duplicatas_item</code> (detalhe dos
+<code>id_compra_item</code> duplicados).</p>
+<h3 id="bloco-4--campo-outmgi">Bloco 4 — Campo OutMGI</h3>
+<p>Cria a coluna binária <code>OutMGI</code> (0 = na análise, 1 = fora
+da análise) com base em sete critérios:</p>
+<table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>Coluna</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>i</td>
+<td><code>c_contratacao_excluida IS DISTINCT FROM FALSE</code></td>
+<td>Contratação marcada como excluída</td>
+</tr>
+<tr>
+<td>ii</td>
+<td><code>c_situacao_compra_nome IS DISTINCT FROM &#39;Divulgada no PNCP&#39;</code></td>
+<td>Situação diferente de publicada</td>
+</tr>
+<tr>
+<td>iii</td>
+<td><code>c_valor_total_homologado &gt; 8.000.000.000</code></td>
+<td>Valor implausível (&gt; R$ 8 bilhões)</td>
+</tr>
+<tr>
+<td>iv</td>
+<td><code>r_situacao_compra_item_resultado_id IS DISTINCT FROM 1</code></td>
+<td>Exclui resultado cancelado (id=2) <strong>e</strong> resultados
+NULL</td>
+</tr>
+<tr>
+<td>v</td>
+<td><code>i_situacao_compra_item IS DISTINCT FROM 2</code></td>
+<td>Situação do item diferente de &quot;adjudicado&quot;</td>
+</tr>
+<tr>
+<td>vi</td>
+<td><code>ObsMGI LIKE &#39;[DUPLICATA_EXCLUIDA]%&#39;</code></td>
+<td>Linha duplicada mais antiga (nível item)</td>
+</tr>
+<tr>
+<td>vii</td>
+<td><code>c_obs_versao_cont = &#39;[VERSAO_EXCLUIDA_CONT]&#39;</code></td>
+<td>Versão mais antiga de contratação duplicada</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Distribuição medida no <code>bdncp_tratado.parquet</code>
+(após o 06b):</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>OutMGI</code></th>
+<th style="text-align: right;">Linhas</th>
+<th style="text-align: right;">%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 (na análise)</td>
+<td style="text-align: right;">4.810.783</td>
+<td style="text-align: right;">25,0%</td>
+</tr>
+<tr>
+<td>1 (fora da análise)</td>
+<td style="text-align: right;">14.409.392</td>
+<td style="text-align: right;">75,0%</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>19.220.175</strong></td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+<p>Os 75% de exclusão parecem drásticos, mas 65,8 pontos percentuais vêm
+do critério vi (o produto cartesiano descrito acima). Os demais
+critérios, aplicados sobre as 6.576.765 linhas que restariam, derrubam a
+base para 4.810.783 itens efetivamente analisáveis — 73% dos itens
+únicos.</p>
+<blockquote>
+<p><strong>Uso nas tabulações:</strong> todas as queries dos scripts 07
+e 08 filtram <code>WHERE OutMGI = 0</code>. <strong>Sem esse filtro a
+base não está no grain de item</strong> e qualquer agregação é inválida
+(§8.1).</p>
+</blockquote>
+<hr />
+<h2 id="10-script-06b--reclassificação-de-duplicatas">10. Script 06b —
+Reclassificação de duplicatas</h2>
+<p><strong>Arquivo:</strong>
+<code>06b_reclassificacao_duplicatas.R</code><br />
+<strong>Entrada:</strong> <code>dados/bdncp_tratado.parquet</code><br />
+<strong>Saída:</strong> <code>dados/bdncp_tratado.parquet</code>
+(sobrescreve) +
+<code>src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_duplicatas_v2.xlsx</code></p>
+<h3 id="o-que-faz-3">O que faz</h3>
+<p>Recalcula as colunas <code>ObsMGI</code> e <code>OutMGI</code> sobre
+o <code>bdncp_tratado.parquet</code> com critérios de desempate
+estendidos para duplicatas de <code>id_compra_item</code>. Toda a
+estrutura da base (colunas, linhas) é mantida — apenas os valores dessas
+duas colunas computadas são atualizados.</p>
+<h3 id="por-que-um-script-separado-do-06">Por que um script separado do
+06</h3>
+<p>Reprocessar o script 06 exige releitura do
+<code>bdncp_raw.parquet</code> (multi-GB) e nova execução do
+<code>ROW_NUMBER()</code> com spill to disk. O 06b opera sobre o
+<code>bdncp_tratado.parquet</code> já filtrado, sendo significativamente
+mais rápido para iterações nos critérios.</p>
+<h3 id="critérios-de-desempate-order-by-do-row_number">Critérios de
+desempate (ORDER BY do ROW_NUMBER)</h3>
+<table>
+<thead>
+<tr>
+<th>Ordem</th>
+<th>Critério</th>
+<th>Lógica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>r_data_atualizacao DESC NULLS LAST</code></td>
+<td>Prefere resultado mais recentemente atualizado</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>r_data_inclusao DESC NULLS LAST</code></td>
+<td>Desempate por data de inclusão do resultado</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>i_data_atualizacao DESC NULLS LAST</code></td>
+<td>Prefere item mais recentemente atualizado</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>i_data_inclusao DESC NULLS LAST</code></td>
+<td>Desempate por data de inclusão do item</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>c_valor_total_homologado DESC NULLS LAST</code></td>
+<td>Prefere o maior valor homologado</td>
+</tr>
+<tr>
+<td>6</td>
+<td>contagem de não-nulos em c_/i_/r_ DESC</td>
+<td>Prefere a linha com mais campos preenchidos</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Colunas <code>f_</code> (fornecedores) são excluídas da contagem do
+critério 6 — NULL nelas indica ausência de match de CNPJ, não dado
+incompleto. A expressão de contagem é gerada dinamicamente a partir do
+schema, sendo robusta a mudanças futuras de colunas.</p>
+</blockquote>
+<h3 id="configurações-duckdb">Configurações DuckDB</h3>
+<p>Mesmas do script 06: <code>threads=2</code>,
+<code>memory_limit=&#39;10GB&#39;</code>,
+<code>preserve_insertion_order=false</code>,
+<code>temp_directory</code>.</p>
+<h3 id="diagnóstico">Diagnóstico</h3>
+<p><code>diagnostico_duplicatas_v2.xlsx</code> contém quatro abas:</p>
+<ul>
+<li><code>01_resumo</code> — contagens totais antes e depois</li>
+<li><code>02_comparacao_obmgi</code> — distribuição de ObsMGI antes ×
+depois</li>
+<li><code>03_duplicatas_item</code> — detalhe dos
+<code>id_compra_item</code> com duplicata remanescente</li>
+<li><code>04_criterios_desempate</code> — registro dos 6 critérios
+aplicados</li>
+</ul>
+<hr />
+<h2 id="11-script-06c--base-executivo-federal">11. Script 06c — Base
+Executivo Federal</h2>
+<p><strong>Arquivo:</strong>
+<code>06c_base_executivo_federal.R</code><br />
+<strong>Entrada:</strong> <code>dados/bdncp_tratado.parquet</code><br />
+<strong>Saída:</strong>
+<code>dados/bdncp_executivo_federal.parquet</code> +
+<code>src/ETL/construcao-bdncp/outputs/diagnosticos/diagnostico_exec_federal.xlsx</code></p>
+<h3 id="o-que-faz-4">O que faz</h3>
+<p>Filtra o <code>bdncp_tratado.parquet</code> para manter apenas os
+registros do <strong>Poder Executivo Federal</strong>, identificados
+por:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> c_orgao_entidade_poder_id  <span class="op">=</span> <span class="st">&#39;E&#39;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> c_orgao_entidade_esfera_id <span class="op">=</span> <span class="st">&#39;F&#39;</span></span></code></pre></div>
+<p>A coluna <code>OutMGI</code> é preservada no arquivo resultante — o
+filtro analítico (<code>OutMGI = 0</code>) fica a cargo dos scripts
+downstream. Consequentemente, <strong>o
+<code>bdncp_executivo_federal.parquet</code> herda o comportamento de
+grain descrito em §8.1</strong>: não está no grain de item enquanto o
+filtro não for aplicado.</p>
+<p><strong>Resultado medido:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Recorte</th>
+<th style="text-align: right;">Linhas</th>
+<th style="text-align: right;"><code>id_compra_item</code>
+distintos</th>
+<th style="text-align: right;"><code>id_compra</code> distintos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bdncp_tratado.parquet</code> (universo nacional)</td>
+<td style="text-align: right;">19.220.175</td>
+<td style="text-align: right;">6.576.765</td>
+<td style="text-align: right;">776.937</td>
+</tr>
+<tr>
+<td><code>bdncp_executivo_federal.parquet</code> (todas as linhas)</td>
+<td style="text-align: right;">13.596.346</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><code>bdncp_executivo_federal.parquet</code> com
+<code>OutMGI = 0</code></td>
+<td style="text-align: right;"><strong>2.233.755</strong></td>
+<td style="text-align: right;"><strong>2.233.755</strong></td>
+<td style="text-align: right;"><strong>307.080</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Ou seja: o Executivo Federal responde por 70,7% das linhas do
+universo nacional, mas a base analítica efetiva sobre a qual roda a
+série 08 tem <strong>2,23 milhões de itens</strong> em <strong>307 mil
+contratações</strong> — não os 13,6 milhões do arquivo bruto.</p>
+<h3 id="diagnóstico-1">Diagnóstico</h3>
+<p><code>diagnostico_exec_federal.xlsx</code> contém duas abas:</p>
+<ul>
+<li><code>01_resumo</code> — total de registros no bdncp_tratado, total
+filtrado e distribuição OutMGI</li>
+<li><code>02_por_ano</code> — registros e contratações únicas por
+<code>i_ano</code> (apenas <code>OutMGI = 0</code>)</li>
+</ul>
+<hr />
+<h2 id="12-script-07--tabulações-preliminares-simples">12. Script 07 —
+Tabulações preliminares simples</h2>
+<p><strong>Arquivo:</strong>
+<code>07_tabulacoes_preliminares_simples.R</code><br />
+<strong>Entrada:</strong> <code>dados/bdncp_tratado.parquet</code><br />
+<strong>Saída:</strong>
+<code>tasks/tabulacoes-preliminares/outputs/tabulacoes_preliminares_simples_2025.xlsx</code><br />
+<strong>Filtro temporal:</strong>
+<code>YEAR(r_data_resultado) = 2025</code></p>
+<blockquote>
+<p><strong>Script irmão.</strong> Existe também
+<code>tasks/tabulacoes-preliminares/src/07_tabulacoes_data_resultado.R</code>, que gera as mesmas
+tabulações com <code>ANO_REF &lt;- 2024</code> e grava em
+<code>tasks/tabulacoes-preliminares/outputs/tabulacoes_preliminares_data_resultado_2024.xlsx</code>.
+Os dois scripts compartilham a metodologia; diferem apenas no ano de
+referência e no formato de saída (<code>writexl</code> vs.
+<code>openxlsx</code>, este último com colunas de % do total e % do
+PIB).</p>
+</blockquote>
+<h3 id="filtro-temporal">Filtro temporal</h3>
+<p>O critério de corte é o <strong>ano da data de resultado</strong>
+(<code>r_data_resultado</code>), não o ano de partição dos itens
+(<code>i_ano</code>). Isso inclui contratos cujos resultados foram
+registrados no ano de referência, independentemente de quando o item foi
+indexado no PNCP.</p>
+<h3 id="campo-de-valor-r_valor_total_homologado">Campo de valor:
+r_valor_total_homologado</h3>
+<p>O valor usado em todas as tabulações é
+<strong><code>r_valor_total_homologado</code></strong> — o valor
+homologado por item/resultado, proveniente da tabela de resultados
+(prefixo <code>r_</code>). Por estar no grain de item, pode ser
+<strong>somado diretamente</strong> sem subquery de colapso:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">&lt;</span>dimensao<span class="op">&gt;</span>,</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(r_valor_total_homologado) <span class="kw">AS</span> r_valor_total_homologado</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> bdncp</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> OutMGI <span class="op">=</span> <span class="dv">0</span> <span class="kw">AND</span> <span class="dt">YEAR</span>(r_data_resultado) <span class="op">=</span> <span class="dv">2025</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> <span class="op">&lt;</span>dimensao<span class="op">&gt;</span></span></code></pre></div>
+<blockquote>
+<p><strong>Por que não <code>c_valor_total_homologado</code>?</strong>
+Esse campo pertence à tabela de contratações e representa o valor total
+do contrato inteiro — o mesmo número se repete em todos os itens do
+contrato. Somar diretamente produziria múltipla contagem. Para usá-lo
+era necessário colapsar para grain de contratação via subquery com
+<code>MAX</code> antes de somar. O <code>r_valor_total_homologado</code>
+elimina essa necessidade e reflete o valor efetivamente homologado por
+item.</p>
+</blockquote>
+<h3 id="tabelas-geradas">Tabelas geradas</h3>
+<table>
+<thead>
+<tr>
+<th>Aba Excel</th>
+<th>Dimensão</th>
+<th>Filtro geográfico/institucional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_poder_esfera</code></td>
+<td>Poder × Esfera (cruzamento)</td>
+<td>Universo completo</td>
+</tr>
+<tr>
+<td><code>02_natureza</code></td>
+<td>Natureza da compra (material/serviço)</td>
+<td>Executivo Federal</td>
+</tr>
+<tr>
+<td><code>03_orgao_siorg</code></td>
+<td>Órgão (código SIORG + razão social)</td>
+<td>Executivo Federal</td>
+</tr>
+<tr>
+<td><code>04_uf</code></td>
+<td>Unidade da Federação (<code>c_unidade_orgao_uf_sigla</code>)</td>
+<td>Universo completo</td>
+</tr>
+<tr>
+<td><code>05_modalidade</code></td>
+<td>Modalidade de contratação</td>
+<td>Universo completo</td>
+</tr>
+<tr>
+<td><code>06_min_superior</code></td>
+<td>Órgão superior (ministério), via <code>CASE WHEN</code> sobre razão
+social + <em>overrides</em> por <code>c_codigo_orgao</code></td>
+<td>Executivo Federal</td>
+</tr>
+<tr>
+<td><code>06b_min_superior</code></td>
+<td>Órgão superior (ministério), via <em>crosswalk</em> com
+<code>despesas_2024.xlsx</code></td>
+<td>Executivo Federal</td>
+</tr>
+</tbody>
+</table>
+<p>O filtro &quot;Executivo Federal&quot; aplica
+<code>c_orgao_entidade_poder_id = &#39;E&#39; AND c_orgao_entidade_esfera_id = &#39;F&#39;</code>.</p>
+<h3 id="tabelas-06-e-06b--órgão-superior-ministério">Tabelas 06 e 06b —
+Órgão superior (ministério)</h3>
+<p>O BDNCP identifica o órgão por <strong>código SIORG</strong>
+(<code>c_codigo_orgao</code>); a planilha de despesas orçamentárias usa
+<strong>código SIAFI</strong>. Os dois sistemas não se cruzam por
+código, então o agrupamento ministerial é feito de duas maneiras
+independentes, para conferência cruzada:</p>
+<ul>
+<li><strong><code>06_min_superior</code></strong> — mapeamento direto em
+SQL: uma cadeia de <code>CASE WHEN</code> sobre
+<code>c_orgao_entidade_razao_social</code> (padrões <code>LIKE</code>),
+com <em>overrides</em> explícitos por <code>c_codigo_orgao</code> para
+as entidades que o nome não resolve. Tudo que não casa cai em
+<code>&#39;Outros&#39;</code>.</li>
+<li><strong><code>06b_min_superior</code></strong> — <em>crosswalk</em>
+construído em R a partir de <code>despesas_2024.xlsx</code>: (1) match
+por nome normalizado (<code>toupper</code> + <code>iconv</code> para
+ASCII), que cobre sub-entidades homônimas nos dois sistemas (Fiocruz,
+INSS, comandos militares, universidades federais); (2) uma tabela de
+<em>overrides</em> por <code>c_codigo_orgao</code> para os grandes casos
+que o nome quebra — ministérios (que no despesas aparecem com sufixo &quot;-
+ADMINISTRAÇÃO DIRETA&quot;) e o DNIT (com dezenas de códigos regionais). O
+<em>override</em> tem prioridade sobre o match por nome.</li>
+</ul>
+<blockquote>
+<p>As duas abas devem somar o mesmo total; a diferença entre elas está
+apenas na atribuição por ministério. Divergências apontam entidades mal
+mapeadas em um dos dois métodos.</p>
+</blockquote>
+<h3 id="tabela-02--natureza-detalhe">Tabela 02 — Natureza (detalhe)</h3>
+<p>Com <code>r_valor_total_homologado</code> já no grain de item, a
+tabela de natureza é uma agregação direta — não é necessário determinar
+&quot;natureza dominante&quot; por contrato:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> i_material_ou_servico_nome,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(r_valor_total_homologado) <span class="kw">AS</span> r_valor_total_homologado</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> bdncp</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> OutMGI <span class="op">=</span> <span class="dv">0</span> <span class="kw">AND</span> <span class="dt">YEAR</span>(r_data_resultado) <span class="op">=</span> <span class="dv">2025</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> c_orgao_entidade_poder_id <span class="op">=</span> <span class="st">&#39;E&#39;</span> <span class="kw">AND</span> c_orgao_entidade_esfera_id <span class="op">=</span> <span class="st">&#39;F&#39;</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> i_material_ou_servico_nome</span></code></pre></div>
+<blockquote>
+<p>A abordagem de &quot;natureza dominante&quot; com três camadas SQL era
+necessária quando se usava <code>c_valor_total_homologado</code> (grain
+de contrato): era preciso eleger uma única natureza por contrato antes
+de somar. Com <code>r_valor_total_homologado</code> cada item contribui
+com seu próprio valor diretamente.</p>
+<p><strong>Comentários desatualizados no script.</strong> Os comentários
+acima das Tabelas 1 e 2 em
+<code>07_tabulacoes_preliminares_simples.R</code> ainda mencionam &quot;o MAX
+resolve o grain item&quot; e &quot;a natureza dominante entre seus itens&quot; —
+resquícios da versão anterior. O SQL abaixo deles já é a versão direta
+com <code>SUM(r_valor_total_homologado)</code>; os comentários é que não
+foram atualizados.</p>
+</blockquote>
+<h3 id="tabela-03--órgão-siorg-detalhe">Tabela 03 — Órgão SIORG
+(detalhe)</h3>
+<p>Lista todos os órgãos do Executivo Federal com código SIORG
+(<code>c_codigo_orgao</code>) e razão social, ordenados por valor total
+homologado decrescente. Permite identificar os maiores compradores
+federais individualmente, sem agrupamento ministerial.</p>
+<h3 id="saída">Saída</h3>
+<p>O arquivo <code>tabulacoes_preliminares_simples_2025.xlsx</code>
+contém dados brutos (sem formatação de moeda, sem colunas Percent_Total
+ou Percent_PIB). Cada aba corresponde a uma tabela da lista acima.
+Pacote usado: <code>writexl</code> (o script também carrega
+<code>readxl</code>, para ler <code>despesas_2024.xlsx</code> na Tabela
+06b).</p>
+<hr />
+<h2 id="13-problemas-encontrados-e-soluções">13. Problemas encontrados e
+soluções</h2>
+<h3 id="p1--divergência-de-nomes-de-colunas-entre-anos">P1 — Divergência
+de nomes de colunas entre anos</h3>
+<p><strong>Problema:</strong> O SEGES renomeou colunas entre anos (ex.:
+<code>coluna_pncp</code> → <code>coluna</code>). O
+<code>union_by_name</code> do DuckDB criava colunas duplicadas com
+NAs.<br />
+<strong>Solução:</strong> Script 04 detecta pares candidatos por
+similaridade Jaro-Winkler e aplica renomeação de alta confiança, gerando
+cópias normalizadas dos Parquets.</p>
+<hr />
+<h3 id="p2--grain-inadequado-na-tabela-3-histórico--superado-por-p11">P2
+— Grain inadequado na Tabela 3 <em>(histórico — superado por
+P11)</em></h3>
+<p><strong>Problema original:</strong> A Tabela 3 usava
+<code>SUM(valor_total)</code> diretamente sobre os itens (grain de
+item), tornando-a metodologicamente distinta das demais tabelas.<br />
+<strong>Solução da época:</strong> Reescrita para usar grain de
+contratação, com a natureza dominante determinada por
+<code>arg_max</code> sobre a soma de <code>i_valor_total</code> dos
+itens.<br />
+<strong>Situação atual:</strong> ⚠️ <strong>Não vale mais.</strong> A
+adoção de <code>r_valor_total_homologado</code> (P11) tornou o colapso
+para grain de contratação desnecessário. <strong>Nenhum script em uso
+emprega <code>arg_max</code>.</strong> Registro mantido apenas como
+histórico da decisão.</p>
+<hr />
+<h3 id="p3--any_value-não-determinístico-causa-divergência-residual-histórico--superado-por-p11">P3
+— <code>ANY_VALUE</code> não-determinístico causa divergência residual
+<em>(histórico — superado por P11)</em></h3>
+<p><strong>Problema:</strong>
+<code>ANY_VALUE(c_valor_total_homologado)</code> podia selecionar
+valores diferentes entre queries quando o campo varia entre itens da
+mesma contratação.<br />
+<strong>Solução da época:</strong> Substituição por
+<code>MAX(c_valor_total_homologado)</code>, determinístico e idêntico em
+qualquer query sobre o mesmo grupo.<br />
+<strong>Situação atual:</strong> ⚠️ <strong>Não vale mais.</strong> Com
+<code>r_valor_total_homologado</code> no grain de item não há mais
+subquery de colapso, e portanto nem <code>ANY_VALUE</code> nem
+<code>MAX</code> nas tabulações.
+<code>MAX(c_valor_total_homologado)</code> sobrevive apenas em dois
+lugares: como critério 5 de desempate no script 06b e como coluna de
+inspeção no diagnóstico <code>diagnostico_duplicatas_v2.xlsx</code>.</p>
+<hr />
+<h3 id="p4--detecção-frágil-da-coluna-de-fornecedor-em-itens-script-05">P4 —
+Detecção frágil da coluna de fornecedor em itens (script 05)</h3>
+<p><strong>Problema:</strong>
+<code>grepl(&quot;forn&quot;, sc_iten$column_name)[1]</code> capturava o primeiro
+campo com &quot;forn&quot; no nome, que poderia ser <code>nome_fornecedor</code>
+em vez de <code>cod_fornecedor</code> dependendo da ordem do schema. O
+JOIN com fornecedores usaria o campo errado silenciosamente.<br />
+<strong>Solução:</strong> <code>grepl(&quot;^cod_forn&quot;, ...)</code> — padrão
+ancorado no início do nome, específico para a coluna CNPJ.<br />
+<strong>Analogamente:</strong> <code>grepl(&quot;^ni_forn&quot;, ...)</code> para
+a coluna de fornecedor em resultados.</p>
+<hr />
+<h3 id="p5--desempate-ambíguo-em-duplicatas-com-timestamps-idênticos-script-06">P5
+— Desempate ambíguo em duplicatas com timestamps idênticos (script
+06)</h3>
+<p><strong>Problema:</strong> A lógica anterior marcava como
+<code>[DUPLICATA_MANTIDA]</code> o registro cuja
+<code>i_data_atualizacao</code> fosse igual ao <code>MAX</code> do
+grupo. Se dois registros tinham o mesmo timestamp, ambos recebiam
+<code>[DUPLICATA_MANTIDA]</code> e nenhum recebia
+<code>[DUPLICATA_EXCLUIDA]</code> — o grupo inteiro entrava na análise
+como se não houvesse duplicata.<br />
+<strong>Solução:</strong>
+<code>ROW_NUMBER() OVER (PARTITION BY i_id_compra_item ORDER BY r_data_atualizacao DESC NULLS LAST, r_data_inclusao DESC NULLS LAST, i_data_atualizacao DESC NULLS LAST, i_data_inclusao DESC NULLS LAST)</code>
+— quatro níveis de desempate, priorizando datas de resultado antes das
+de item, garante exatamente um <code>rn = 1</code> por grupo.</p>
+<hr />
+<h3 id="p6--cast-varchar-para-comparar-timestamps-script-06">P6 — CAST
+VARCHAR para comparar timestamps (script 06)</h3>
+<p><strong>Problema:</strong> A comparação
+<code>CAST(b.i_data_atualizacao AS VARCHAR) = CAST(di.data_mais_recente AS VARCHAR)</code>
+era frágil: o <code>MAX()</code> era calculado em R e gravado como data
+frame via <code>dbWriteTable</code>, podendo alterar o formato do
+timestamp durante a serialização.<br />
+<strong>Solução:</strong> Eliminado automaticamente pela correção P5 — o
+<code>ROW_NUMBER()</code> opera inteiramente dentro do DuckDB sobre
+tipos temporais nativos, sem nenhum CAST ou passagem por R.</p>
+<hr />
+<h3 id="p7--out-of-memory-no-script-06">P7 — Out of Memory no script
+06</h3>
+<p><strong>Problema:</strong> A operação
+<code>ROW_NUMBER() OVER (PARTITION BY ...)</code> sobre toda a base
+requer materialização em memória para ordenação. Em máquinas com pouca
+RAM livre (&lt; 1 GB disponível), o DuckDB lança
+<code>Out of Memory Error</code>.<br />
+<strong>Solução:</strong> Três configurações adicionadas logo após a
+conexão:</p>
+<ul>
+<li><code>SET threads = 2</code> — reduz consumo paralelo de
+memória.</li>
+<li><code>SET preserve_insertion_order = false</code> — reduz memória
+intermediária em operações de sort.</li>
+<li><code>SET temp_directory = &#39;...&#39;</code> — permite spill to disk
+quando RAM esgota.</li>
+</ul>
+<hr />
+<h3 id="p8--duplicatas-de-id_compra-no-parquet-de-contratações-multiplicam-o-join-script-05">P8
+— Duplicatas de <code>id_compra</code> no parquet de contratações
+multiplicam o JOIN (script 05)</h3>
+<p><strong>Problema:</strong> O parquet de contratações traz várias
+linhas para o mesmo <code>id_compra</code> — <strong>confirmado: o
+máximo medido é de 67 linhas</strong>. São versões sucessivas do mesmo
+processo, geradas pelas atualizações registradas no sistema de origem.
+Ao fazer o LEFT JOIN com itens, cada item era multiplicado por esse
+número de versões, produzindo <code>id_compra_item</code> repetidos em
+<code>bdncp_raw</code>. O Check 1 do script 06 sinalizava essas
+repetições via <code>ObsMGI</code>, mas o registro sobrevivente podia
+vir de qualquer duplicata de contratação, sem garantia de que seus
+campos (<code>c_valor_total_homologado</code>, etc.) fossem da versão
+mais recente.<br />
+<strong>Solução:</strong> A view <code>v_contratacoes</code> no script
+05 passou a usar
+<code>ROW_NUMBER() OVER (PARTITION BY id_compra ORDER BY contratacao_excluida ASC, data_atualizacao DESC, data_inclusao DESC)</code>
+para adicionar a coluna <code>obs_versao_cont</code>
+(<code>[VERSAO_MANTIDA_CONT]</code> ou
+<code>[VERSAO_EXCLUIDA_CONT]</code>).</p>
+<p><strong>⚠️ Ponto de atenção — o que foi de fato executado.</strong> A
+solução é de <em>marcação</em>, <strong>não de exclusão</strong>:
+<strong>todas</strong> as linhas de contratações entram no JOIN e
+<strong>nenhuma é removida em nenhum momento</strong>, nem antes nem
+depois. As versões antigas apenas recebem <code>OutMGI = 1</code> pelo
+critério vii do script 06, e continuam fisicamente na base. A prova está
+nos arquivos: <code>bdncp_raw.parquet</code> e
+<code>bdncp_tratado.parquet</code> têm as mesmas 19.220.175 linhas;
+<code>v_contratacoes</code> exporta as 775.854 linhas originais (772.680
+mantidas + 3.174 excluídas). Qualquer leitura deste guia que sugira uma
+deduplicação <em>destrutiva</em> de contratações anterior ao JOIN está
+incorreta — isso nunca foi executado, e contraria a decisão transversal
+&quot;marcar, nunca deletar&quot;.</p>
+<p><strong>Escala real:</strong> o efeito da duplicação de contratações
+é modesto — 3.174 linhas (0,41%) em 2.214 <code>id_compra</code>,
+somando +129.744 linhas no JOIN com itens (+1,9%). O que de fato inflou
+a base em 3× foi outro fenômeno, o produto cartesiano itens × resultados
+(§8.1 e §9).</p>
+<p><strong>Consequência:</strong> O Check 2 do script 06 (que detectava
+<code>COUNT(*) &gt; COUNT(DISTINCT id_compra_item)</code> por
+<code>id_compra</code>) ficou redundante e foi removido. Apenas o Check
+1 permanece.</p>
+<hr />
+<h3 id="p9--desempate-não-determinístico-quando-todas-as-datas-são-idênticas-script-06b">P9
+— Desempate não-determinístico quando todas as datas são idênticas
+(script 06b)</h3>
+<p><strong>Problema:</strong> Os quatro critérios de ordenação do
+<code>ROW_NUMBER()</code> no script 06 (<code>r_data_atualizacao</code>,
+<code>r_data_inclusao</code>, <code>i_data_atualizacao</code>,
+<code>i_data_inclusao</code>) não são suficientes quando dois registros
+duplicados têm exatamente os mesmos timestamps em todas essas colunas.
+Nesse caso, o DuckDB escolhe o vencedor de forma arbitrária dependendo
+do plano de execução — diferentes execuções do mesmo script podem marcar
+registros diferentes como <code>[DUPLICATA_MANTIDA]</code>, tornando o
+resultado não-reprodutível.<br />
+<strong>Solução:</strong> O script 06b adicionou dois critérios
+adicionais de desempate após as quatro datas:</p>
+<ul>
+<li><strong>Critério 5:</strong>
+<code>c_valor_total_homologado DESC NULLS LAST</code> — prefere a linha
+com maior valor homologado, assumindo que o registro mais completo tende
+a ter o valor correto.</li>
+<li><strong>Critério 6:</strong> contagem de campos não-nulos nas
+colunas <code>c_</code>, <code>i_</code> e <code>r_</code> (excluindo
+<code>f_</code>) DESC — prefere a linha com mais dados preenchidos. A
+expressão é gerada dinamicamente a partir do schema, sendo robusta a
+mudanças futuras de colunas.</li>
+</ul>
+<p>Com os seis critérios combinados, o desempate cobre os casos mais
+comuns de timestamps idênticos sem precisar de uma chave artificial.</p>
+<hr />
+<h3 id="p10--cobertura-incompleta-de-estados-e-municípios-na-base-do-comprasgov">P10
+— Cobertura incompleta de estados e municípios na base do
+ComprasGov</h3>
+<p><strong>Problema:</strong> A base de dados do ComprasGov/PNCP não
+possui cobertura completa para entes subnacionais (estados e
+municípios). A adesão ao PNCP por parte de governos estaduais e
+municipais é ainda heterogênea: muitos entes ainda não publicam suas
+contratações na plataforma, ou o fazem de forma parcial. Isso significa
+que qualquer análise que inclua estados e municípios produziria totais
+sistematicamente subestimados e comparações entre entes distorcidas pela
+diferença de cobertura, não por diferenças reais de volume de
+compras.<br />
+<strong>Solução:</strong> As análises foram restritas ao <strong>Poder
+Executivo Federal</strong>, cuja cobertura no PNCP é considerada
+completa e consistente ao longo do período analisado. O script 06c isola
+esse subconjunto (<code>c_orgao_entidade_poder_id = &#39;E&#39;</code> e
+<code>c_orgao_entidade_esfera_id = &#39;F&#39;</code>), e as tabulações do
+script 07 que envolvem desagregações institucionais (natureza da compra,
+órgão SIORG) aplicam esse filtro diretamente.</p>
+<hr />
+<h3 id="p11--c_valor_total_homologado-não-reflete-o-valor-efetivamente-homologado-por-item-scripts-07">P11
+— <code>c_valor_total_homologado</code> não reflete o valor efetivamente
+homologado por item (scripts 07)</h3>
+<p><strong>Problema:</strong> A primeira versão dos scripts usava
+<code>c_valor_total_homologado</code> — o valor total declarado no
+cabeçalho do <strong>contrato inteiro</strong>, campo da tabela de
+contratações (prefixo <code>c_</code>). Esse campo representa a intenção
+de contratação, não o valor efetivamente homologado em cada item. Dentro
+de um mesmo contrato, itens individuais podem ter resultados
+fracassados, revogados, desertos ou cancelados — e esses itens, mesmo
+após o filtro <code>OutMGI = 0</code>, ainda compõem o contrato cujo
+<code>c_valor_total_homologado</code> foi declarado. Usar esse campo
+significa atribuir o valor total do contrato a itens que, na prática,
+não geraram homologação, distorcendo o total calculado.<br />
+<strong>Solução:</strong> Substituição por
+<code>r_valor_total_homologado</code> — o valor homologado registrado no
+<strong>resultado de cada item</strong>, campo da tabela de resultados
+(prefixo <code>r_</code>). Esse campo reflete o valor efetivamente
+homologado naquele item específico, sendo nulo ou zero nos itens sem
+resultado válido. Por já estar no grain de item, pode ser somado
+diretamente com <code>SUM</code>, sem necessidade de subquery de colapso
+para grain de contratação. Na versão anterior, usávamos subqueries com
+<code>MAX(c_valor_total_homologado)</code> para obter um valor único por
+contrato antes de somar — o que contornava a múltipla contagem por
+itens, mas não resolvia o problema de fundo: o valor do contrato
+continuava incluindo itens que não foram efetivamente homologados.</p>
+<blockquote>
+<p><strong>Ressalva importante:</strong> &quot;estar no grain de item&quot; só é
+verdade <strong>sob o filtro <code>OutMGI = 0</code></strong>. Sobre a
+base sem filtro, <code>SUM(r_valor_total_homologado)</code> conta a
+mesma linha até k² vezes (§8.1).</p>
+</blockquote>
+<hr />
+<h3 id="p12--o-grain-declarado-não-é-o-grain-da-base-construída-scripts-0506">P12
+— O grain declarado não é o grain da base construída (scripts
+05/06)</h3>
+<p><strong>Problema:</strong> É intuitivo supor que
+<code>bdncp_raw</code>/<code>bdncp_tratado</code> estejam no grain
+<code>id_compra_item</code> (&quot;uma linha por item&quot;), já que itens é a
+tabela-fato. Não estão: são 19.220.175 linhas para 6.576.765
+<code>id_compra_item</code> distintos (2,92 linhas por item). A causa é
+o join muitos-para-muitos entre <code>v_itens</code> e
+<code>v_resultados</code> — <code>id_compra_item</code> se repete nos
+dois lados, produzindo k² linhas para um item com k resultados (quatro
+itens sozinhos geram 6,9 milhões de linhas).<br />
+<strong>Solução documental:</strong> o grain <code>id_compra_item</code>
+é propriedade da base <strong>filtrada</strong> (<code>OutMGI = 0</code>
+→ 4.810.783 linhas = 4.810.783 itens distintos), não da base construída.
+Ver §8.1 e §9.<br />
+<strong>Solução técnica (pendente):</strong> deduplicar
+<code>v_itens</code>/<code>v_resultados</code> por
+<code>id_compra_item</code> antes do join, ou usar chave composta com o
+identificador de resultado. Não implementada — a base em uso foi
+construída com o comportamento aqui descrito.</p>
+<hr />
+<h2 id="14-reprodutibilidade">14. Reprodutibilidade</h2>
+<h3 id="ordem-de-execução">Ordem de execução</h3>
+<p>Execute os scripts estritamente na ordem numérica:</p>
+<pre><code>01 → 02 → 03 → 04 → 05 → 06 → 06b → 06c → 07</code></pre>
+<p>Os scripts 02 e 03 são independentes entre si e podem rodar em
+paralelo, mas ambos precisam terminar antes do 04. O script 07 lê
+diretamente do <code>bdncp_tratado.parquet</code> gerado pelo 06b, sem
+depender do 06c; já o 06c é obrigatório para a série 08, que lê o
+<code>bdncp_executivo_federal.parquet</code>.</p>
+<h3 id="idempotência">Idempotência</h3>
+<p>⚠️ <strong>Atenção — o comportamento não é uniforme.</strong> Apenas
+os scripts <strong>01, 02 e 03</strong> verificam a existência do
+arquivo de saída e pulam o que já foi feito (retomada após queda). Os
+scripts <strong>04, 05, 06, 06b, 06c e 07 sobrescrevem sempre</strong>,
+sem checagem: rodá-los de novo refaz o trabalho do zero. Isso é seguro
+(as operações são determinísticas e reprodutíveis), mas custa tempo — o
+05 e o 06 levam dezenas de minutos sobre a base completa.</p>
+<p>Para <strong>reprocessar um estágio</strong>, delete os arquivos de
+saída daquele script e dos scripts posteriores, depois rode novamente na
+ordem.</p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Arquivos de saída a deletar para reprocessar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><code>dados/raw_csv/*.csv</code></td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>dados/parquet/</code> (exceto <code>fornecedores/</code>)</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>dados/parquet/fornecedores/</code></td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>dados/parquet_normalizado/</code></td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>dados/bdncp_raw.parquet</code>,
+<code>dados/bdncp.duckdb</code> e
+<code>dados/parquet_familia/</code></td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>dados/bdncp_tratado.parquet</code></td>
+</tr>
+<tr>
+<td>06b</td>
+<td><code>dados/bdncp_tratado.parquet</code> (sobrescreve — reprocessar
+06b requer apenas re-rodar 06b)</td>
+</tr>
+<tr>
+<td>06c</td>
+<td><code>dados/bdncp_executivo_federal.parquet</code></td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>tasks/tabulacoes-preliminares/outputs/tabulacoes_preliminares_simples_2025.xlsx</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Cuidado com o 06b.</strong> Ele lê e grava o <strong>mesmo
+arquivo</strong> (<code>bdncp_tratado.parquet</code>). É idempotente — a
+query descarta <code>ObsMGI</code>/<code>OutMGI</code> antigos
+(<code>SELECT * EXCLUDE (ObsMGI, OutMGI)</code>) e recalcula do zero,
+então rodá-lo duas vezes dá o mesmo resultado. Mas se ele falhar no meio
+da FASE 4, o <code>bdncp_tratado.parquet</code> pode ficar corrompido e
+será preciso re-rodar o 06 a partir do
+<code>bdncp_raw.parquet</code>.</p>
+</blockquote>
+<h3 id="verificação-de-consistência">Verificação de consistência</h3>
+<p><strong>1. Estrutura da base (independente do ano de
+referência).</strong> Os números abaixo foram medidos nos arquivos em
+uso e devem ser reproduzidos por uma reexecução do pipeline sobre os
+mesmos CSVs:</p>
+<table>
+<thead>
+<tr>
+<th>Verificação</th>
+<th style="text-align: right;">Valor esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linhas em <code>bdncp_raw.parquet</code></td>
+<td style="text-align: right;">19.220.175</td>
+</tr>
+<tr>
+<td>Linhas em <code>bdncp_tratado.parquet</code> (deve ser
+<strong>igual</strong> à anterior)</td>
+<td style="text-align: right;">19.220.175</td>
+</tr>
+<tr>
+<td>Colunas: <code>bdncp_raw</code> → <code>bdncp_tratado</code>
+(+<code>ObsMGI</code>, +<code>OutMGI</code>)</td>
+<td style="text-align: right;">167 → 169</td>
+</tr>
+<tr>
+<td><code>COUNT(DISTINCT i_id_compra_item)</code></td>
+<td style="text-align: right;">6.576.765</td>
+</tr>
+<tr>
+<td>Linhas com <code>ObsMGI = &#39;&#39;</code> +
+<code>[DUPLICATA_MANTIDA]</code> (deve igualar a linha acima)</td>
+<td style="text-align: right;">6.576.765</td>
+</tr>
+<tr>
+<td>Linhas com <code>OutMGI = 0</code></td>
+<td style="text-align: right;">4.810.783</td>
+</tr>
+<tr>
+<td><code>COUNT(DISTINCT i_id_compra_item)</code> com
+<code>OutMGI = 0</code> (deve igualar a linha acima)</td>
+<td style="text-align: right;">4.810.783</td>
+</tr>
+<tr>
+<td>Linhas em <code>bdncp_executivo_federal.parquet</code></td>
+<td style="text-align: right;">13.596.346</td>
+</tr>
+<tr>
+<td>Linhas em <code>bdncp_executivo_federal.parquet</code> com
+<code>OutMGI = 0</code></td>
+<td style="text-align: right;">2.233.755</td>
+</tr>
+</tbody>
+</table>
+<p>As duas igualdades marcadas são os testes que importam: a primeira
+confirma que <strong>nada foi deletado</strong> e que a marcação cobre
+todos os itens; a segunda confirma que a base filtrada
+<strong>está</strong> no grain <code>id_compra_item</code>.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># teste do grain — deve retornar TRUE</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dbGetQuery</span>(con, <span class="st">&quot;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="st">  SELECT COUNT(*) = COUNT(DISTINCT i_id_compra_item) AS grain_ok</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="st">  FROM bdncp WHERE OutMGI = 0</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span>)</span></code></pre></div>
+<p><strong>2. Tabulações do script 07.</strong> Os totais devem
+obedecer:</p>
+<ul>
+<li><strong>Tabelas 01, 04 e 05</strong> — universo completo
+(<code>OutMGI = 0</code>, <code>YEAR(r_data_resultado) = 2025</code>);
+<strong>devem ter o mesmo total</strong>.</li>
+<li><strong>Tabelas 02, 03, 06 e 06b</strong> — subconjunto do Executivo
+Federal; totais menores, e <strong>iguais entre si</strong> (as quatro
+aplicam exatamente o mesmo filtro, mudando só a dimensão de
+agregação).</li>
+</ul>
+<p>Para obter o total de referência do universo:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dbGetQuery</span>(con, <span class="st">&quot;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="st">  SELECT SUM(r_valor_total_homologado)</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="st">  FROM bdncp</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="st">  WHERE OutMGI = 0 AND YEAR(r_data_resultado) = 2025</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span>)</span></code></pre></div>
+<p>Esse valor deve coincidir com a soma das linhas das tabelas
+<code>01_poder_esfera</code>, <code>04_uf</code> e
+<code>05_modalidade</code>.</p>
+</body>
+</html>
