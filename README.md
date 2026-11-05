@@ -4,6 +4,11 @@ Sistema de monitoramento e avaliação da **ENCP** (Estratégia Nacional de Comp
 Públicas). O repositório reúne a construção da base **BDNCP**, o cálculo dos
 indicadores e a entrega final.
 
+> **Origem do repositório.** Este repositório é um *fork* do repositório
+> original do projeto, cedido pelo MGI (Ministério da Gestão e da Inovação em
+> Serviços Públicos) à Transparência Brasil. A versão aqui mantida foi
+> reorganizada (pastas `src/ETL`, `tasks` e `docs`) e pode divergir da original.
+
 **Universo analítico:** Poder Executivo Federal, 2023–2025.
 **Resultado:** 67 indicadores nas fichas técnicas (73 códigos calculados,
 contando variantes e especificações alternativas).
