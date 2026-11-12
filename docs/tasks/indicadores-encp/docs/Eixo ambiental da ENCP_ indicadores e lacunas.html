@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("encp-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eixo ambiental da ENCP: indicadores e lacunas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#F8F7F7; --ink:#3E3E3E; --head:#1D1D1B; --muted:#6B6B6B; --rule:#E3E3E3;
+  --moss:#237E8B; --moss-fill:#41ACBD; --moss-ink:#FFFFFF; --moss-soft:#E3F3F5; --track:#ECECEC;
+  --orange:#F9A124; --ochre:#A35F00; --ochre-soft:#FEF4E4; --ochre-rule:#F8C987;
+  --f-display:"Open Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --f-body:"Open Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.6;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--moss)}
+:focus-visible{outline:3px solid var(--moss);outline-offset:2px;border-radius:2px}
+img,svg{max-width:100%}
+
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+.wide{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+
+nav.idx{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.idx ul{list-style:none;margin:0 auto;padding:.55rem 1.25rem;display:flex;gap:1.1rem;overflow-x:auto;max-width:60rem;scrollbar-width:none}
+nav.idx a{font-family:var(--f-display);font-stretch:85%;font-weight:600;font-size:.95rem;text-decoration:none;color:var(--muted);white-space:nowrap}
+nav.idx a:hover{color:var(--ink)}
+nav.idx a.lac{color:var(--ochre)}
+
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.12;margin:0}
+h1{font-size:clamp(2.4rem,7vw,4.2rem);font-weight:800;font-stretch:78%;letter-spacing:-.01em;margin-top:2.6rem}
+h2{font-size:clamp(1.7rem,4.2vw,2.35rem);font-weight:750;font-stretch:82%;margin:0 0 .6rem}
+h3{font-size:1.3rem;font-weight:700;font-stretch:90%;margin:1.8rem 0 .5rem}
+h4{font-size:1.05rem;font-weight:700;font-stretch:95%}
+p{margin:.7rem 0}
+.lede{font-size:1.2rem;color:var(--muted);max-width:40rem}
+#inicio .lede{color:var(--ink);font-size:1.25rem;margin-top:1rem}
+.obj-t{font-family:var(--f-display);font-weight:700;font-stretch:90%;margin:1.3rem 0 .3rem}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 14rem;gap:1rem 3rem;align-items:end}
+.mini{border-left:1px solid var(--rule);padding:0 0 1rem 1.4rem;margin-bottom:.4rem}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.mini{border-left:0;padding:1rem 0 0;border-top:1px solid var(--rule);max-width:20rem}}
+.mini-t{font-family:var(--f-display);font-weight:700;font-stretch:90%;margin:0 0 .6rem;font-size:1rem}
+.vbars{display:flex;gap:.9rem}
+.vb{flex:1;display:flex;flex-direction:column}
+.vplot{height:8rem;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.vcol{width:100%;background:var(--moss);border-radius:5px 5px 0 0}
+.vcol.prov{background:repeating-linear-gradient(135deg,var(--moss) 0 6px,color-mix(in srgb,var(--moss) 70%,transparent) 6px 9px)}
+.vv{font-size:.9rem;margin-bottom:.25rem}
+.vy{font-size:.85rem;color:var(--muted);border-top:1px solid var(--rule);text-align:center;padding-top:.3rem}
+.mini-n{font-size:.8rem;color:var(--muted);margin:.7rem 0 0;line-height:1.45}
+.totais{margin:1.4rem 0 1.2rem;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:1.1rem 1.2rem .6rem}
+.totais figcaption{font-family:var(--f-display);font-weight:700;font-stretch:90%;font-size:1.05rem;margin-bottom:.5rem}
+.tleg{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.84rem;color:var(--muted);margin-bottom:.6rem}
+.tleg span{display:inline-flex;align-items:center;gap:.4rem}
+.sw{display:inline-block;width:.85rem;height:.85rem;border-radius:3px}
+.sw-tot{background:color-mix(in srgb,var(--ink) 20%,transparent)}
+.sw-verde{background:var(--moss)}
+.trow{display:grid;grid-template-columns:3.2rem minmax(0,1fr) 11rem;gap:.3rem .9rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--rule)}
+.ty{font-size:.95rem}
+.tbar{height:22px}
+.tall{height:100%;background:color-mix(in srgb,var(--ink) 20%,transparent);border-radius:4px;position:relative;overflow:hidden}
+.tall.prov{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 20%,transparent) 0 7px,color-mix(in srgb,var(--ink) 11%,transparent) 7px 10px)}
+.tall i{position:absolute;inset:0 auto 0 0;min-width:4px;background:var(--moss)}
+.tv{font-size:.9rem;line-height:1.35}
+.tv>b{display:block;font-size:1.05rem}
+.tv span{color:var(--muted)}
+.tv b.verde{color:var(--moss)}
+.totais sup{font-size:.68em;line-height:0;color:var(--moss);font-weight:700;margin-left:1px}
+.trow{cursor:default;border-radius:6px;transition:background .15s}
+.trow:hover,.trow:focus-visible{background:var(--moss-soft)}
+.trow:hover .tall i,.trow:focus-visible .tall i{min-width:8px}
+.totais .hint{font-size:.82rem;color:var(--muted);margin:-.2rem 0 .5rem}
+.tip .tb{display:grid;grid-template-columns:2.2rem minmax(0,1fr) 4.6rem;gap:.2rem .5rem;align-items:center;margin-top:.15rem}
+.tip .tb .bar{height:6px;border-radius:3px;background:color-mix(in srgb,var(--bg) 25%,transparent);position:relative;overflow:hidden}
+.tip .tb .bar i{position:absolute;inset:0 auto 0 0;background:var(--moss-soft);border-radius:3px}
+.tip .tb .r{text-align:right;font-variant-numeric:tabular-nums}
+.tip .sep{border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);margin:.45rem 0 .3rem}
+@media (max-width:560px){.trow{grid-template-columns:2.9rem minmax(0,1fr)}.tv{grid-column:2}}
+.objetivos{list-style:none;margin:0;padding:0;max-width:40rem}
+.objetivos li{position:relative;padding:.3rem 0 .3rem 1.4rem}
+.objetivos li::before{content:"";position:absolute;left:0;top:.85rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--moss)}
+section{padding:3.2rem 0 1rem}
+section.valores{padding-top:1.4rem}
+.valores .scale{margin-top:0}
+.small{font-size:.92rem;color:var(--muted)}
+.num{font-family:var(--f-display);font-variant-numeric:tabular-nums;font-stretch:90%;font-weight:650}
+
+/* ---------- R$ 10 mil ---------- */
+.scale{margin:2rem 0 0;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:1.4rem 1.25rem 1.1rem}
+.scale-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1rem}
+.scale-head h2{font-size:clamp(1.3rem,3.4vw,1.75rem);margin:0;max-width:30rem}
+.years{display:flex;border:1px solid var(--rule);border-radius:999px;padding:3px}
+.years button{font:inherit;font-family:var(--f-display);font-weight:650;font-size:.95rem;background:none;border:0;color:var(--muted);padding:.35rem .85rem;border-radius:999px;cursor:pointer}
+.years button[aria-pressed="true"]{background:var(--moss);color:var(--moss-ink)}
+.rows{display:grid;gap:.15rem}
+.contexto{margin:0 0 1rem;font-size:1.02rem}
+.contexto b{font-family:var(--f-display);font-stretch:90%}
+.cols,.row{display:grid;grid-template-columns:3.1rem minmax(0,1fr) 6.4rem 6.4rem;gap:.2rem .9rem;align-items:center}
+.cols{font-size:.82rem;color:var(--muted);line-height:1.25;padding:0 0 .45rem;border-bottom:1px solid var(--rule);align-items:end}
+.cols span:nth-child(n+3){text-align:right}
+.cols b{color:var(--ink);font-family:var(--f-display);font-stretch:90%;font-size:.92rem}
+.row{padding:.55rem 0;border-top:1px solid var(--rule)}
+.rows .row:first-child{border-top:0}
+.row .cod{grid-row:span 2}
+.row .nm{font-size:.98rem;line-height:1.3}
+.row .per,.row .ano{text-align:right;grid-row:span 2}
+.row .per{font-size:1.15rem}
+.row .ano{color:var(--muted);font-size:.98rem}
+.rows .row{cursor:default}
+.rows .row:hover .nm,.rows .row:focus-visible .nm{color:var(--moss)}
+.rows .row:hover .track{box-shadow:0 0 0 2px var(--moss-soft)}
+.tip{position:fixed;z-index:20;max-width:19rem;background:var(--ink);color:var(--bg);border-radius:10px;padding:.7rem .85rem;font-size:.88rem;line-height:1.45;pointer-events:none;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.tip b{display:block;font-family:var(--f-display);font-stretch:90%;font-size:.98rem;margin-bottom:.3rem}
+.tip .big{font-family:var(--f-display);font-weight:700;font-size:1.05rem}
+.tip .q{opacity:.78;margin-top:.4rem}
+.track{height:12px;background:var(--track);border-radius:6px;position:relative;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--moss);border-radius:6px;min-width:2px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+.legend{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin:.6rem 0 0 3.9rem;padding-right:6.4rem}
+@media (max-width:560px){.cols,.row{grid-template-columns:2.5rem minmax(0,1fr) 4.7rem 4.7rem;gap:.2rem .55rem}.row .per{font-size:1rem}.row .ano{font-size:.86rem}.cod{min-width:2.2rem}}
+
+.cod{display:inline-flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:750;font-stretch:85%;font-size:.88rem;background:var(--moss-soft);color:var(--moss);border-radius:6px;padding:.12rem .4rem;min-width:2.5rem;font-variant-numeric:tabular-nums}
+.cod.pend{background:transparent;border:1.5px dotted var(--muted);color:var(--muted)}
+
+span.cod{cursor:help}
+.rows span.cod{cursor:default}
+
+.inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:1.4rem}
+.inner div{background:var(--surface);padding:1rem}
+.inner b.num{font-size:1.9rem;display:block;line-height:1.1;margin:.3rem 0}
+.inner p{margin:0;font-size:.9rem;color:var(--muted)}
+
+/* ---------- decreto ---------- */
+.quote{border-left:4px solid var(--moss);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0;font-size:1.08rem}
+.quote cite{display:block;font-style:normal;font-size:.85rem;color:var(--muted);margin-top:.3rem}
+.alineas{display:grid;gap:1rem;margin-top:1.4rem}
+.al{display:grid;grid-template-columns:2.6rem 1fr;gap:1rem;align-items:start;padding:1rem 0;border-top:1px solid var(--rule)}
+.al .letra{font-family:var(--f-display);font-weight:800;font-stretch:75%;font-size:2.6rem;line-height:.9;color:var(--moss)}
+.al p.lit{margin:.1rem 0 .6rem;color:var(--muted);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips a{text-decoration:none}
+
+/* ---------- denominadores ---------- */
+.nest{margin:1.4rem 0;display:grid;gap:.8rem}
+.box{border:2px solid var(--moss);border-radius:14px;padding:1rem 1rem .9rem}
+.box .box{border-style:dashed;margin-top:.8rem}
+.box .box .box{border-style:dotted}
+.box h4 .chips{display:inline-flex;margin-left:.4rem;vertical-align:middle}
+.box p{margin:.35rem 0 0;font-size:.95rem}
+
+/* ---------- fichas ---------- */
+details.ficha{border-top:1px solid var(--rule)}
+details.ficha:last-of-type{border-bottom:1px solid var(--rule)}
+details.ficha summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.1rem 1fr auto;gap:.8rem;align-items:center;padding:.8rem 0}
+details.ficha summary::-webkit-details-marker{display:none}
+details.ficha summary .t{font-weight:700;line-height:1.3}
+details.ficha summary .t small{display:block;font-weight:400;color:var(--muted);font-size:.88rem}
+details.ficha summary .ch{font-family:var(--f-display);color:var(--muted);transition:transform .2s}
+details.ficha[open] summary .ch{transform:rotate(45deg)}
+.fbody{padding:0 0 1.2rem 3.9rem}
+@media (max-width:560px){.fbody{padding-left:0}}
+.fbody dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.35rem .9rem;margin:0}
+.fbody dt{font-family:var(--f-display);font-weight:650;font-stretch:90%;color:var(--muted);font-size:.92rem}
+.fbody dd{margin:0}
+@media (max-width:560px){.fbody dl{grid-template-columns:1fr}.fbody dd{margin-bottom:.5rem}}
+.serie{display:flex;gap:1.2rem;flex-wrap:wrap}
+.serie span{white-space:nowrap}
+
+/* ---------- peneiras ---------- */
+.steps{counter-reset:s;list-style:none;padding:0;margin:1rem 0;display:grid;gap:.2rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2rem 1fr auto;gap:.8rem;align-items:baseline;padding:.6rem 0;border-top:1px solid var(--rule)}
+.steps li::before{content:counter(s);font-family:var(--f-display);font-weight:800;font-size:1.5rem;color:var(--moss);line-height:1}
+.steps li.off::before{color:var(--muted)}
+.tag{font-size:.8rem;font-weight:700;border-radius:999px;padding:.1rem .55rem;background:var(--moss-soft);color:var(--moss);white-space:nowrap}
+.tag.off{background:var(--track);color:var(--muted)}
+.funil{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:1.2rem 1.25rem;margin:1.4rem 0}
+.funil-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;align-items:center;margin-bottom:.8rem}
+.fgroup{margin:.9rem 0 .4rem}
+.fgroup h4{margin-bottom:.35rem}
+.fbar{display:grid;grid-template-columns:8.5rem 1fr 4.6rem;gap:.7rem;align-items:center;font-size:.9rem;margin:.22rem 0}
+.fbar .track{height:10px}
+.fbar .fill.l2{opacity:.72}.fbar .fill.l3{opacity:.48}
+.fbar .v{text-align:right}
+@media (max-width:560px){.fbar{grid-template-columns:6.4rem 1fr 4.2rem}}
+.tbl{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--f-display);font-weight:700;font-stretch:90%}
+
+/* ---------- propostos ---------- */
+.prop{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin:1rem 0}
+.pcol h4{margin:0 0 .5rem}
+.pcol ul{list-style:none;margin:0;padding:0}
+.pcol li{padding:.55rem 0;border-top:1px solid var(--rule);font-size:.95rem}
+.pcol li b{font-family:var(--f-display);font-stretch:90%}
+.viab{font-size:.78rem;color:var(--muted)}
+
+/* ---------- lacunas ---------- */
+#lacunas{background:var(--ochre-soft);border-top:4px solid var(--ochre);margin-top:3rem;padding-bottom:3rem}
+#lacunas h2,#lacunas h3{color:var(--ink)}
+.gap{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;padding:1rem 0;border-top:1px solid var(--ochre-rule)}
+.gap .mk{width:2.2rem;height:2.2rem;border:2px solid var(--ochre);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:800;color:var(--ochre)}
+.gap h4{margin-bottom:.25rem}
+.gap p{margin:.3rem 0;font-size:.98rem}
+.gap .src{font-size:.85rem;color:var(--muted)}
+.dec{width:100%}
+.dec td:first-child{font-family:var(--f-display);font-weight:700;white-space:nowrap}
+.dec th,.dec td{border-bottom-color:var(--ochre-rule)}
+.final{margin:2.6rem 0 0;background:var(--surface);border:2px solid var(--ochre);border-radius:16px;padding:1.6rem 1.4rem}
+.final h3{font-size:clamp(1.5rem,4vw,2.1rem);font-stretch:80%;margin:0 0 .8rem;line-height:1.1}
+.final .pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.1rem 0}
+@media (max-width:560px){.final .pair{grid-template-columns:1fr}}
+.final .pair div{border-top:3px solid var(--rule);padding-top:.6rem}
+.final .pair div.sim{border-top-color:var(--moss)}
+.final .pair div.nao{border-top-color:var(--ochre)}
+.final .pair h4{margin-bottom:.3rem}
+.final ul{margin:.3rem 0 0;padding-left:1.1rem}
+footer{padding:2rem 0 3rem;font-size:.88rem;color:var(--muted)}
+/* ---------- alíneas ---------- */
+:root{--da:#237E8B;--da-fill:#41ACBD;--da-soft:#E3F3F5;--db:#8B4699;--db-fill:#B360C3;--db-soft:#F2E5F5;--dc:#B13F7A;--dc-fill:#E77EB6;--dc-soft:#F5E0EB}
+.al-a{--d:var(--da);--d-fill:var(--da-fill);--d-soft:var(--da-soft)}
+.al-b{--d:var(--db);--d-fill:var(--db-fill);--d-soft:var(--db-soft)}
+.al-c{--d:var(--dc);--d-fill:var(--dc-fill);--d-soft:var(--dc-soft)}
+.cod.al-a,.cod.al-b,.cod.al-c{background:var(--d-soft);color:var(--d)}
+.al-a .fill,.al-b .fill,.al-c .fill{background:var(--d-fill)}
+nav.idx a.na{color:var(--da)} nav.idx a.nb{color:var(--db)} nav.idx a.nc{color:var(--dc)}
+
+.dims{display:grid;gap:1rem;margin-top:1.4rem}
+.dcard{display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.1rem 1.1rem 1rem;border:1px solid var(--rule);border-top:5px solid var(--d);border-radius:12px;background:var(--surface)}
+.dcard .lt{font-family:var(--f-display);font-weight:800;font-stretch:75%;font-size:3.2rem;line-height:.85;color:var(--d)}
+.dcard h4{font-size:1.15rem;margin-bottom:.2rem}
+.dcard p.lit{margin:.3rem 0 .6rem;color:var(--muted);font-style:italic;font-size:.96rem}
+.dcard .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.6rem}
+.dcard .go{font-family:var(--f-display);font-weight:700;color:var(--d);text-decoration:none;font-size:.95rem}
+.dcard .go:hover{text-decoration:underline}
+
+.ghead{display:grid;grid-template-columns:3.1rem minmax(0,1fr) auto;gap:.9rem;align-items:baseline;padding:1rem 0 .35rem;border-bottom:2px solid var(--d);color:var(--d)}
+.ghead .lt{font-family:var(--f-display);font-weight:800;font-stretch:75%;font-size:1.7rem;line-height:1}
+.ghead .gt{font-family:var(--f-display);font-weight:700;font-stretch:90%;font-size:1rem;color:var(--ink)}
+.ghead .gs{font-size:.85rem;color:var(--muted);text-align:right}
+.ghead .gs b{color:var(--d);font-family:var(--f-display);font-size:1rem}
+.rows .ghead:first-child{padding-top:.2rem}
+.rows .ghead + .row{border-top:0}
+@media (max-width:560px){.ghead{grid-template-columns:2.5rem minmax(0,1fr);gap:.55rem}.ghead .gs{grid-column:2;text-align:left}}
+
+.dim{border-top:6px solid var(--d);margin-top:3.5rem;padding-top:2.4rem}
+.dimhead{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:end;margin-bottom:.4rem}
+.dimhead .lt{font-family:var(--f-display);font-weight:800;font-stretch:75%;font-size:clamp(4rem,12vw,6.5rem);line-height:.78;color:var(--d)}
+.dimhead .kick{font-family:var(--f-display);font-weight:700;font-stretch:90%;color:var(--d);font-size:.95rem;margin:0 0 .25rem}
+.dimhead h2{margin:0}
+.dim .quote{border-left-color:var(--d)}
+.dim h3{color:var(--ink)}
+.dim h3::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:2px;background:var(--d);margin-right:.5rem;vertical-align:.15em}
+.lead-dim{font-size:1.1rem}
+.cards-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem;margin-top:1.4rem}
+.cards-head h4{margin:0}
+.dim .inner{margin-top:.7rem}
+.dim .inner .cod{margin-bottom:.1rem}
+.dim .steps li::before{color:var(--d)}
+.dim .steps li.off::before{color:var(--muted)}
+.dim .tag{background:var(--d-soft);color:var(--d)}
+.dim .tag.off{background:var(--track);color:var(--muted)}
+.nada{border:1px dashed var(--rule);border-radius:12px;padding:.9rem 1rem;color:var(--muted);font-size:.96rem}
+
+.lac-dim{background:var(--ochre-soft);border:1px solid var(--ochre-rule);border-radius:14px;padding:.4rem 1.2rem .6rem;margin-top:2rem}
+.lac-dim h3{color:var(--ochre)!important;margin:1rem 0 .3rem}
+.lac-dim h3::before{background:var(--ochre)!important}
+.lac-dim .gap:first-of-type{border-top:0}
+
+.mx td,.mx th{border-bottom-color:var(--ochre-rule)}
+.mx td:first-child{white-space:normal;min-width:8.5rem}
+.mx{font-size:.9rem}
+.mx th,.mx td{padding:.5rem .45rem}
+.mx .lt{font-family:var(--f-display);font-weight:800;font-stretch:75%;font-size:1.5rem;color:var(--d);margin-right:.35rem;vertical-align:-.1em}
+.mx .no{color:var(--ochre);font-weight:700}
+
+
+/* ---------- identidade Transparência Brasil ---------- */
+h1,h2,h3,h4{color:var(--head);letter-spacing:-.015em}
+h1{font-size:clamp(2.2rem,6vw,3.5rem);font-weight:800;line-height:1.08;margin-top:.6rem}
+h2{font-weight:800;font-size:clamp(1.6rem,3.8vw,2.15rem)}
+h3{font-weight:700;font-size:1.25rem}
+body{font-size:1.03rem;line-height:1.65}
+.fill,.tall i,.vcol,.sw-verde,.objetivos li::before{background:var(--moss-fill)}
+.years button[aria-pressed="true"]{background:var(--moss-fill);color:#fff}
+.tbtop{height:5px;background:var(--orange)}
+.tbbar{background:var(--bg);border-bottom:1px solid var(--rule)}
+.tbbar-in{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:.7rem;padding-bottom:.7rem}
+.tblogo{display:flex;align-items:center;gap:.6rem;color:var(--head);text-decoration:none}
+.tblogo .ic{width:40px;height:auto;flex:none}
+.tblogo .wm{display:flex;flex-direction:column;gap:3px}
+.tblogo .wm svg:first-child{width:118px;height:auto}
+.tblogo .wm svg:last-child{width:51px;height:auto}
+.tbback{font-size:.9rem;font-weight:600;color:var(--moss);text-decoration:none;white-space:nowrap}
+.tbback:hover{text-decoration:underline}
+.eyebrow{display:inline-block;margin-top:2.2rem;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ochre);border-bottom:3px solid var(--orange);padding-bottom:.15rem}
+nav.idx a{font-weight:600;font-size:.9rem}
+.dimhead .lt{font-size:clamp(3.4rem,10vw,5.2rem);line-height:.8}
+.dcard .lt{font-size:2.8rem}
+.ghead .lt{font-size:1.45rem}
+.mx .lt{font-size:1.3rem}
+.scale,.funil,.totais{background:var(--surface);border-color:transparent}
+.dcard{background:var(--surface);border-left:0;border-right:0;border-bottom:0;border-radius:0 0 10px 10px}
+.quote{border-left-color:var(--orange)}
+#lacunas{border-top-color:var(--orange)}
+.final{border-color:var(--orange)}
+.gap .mk{border-color:var(--orange);color:var(--ochre)}
+.tip{background:#1D1D1B;color:#F8F7F7}
+.tip .tb .bar i{background:var(--moss-fill)}
+footer.tbfoot{border-top:5px solid var(--orange);background:var(--surface);margin-top:0;padding:1.6rem 0 2.4rem}
+footer.tbfoot .links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:.2rem 0 .9rem}
+footer.tbfoot .links a{font-weight:700;text-decoration:none}
+footer.tbfoot .links a:hover{text-decoration:underline}
+footer.tbfoot p{color:var(--muted);font-size:.86rem;margin:.4rem 0}
+.warn{display:grid;grid-template-columns:2.2rem 1fr;gap:.9rem;margin:1.3rem 0 .4rem;padding:1rem 1.1rem;background:var(--ochre-soft);border:1px solid var(--ochre-rule);border-left:6px solid var(--orange);border-radius:10px}
+.warn-ic{width:2.1rem;height:2.1rem;border-radius:50%;background:var(--orange);color:#1D1D1B;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem}
+.warn h4{margin:.2rem 0 .3rem;color:var(--head)}
+.warn p{margin:.35rem 0;font-size:.97rem}
+.warn ul{margin:.4rem 0;padding-left:1.1rem;font-size:.97rem}
+.warn li{margin:.25rem 0}
+.warn .warn-quem{font-weight:700;color:var(--ochre)}
+@media (max-width:560px){.warn{grid-template-columns:1fr}}
+.dimtab{width:100%;border-collapse:collapse;font-size:.97rem;min-width:30rem}
+.dimtab th,.dimtab td{padding:.5rem .6rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+.dimtab .r{text-align:right;white-space:nowrap}
+.dimtab thead th{font-size:.88rem;color:var(--muted);font-weight:700;border-bottom:2px solid var(--rule)}
+.dimtab tr.gsum th,.dimtab tr.gsum td{color:var(--d);font-weight:700;border-top:2px solid var(--d);padding-top:.75rem}
+.dimtab tr.gsum .lt{font-weight:800;font-size:1.3rem;margin-right:.5rem;vertical-align:-.1em}
+.dimtab tr.gsum td.top{background:var(--d-soft);font-weight:800}
+.dimtab tbody tr:not(.gsum) td:first-child{padding-left:2rem}
+.dimtab tfoot td{font-weight:700;color:var(--head);border-top:2px solid var(--rule);border-bottom:0}
+.dimtab a.cod{margin-right:.35rem;text-decoration:none}
+@media (max-width:560px){.dimtab tbody tr:not(.gsum) td:first-child{padding-left:.6rem}}
+[data-def]{cursor:help;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.tag[data-def]{text-decoration:none}
+.steps .ex{display:block;margin-top:.25rem;font-size:.9rem;color:var(--muted)}
+.funil-head + .small{margin:-.3rem 0 .6rem}
+.carr{margin:.4rem 0 0}
+.carr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.55rem}
+.carr-pos{font-size:.88rem;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.carr-nav{display:flex;gap:.45rem}
+.carr-nav button{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--head);font:inherit;font-size:1.05rem;font-weight:700;cursor:pointer}
+.carr-nav button:hover:not(:disabled){border-color:var(--d);color:var(--d)}
+.carr-nav button:disabled{opacity:.35;cursor:default}
+.carr-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:.25rem .1rem 1rem;overscroll-behavior-x:contain;scrollbar-width:thin}
+@media (prefers-reduced-motion:reduce){.carr-track{scroll-behavior:auto}}
+.fcard{flex:0 0 86%;scroll-snap-align:start;background:var(--surface);border-top:5px solid var(--d);border-radius:0 0 12px 12px;padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.75rem;transition:box-shadow .3s}
+@media (max-width:560px){.fcard{flex-basis:92%}}
+.fcard.flash{box-shadow:0 0 0 3px var(--d-fill)}
+.fcard .fh{display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start}
+.fcard .fh h4{font-size:1.06rem;line-height:1.3;margin:0}
+.fcard .fh small{display:block;color:var(--muted);font-weight:400;font-size:.82rem;margin-top:.15rem}
+.fcard .perg{font-size:1.1rem;font-weight:600;color:var(--head);margin:0;line-height:1.4}
+.fserie{padding:.2rem 0 0}
+.fserie svg{display:block;width:100%;height:auto;max-height:13rem;overflow:visible}
+.fserie .base{stroke:var(--rule);stroke-width:1}
+.fserie .ln{fill:none;stroke:var(--d-fill);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fserie .ln.prov{stroke-dasharray:7 6}
+.fserie .pt{fill:var(--d-fill)}
+.fserie .pt.prov{fill:var(--surface);stroke:var(--d-fill);stroke-width:2.5}
+.fserie .vl{font:700 13px "Open Sans","Segoe UI",Arial,sans-serif;fill:var(--head);text-anchor:middle}
+.fserie .yl{font:12px "Open Sans","Segoe UI",Arial,sans-serif;fill:var(--muted);text-anchor:middle}
+.fcard dl{display:grid;grid-template-columns:5.5rem 1fr;gap:.3rem .8rem;margin:0;font-size:.93rem}
+.fcard dt{font-weight:700;color:var(--muted)}
+.fcard dd{margin:0}
+.fcard .ler{background:var(--d-soft);border-radius:8px;padding:.6rem .8rem;font-size:.93rem;margin:0}
+.fcard .ler b{color:var(--d)}
+.carr-dots{display:flex;gap:.45rem;justify-content:center}
+.carr-dots button{width:.65rem;height:.65rem;border-radius:999px;border:0;background:var(--rule);padding:0;cursor:pointer;transition:width .2s}
+.carr-dots button[aria-current]{background:var(--d-fill);width:1.6rem}
+@media (max-width:560px){.fcard dl{grid-template-columns:1fr}}
+.intro{display:block;margin:1.4rem 0 .4rem}
+.intro > div + div{margin-top:1.2rem}
+.intro h3,.intro-h{margin:0 0 .4rem;font-size:1.15rem}
+.intro-h{margin-top:1.6rem}
+.intro p{margin:.5rem 0}
+p.destaque{background:var(--moss-soft);color:var(--head);border-left:5px solid var(--moss-fill);border-radius:0 8px 8px 0;padding:.8rem 1rem;font-size:1.06rem}
+mark.hl{background:var(--moss-soft);color:var(--head);font-weight:600;padding:.05em .25em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.limites{list-style:none;margin:.4rem 0 0;padding:0}
+.limites li{padding:.7rem 0 .7rem 1.1rem;border-top:1px solid var(--rule);position:relative}
+.limites li:first-child{border-top:0}
+.limites li::before{content:"";position:absolute;left:0;top:1.05rem;width:.45rem;height:.45rem;border-radius:2px;background:var(--orange)}
+.limites .ex{display:block;margin-top:.3rem;font-size:.94rem;color:var(--muted)}
+.dimres{list-style:none;margin:.4rem 0 .2rem;padding:0}
+.dimres li{display:grid;grid-template-columns:2.4rem 1fr;gap:.8rem;align-items:start;padding:.7rem 0;border-top:1px solid var(--rule)}
+.dimres li:first-child{border-top:0}
+.dimres .lt{font-weight:800;font-size:2rem;line-height:1;color:var(--d)}
+.dimres b{color:var(--head)}
+.dimres a{font-size:.9rem;font-weight:600;white-space:nowrap;color:var(--d)}
+.prio-l{display:block;margin-top:.35rem;font-size:.93rem;color:var(--muted)}
+.prio-l b{color:var(--head)}
+.prio{font-size:.95rem;background:var(--surface);border-left:4px solid var(--d);border-radius:0 8px 8px 0;padding:.6rem .9rem;margin:.6rem 0 1rem}
+.prio a{color:var(--d)}
+.tres{margin:2.4rem 0 1rem;padding-top:1.6rem;border-top:5px solid var(--moss-fill)}
+.tres h2{margin-bottom:.6rem}
+.tres{scroll-margin-top:4rem}
+.dcard p.desc{margin:.2rem 0 .3rem;font-size:.97rem}
+.dcard p.prio-l{margin:.3rem 0 .2rem}
+.grupos{display:grid;gap:.55rem;margin:.6rem 0 .2rem}
+.gl{display:grid;grid-template-columns:9.5rem 1fr;gap:.2rem .7rem;align-items:center}
+.gl .gt{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.gl.tbp .gt{color:var(--ochre)}
+.gl .gx{grid-column:2;margin:.1rem 0 0;font-size:.86rem;color:var(--muted)}
+@media (max-width:560px){.gl{grid-template-columns:1fr}.gl .gx{grid-column:1}}
+.dcard .foot{justify-content:flex-end}
+.cod{white-space:nowrap}
+.indtab a.cod{text-decoration:none}
+.indtab{width:100%;border-collapse:collapse;font-size:.92rem;min-width:34rem}
+.indtab th,.indtab td{padding:.45rem .55rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.indtab thead th{font-size:.82rem;color:var(--muted);border-bottom:2px solid var(--rule)}
+.indtab tr.grp th{background:none;color:var(--head);font-weight:700;font-size:.9rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1rem .6rem .35rem}
+.indtab tr.grp .lt{color:var(--d);font-size:1rem;font-weight:800;margin-right:.4rem}
+.indtab td.bs{font-size:.86rem;color:var(--muted);font-weight:600;width:10rem;border-right:1px solid var(--rule)}
+.sit{display:inline-block;font-size:.76rem;font-weight:700;border-radius:999px;padding:.1rem .5rem;white-space:nowrap}
+.sit.ok{background:var(--moss-soft);color:var(--moss)}
+.sit.pend{border:1.5px dotted var(--muted);color:var(--muted)}
+
+.codes{margin:.7rem 0 .2rem}
+.dcard .sl{display:block;margin:.75rem 0 .15rem;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--d)}
+.dcard h4 + .sl{margin-top:.35rem}
+.dcard .sl + p{margin-top:0}
+.clg{font-size:.88rem;color:var(--muted);margin:0 0 .45rem}
+.k{font-weight:700;padding:.02em .4em;border-radius:4px;white-space:nowrap}
+.k-ok{background:var(--moss-soft);color:var(--moss)}
+.k-tb{background:#FEF0CF;color:#7A4A00}
+.k-pend{border:1px dotted var(--muted);color:var(--muted)}
+.ci{display:contents}
+.dcard .cod.al-a,.dcard .cod.al-b,.dcard .cod.al-c{background:var(--moss-soft);color:var(--moss)}
+.cod.tbx,.sit.tbx{background:#FEF0CF;border:1px solid #F9A124;color:#7A4A00}
+:root[data-theme="dark"] .cod.tbx,:root[data-theme="dark"] .sit.tbx,:root[data-theme="dark"] .k-tb{background:#3A2C10;color:#F9C46B;border-color:#F9A124}
+.tip .hd{display:block;font-family:var(--f-display);font-size:.98rem;margin-bottom:.15rem}
+.tip .st{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.75;margin-bottom:.35rem}
+.tip .row2{margin-top:.3rem}
+.tip .row2 em{font-style:normal;font-weight:700}
+.parte{margin-top:3.5rem;padding-top:1.4rem;border-top:5px solid var(--orange)}
+.parte .eyebrow{margin-top:0}
+.parte .lede{margin:.6rem 0 0}
+.principal{margin:1.2rem 0 .6rem;padding:.9rem 1.1rem;background:var(--surface);border-left:6px solid var(--d);border-radius:0 10px 10px 0}
+.principal .sl{display:block;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--d);margin-bottom:.3rem}
+.principal p{margin:0}
+.tcap{font-size:.86rem;color:var(--muted);margin:.8rem 0 .35rem}
+.tcap b{color:var(--head)}
+.scale-head .tcap{margin-top:0}
+.tbase{font-size:.88rem;color:var(--muted);margin:.4rem 0 0;max-width:38rem}
+nav.idx .navt{display:none}
+@media (min-width:1200px){
+  body{padding-left:14rem}
+  nav.idx{position:fixed;top:0;left:0;bottom:0;width:13rem;border-bottom:0;border-right:1px solid var(--rule);border-top:5px solid var(--orange);overflow-y:auto;padding:1.4rem 0 2rem;z-index:6;background:var(--bg)}
+  nav.idx .navt{display:block;margin:0 0 .6rem;padding:0 1.6rem;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  nav.idx ul{flex-direction:column;gap:.1rem;padding:0 .8rem;max-width:none;overflow:visible}
+  nav.idx a{display:block;white-space:normal;padding:.4rem .7rem;border-left:3px solid transparent;border-radius:0 6px 6px 0;font-size:.9rem;line-height:1.3}
+  nav.idx a:hover{background:var(--surface)}
+  nav.idx a[aria-current="true"]{border-left-color:var(--moss-fill);background:var(--moss-soft);color:var(--head)}
+  html{scroll-padding-top:1.5rem}
+}
+.notas{margin-top:.6rem}
+.notas p{margin:.3rem 0}
+.notas ul{margin:.2rem 0 0;padding-left:1.1rem}
+.notas li{margin:.3rem 0}
+.notas sup,.limites sup.nota a{color:var(--moss);font-weight:700;text-decoration:none}
+#nota-2{scroll-margin-top:7rem}
+sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
+.decisoes{margin:1.8rem 0 1rem;background:var(--ochre-soft);border:1px solid var(--ochre-rule);border-left:6px solid var(--orange);border-radius:10px;padding:1.1rem 1.3rem .8rem}
+.decisoes h3{margin:0 0 .3rem;font-size:1.25rem}
+.decisoes > p{margin:.3rem 0 .7rem;font-size:.97rem}
+.decisoes ol{margin:0;padding-left:1.3rem}
+.decisoes li{margin:.55rem 0;padding-left:.2rem}
+.decisoes li::marker{font-weight:800;color:var(--ochre)}
+.decisoes li a{font-size:.9rem;font-weight:600;white-space:nowrap}
+@media (max-width:560px){.tbback{font-size:.82rem}.tblogo .ic{width:34px}.tblogo .wm svg:first-child{width:100px}}
+:root[data-theme="dark"]{
+  --bg:#1A1A1A; --surface:#242424; --ink:#E4E4E4; --head:#FFFFFF; --muted:#A6A6A6; --rule:#383838;
+  --moss:#5CC3D1; --moss-fill:#41ACBD; --moss-ink:#1A1A1A; --moss-soft:#173235; --track:#303030;
+  --orange:#F9A124; --ochre:#F9A124; --ochre-soft:#2C2314; --ochre-rule:#5C4720;
+  color-scheme:dark;
+}
+:root[data-theme="dark"]{--da:#5CC3D1;--da-fill:#41ACBD;--da-soft:#173235;--db:#D095DC;--db-fill:#B360C3;--db-soft:#2D1F31;--dc:#F29FCB;--dc-fill:#E77EB6;--dc-soft:#34202B}
+:root[data-theme="dark"] .tip{background:#F8F7F7;color:#1D1D1B}
+
+.tbright{display:flex;align-items:center;gap:1rem}
+.tema{display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;color:var(--head);background:var(--surface);border:1px solid var(--rule);border-radius:50%;padding:0;cursor:pointer;transition:border-color .2s,transform .2s}
+.tema:hover{border-color:var(--moss-fill);transform:rotate(-12deg)}
+.tema svg{width:1.2rem;height:1.2rem}
+.tema .lua{fill:#3E3E3E}
+.tema .sol{display:none}
+.tema .sol circle{fill:#F9A124}
+.tema .sol line{stroke:#F9A124;stroke-width:2;stroke-linecap:round}
+.tema[aria-pressed="true"] .lua{display:none}
+.tema[aria-pressed="true"] .sol{display:block}
+@media (prefers-reduced-motion:reduce){.tema:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<div class="tbtop"></div>
+<div class="tbbar"><div class="wide tbbar-in">
+  <a class="tblogo" href="https://www.transparencia.org.br" aria-label="Transparência Brasil"><svg aria-hidden="true" focusable="false" class="ic" width="53" height="50" viewBox="0 0 53 50" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M36.347 38.7015C36.347 33.6846 40.4236 29.6011 45.4319 29.6011C46.8183 29.6011 48.1333 29.9134 49.313 30.4742C49.7076 28.7128 49.9142 26.8799 49.9142 25.0019C49.9142 11.1931 38.7403 0 24.9552 0C11.1701 0 0 11.1931 0 24.9981C0 38.8032 11.1739 49.9962 24.9552 49.9962C30.3092 49.9962 35.2649 48.3064 39.3302 45.4347C37.4967 43.7674 36.347 41.3662 36.347 38.6978V38.7015ZM29.3887 41.1103H20.5255V20.1204L11.9441 20.2409V12.8528H37.9739V20.2409L29.3925 20.1204V41.1103H29.3887Z" fill="currentColor"></path><path d="M45.4316 46.1061C49.3202 46.1061 52.4726 42.9484 52.4726 39.0531C52.4726 35.1578 49.3202 32 45.4316 32C41.543 32 38.3906 35.1578 38.3906 39.0531C38.3906 42.9484 41.543 46.1061 45.4316 46.1061Z" fill="#41ACBD"></path></svg><span class="wm"><svg aria-hidden="true" focusable="false" class="t1" width="127" height="15" viewBox="0 0 127 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.90217 4.26044L8.98107 4.61799C9.0224 4.82499 9.00361 4.96801 8.9172 5.04704C8.83454 5.12608 8.65419 5.16372 8.37241 5.16372H5.24267V14.0271C5.24267 14.1927 5.21637 14.3094 5.16377 14.3771C5.11117 14.4449 5.01724 14.49 4.88198 14.5088L4.10424 14.6029C3.96899 14.6142 3.87881 14.5954 3.82997 14.5465C3.78488 14.5013 3.75858 14.4035 3.75858 14.2567V5.15996H0.628848C0.347059 5.15996 0.166716 5.12232 0.0840574 5.04328C0.00139938 4.96425 -0.021143 4.82123 0.020186 4.61423L0.0990837 4.25668C0.151684 4.04968 0.22683 3.90666 0.324517 3.82763C0.422204 3.74859 0.572494 3.71095 0.767868 3.71095H8.22963C8.42501 3.71095 8.5753 3.74859 8.67298 3.82763C8.77067 3.90666 8.84581 4.04968 8.89842 4.25668L8.90217 4.26044Z" fill="currentColor"></path><path d="M10.8183 14.2604V4.66315C10.8183 4.33195 10.8747 4.09484 10.9912 3.95935C11.1039 3.82386 11.3143 3.74106 11.6149 3.71095C12.4677 3.60557 13.3244 3.55664 14.1848 3.55664C15.5975 3.55664 16.6382 3.83139 17.307 4.37712C17.9758 4.92284 18.3102 5.76967 18.3102 6.91381C18.3102 7.77945 18.1261 8.4682 17.7616 8.98005C17.3972 9.49191 16.8336 9.84569 16.0709 10.0452L18.5206 13.8502C18.6859 14.0948 18.761 14.2642 18.746 14.3583C18.731 14.4524 18.6258 14.5088 18.4266 14.5277L17.6376 14.6067C17.431 14.6368 17.2469 14.5239 17.0816 14.2642L14.5116 10.271H12.2987V14.0309C12.2987 14.1965 12.2724 14.3131 12.2198 14.3809C12.1672 14.4486 12.0732 14.4938 11.938 14.5126L11.1602 14.6067C11.025 14.618 10.9348 14.5992 10.886 14.5502C10.8409 14.5051 10.8146 14.4072 10.8146 14.2604H10.8183ZM12.2987 8.81445H14.5116C15.3119 8.81445 15.898 8.66014 16.27 8.35529C16.642 8.05043 16.8298 7.56869 16.8298 6.91381C16.8298 6.25894 16.6194 5.79225 16.1986 5.48739C15.7778 5.18254 15.1278 5.02823 14.2449 5.02823C13.5498 5.02823 12.8998 5.06963 12.2987 5.15243V8.81822V8.81445Z" fill="currentColor"></path><path d="M19.4786 14.1513L24.4945 3.86903C24.5922 3.66203 24.6673 3.55664 24.7162 3.55664C24.7537 3.55664 24.8251 3.66579 24.9228 3.88032L29.9537 14.1626C30.0175 14.2943 30.0401 14.3809 30.0326 14.4298C30.0213 14.475 29.9649 14.5051 29.8635 14.5164L28.9242 14.6105C28.7702 14.6218 28.6574 14.6029 28.5861 14.554C28.5147 14.5051 28.447 14.4148 28.3869 14.2793L27.3124 11.9985H22.1312L21.0529 14.2755C20.989 14.411 20.9252 14.5013 20.85 14.5502C20.7786 14.5954 20.6622 14.6142 20.5081 14.6067L19.5763 14.5126C19.4711 14.5013 19.4148 14.475 19.4035 14.426C19.3922 14.3809 19.4185 14.2906 19.4824 14.1551L19.4786 14.1513ZM26.7338 10.7828L24.7237 6.52239L22.7023 10.7828H26.7338Z" fill="currentColor"></path><path d="M39.5119 3.68084L40.2897 3.58675C40.4249 3.57546 40.5151 3.59428 40.5639 3.64321C40.609 3.68837 40.6353 3.78622 40.6353 3.93301V14.3244C40.6353 14.5314 40.6128 14.6368 40.5715 14.6368C40.5301 14.6368 40.4062 14.5314 40.1958 14.3244L32.9369 6.87994V14.0271C32.9369 14.1927 32.9106 14.3094 32.858 14.3771C32.8054 14.4449 32.7114 14.49 32.5762 14.5088L31.7984 14.6029C31.6632 14.6142 31.573 14.5954 31.5242 14.5465C31.4791 14.5013 31.4528 14.4035 31.4528 14.2567V3.86526C31.4528 3.65826 31.4791 3.55288 31.5279 3.55288C31.5693 3.55288 31.6857 3.66202 31.8849 3.88408L39.1475 11.2834V4.16259C39.1475 3.99699 39.1738 3.87655 39.2264 3.80881C39.279 3.74106 39.3729 3.6959 39.5082 3.67708L39.5119 3.68084Z" fill="currentColor"></path><path d="M42.5177 13.3421L42.6905 12.8905C42.8032 12.6195 43.0888 12.563 43.5472 12.7173C44.3888 13.0297 45.2905 13.184 46.2561 13.184C46.9625 13.184 47.5148 13.0448 47.9168 12.7625C48.315 12.4802 48.5179 12.0963 48.5179 11.6071C48.5179 11.2533 48.3113 10.9484 47.8942 10.6925C47.4772 10.4366 46.9775 10.2108 46.3914 10.0151C45.8052 9.81934 45.2078 9.61611 44.6067 9.41663C44.0055 9.2134 43.4946 8.89349 43.0813 8.45691C42.6642 8.02032 42.4576 7.48589 42.4576 6.84983C42.4576 5.81106 42.792 5.00188 43.4608 4.42228C44.1295 3.84644 45.0688 3.55664 46.2711 3.55664C47.0188 3.55664 47.7853 3.68837 48.578 3.94806C48.8373 4.03086 49.0026 4.12119 49.0702 4.22281C49.1379 4.32066 49.1341 4.47873 49.0627 4.69703L48.9087 5.16372C48.826 5.40459 48.5968 5.46105 48.2249 5.33685C47.5486 5.12985 46.8911 5.02446 46.2448 5.02446C45.5197 5.02446 44.9523 5.16748 44.5466 5.44599C44.1408 5.72826 43.9379 6.11968 43.9379 6.62401C43.9379 6.98156 44.1483 7.29018 44.5691 7.5461C44.9899 7.80203 45.4934 8.03538 46.0833 8.23862C46.6731 8.44185 47.2668 8.65262 47.8679 8.86338C48.4691 9.07414 48.9725 9.39405 49.3821 9.83064C49.7916 10.2635 49.9983 10.7904 49.9983 11.4038C49.9983 12.4652 49.6714 13.2668 49.0176 13.8163C48.3639 14.3621 47.402 14.6368 46.1359 14.6368C45.0876 14.6368 43.998 14.4185 42.8633 13.9819C42.5214 13.8464 42.405 13.6319 42.5215 13.3421H42.5177Z" fill="currentColor"></path><path d="M52.0196 14.2604V4.7723C52.0196 4.40723 52.0835 4.14753 52.2075 3.99323C52.3315 3.83892 52.5456 3.74482 52.8462 3.71095C53.7291 3.60557 54.5745 3.55664 55.3861 3.55664C56.7988 3.55664 57.8395 3.83139 58.5083 4.37712C59.177 4.92284 59.5114 5.76967 59.5114 6.91381C59.5114 8.05796 59.1808 8.90478 58.5233 9.45051C57.862 9.99624 56.8401 10.271 55.4462 10.271H53.4999V14.0309C53.4999 14.1965 53.4736 14.3131 53.421 14.3809C53.3684 14.4486 53.2745 14.4938 53.1392 14.5126L52.3615 14.6067C52.2263 14.618 52.1361 14.5992 52.0872 14.5502C52.0384 14.5013 52.0159 14.4072 52.0159 14.2604H52.0196ZM53.4962 8.81445H55.4424C56.3366 8.81445 56.9904 8.66014 57.4037 8.35529C57.8207 8.05043 58.0274 7.56869 58.0274 6.91381C58.0274 6.25894 57.8169 5.79225 57.3961 5.48739C56.9753 5.18254 56.3253 5.02823 55.4424 5.02823C54.7473 5.02823 54.0973 5.06963 53.4962 5.15243V8.81822V8.81445Z" fill="currentColor"></path><path d="M59.1207 14.1513L64.1365 3.86903C64.2342 3.66203 64.3094 3.55664 64.3582 3.55664C64.3958 3.55664 64.4672 3.66579 64.5649 3.88032L69.5957 14.1626C69.6596 14.2943 69.6821 14.3809 69.6746 14.4298C69.6634 14.475 69.607 14.5051 69.5056 14.5164L68.5663 14.6105C68.4122 14.6218 68.2995 14.6029 68.2281 14.554C68.1567 14.5051 68.0891 14.4148 68.029 14.2793L66.9544 11.9985H61.7733L60.695 14.2755C60.6311 14.411 60.5672 14.5013 60.4921 14.5502C60.4207 14.5954 60.3042 14.6142 60.1502 14.6067L59.2184 14.5126C59.1132 14.5013 59.0568 14.475 59.0456 14.426C59.0343 14.3809 59.0606 14.2906 59.1245 14.1551L59.1207 14.1513ZM66.3758 10.7828L64.3657 6.52239L62.3444 10.7828H66.3758Z" fill="currentColor"></path><path d="M71.1775 14.2604V4.66315C71.1775 4.33195 71.2339 4.09484 71.3503 3.95935C71.463 3.82386 71.6734 3.74106 71.974 3.71095C72.8269 3.60557 73.6835 3.55664 74.5439 3.55664C75.9566 3.55664 76.9974 3.83139 77.6661 4.37712C78.3349 4.92284 78.6693 5.76967 78.6693 6.91381C78.6693 7.77945 78.4852 8.4682 78.1208 8.98005C77.7563 9.49191 77.1928 9.84569 76.43 10.0452L78.8797 13.8502C79.045 14.0948 79.1202 14.2642 79.1052 14.3583C79.0901 14.4524 78.9849 14.5088 78.7858 14.5277L77.9968 14.6067C77.7901 14.6368 77.606 14.5239 77.4407 14.2642L74.8708 10.271H72.6578V14.0309C72.6578 14.1965 72.6315 14.3131 72.5789 14.3809C72.5263 14.4486 72.4324 14.4938 72.2971 14.5126L71.5194 14.6067C71.3842 14.618 71.294 14.5992 71.2451 14.5502C71.1963 14.5013 71.1737 14.4072 71.1737 14.2604H71.1775ZM72.6578 8.81445H74.8708C75.6711 8.81445 76.2572 8.66014 76.6292 8.35529C77.0049 8.05043 77.189 7.56869 77.189 6.91381C77.189 6.25894 76.9786 5.79225 76.5578 5.48739C76.137 5.18254 75.487 5.02823 74.604 5.02823C73.909 5.02823 73.259 5.06963 72.6578 5.15243V8.81822V8.81445Z" fill="currentColor"></path><path d="M81.893 3.71472H87.4235C87.6189 3.71472 87.7692 3.75235 87.8669 3.83139C87.9646 3.91042 88.0397 4.05344 88.0923 4.26044L88.1712 4.61799C88.2126 4.82499 88.19 4.96801 88.1074 5.04704C88.0247 5.12608 87.8443 5.16372 87.5626 5.16372H82.3288V8.15958H86.736C86.9314 8.15958 87.0666 8.19721 87.1418 8.27625C87.2131 8.35529 87.2507 8.5096 87.2507 8.73542V9.03274C87.2507 9.26232 87.2131 9.41663 87.1418 9.49191C87.0704 9.57094 86.9351 9.60858 86.736 9.60858H82.3288V13.026H87.5626C87.8443 13.026 88.0247 13.0636 88.1074 13.1426C88.19 13.2217 88.2126 13.3647 88.1712 13.5717L88.0923 13.9292C88.0397 14.1362 87.9646 14.2793 87.8669 14.3583C87.7692 14.4373 87.6189 14.475 87.4235 14.475H81.893C81.4872 14.475 81.2129 14.3884 81.0664 14.219C80.9199 14.0459 80.8485 13.726 80.8485 13.2593V4.92661C80.8485 4.45992 80.9199 4.14001 81.0664 3.96688C81.2129 3.79375 81.4872 3.71095 81.893 3.71095V3.71472ZM82.3776 1.63718L84.1849 0.154309C84.3201 0.0489273 84.4479 0 84.5756 0C84.6883 0 84.8161 0.0526909 84.9513 0.154309L86.7585 1.63718C86.9238 1.76139 86.9126 1.92698 86.7285 2.13775L86.2288 2.65337C86.1048 2.78886 85.9958 2.8566 85.9094 2.8566C85.823 2.8566 85.7215 2.79262 85.6051 2.66842L84.5756 1.54686L83.5311 2.66842C83.4184 2.79262 83.3169 2.8566 83.2268 2.8566C83.1366 2.8566 83.0314 2.78886 82.9074 2.65337L82.4077 2.13775C82.2198 1.93075 82.2086 1.76515 82.3776 1.63718Z" fill="currentColor"></path><path d="M98.6049 3.68084L99.3827 3.58675C99.5179 3.57546 99.6081 3.59428 99.6569 3.64321C99.702 3.68837 99.7283 3.78622 99.7283 3.93301V14.3244C99.7283 14.5314 99.7058 14.6368 99.6645 14.6368C99.6231 14.6368 99.4991 14.5314 99.2887 14.3244L92.0299 6.87994V14.0271C92.0299 14.1927 92.0036 14.3094 91.951 14.3771C91.8984 14.4449 91.8044 14.49 91.6692 14.5088L90.8914 14.6029C90.7562 14.6142 90.666 14.5954 90.6172 14.5465C90.5721 14.5013 90.5458 14.4035 90.5458 14.2567V3.86526C90.5458 3.65826 90.5721 3.55288 90.6209 3.55288C90.6622 3.55288 90.7787 3.66202 90.9779 3.88408L98.2405 11.2834V4.16259C98.2405 3.99699 98.2668 3.87655 98.3194 3.80881C98.372 3.74106 98.4659 3.6959 98.6012 3.67708L98.6049 3.68084Z" fill="currentColor"></path><path d="M110.35 13.2781L110.429 13.6056C110.481 13.8126 110.478 13.9631 110.421 14.0572C110.365 14.1513 110.222 14.2228 109.993 14.2755C109.046 14.5164 108.103 14.633 107.156 14.633C105.507 14.633 104.218 14.1438 103.294 13.1652C102.37 12.1867 101.908 10.8318 101.908 9.09296C101.908 7.35416 102.37 5.99925 103.294 5.0207C104.218 4.04215 105.507 3.55288 107.156 3.55288C108.009 3.55288 108.866 3.66202 109.726 3.88032C109.997 3.95183 110.173 4.04592 110.256 4.16259C110.339 4.2755 110.354 4.44486 110.301 4.66315L110.222 4.97554C110.181 5.17501 110.102 5.29168 109.989 5.33308C109.877 5.37448 109.689 5.35943 109.429 5.28792C108.652 5.09974 107.96 5.00565 107.359 5.00565C106.052 5.00565 105.064 5.3519 104.391 6.04441C103.722 6.73692 103.388 7.7531 103.388 9.09296C103.388 10.4328 103.711 11.528 104.353 12.1904C104.996 12.8528 105.999 13.1803 107.359 13.1803C107.994 13.1803 108.719 13.0862 109.538 12.898C109.809 12.834 109.997 12.8303 110.106 12.883C110.215 12.9356 110.294 13.0636 110.346 13.2744L110.35 13.2781Z" fill="currentColor"></path><path d="M112.875 3.68084L113.652 3.58675C113.788 3.57546 113.878 3.59428 113.927 3.64321C113.972 3.68837 113.998 3.78622 113.998 3.93301V14.0271C113.998 14.1927 113.972 14.3094 113.919 14.3771C113.867 14.4449 113.773 14.49 113.637 14.5088L112.86 14.6029C112.724 14.6142 112.634 14.5954 112.585 14.5465C112.54 14.5013 112.514 14.4035 112.514 14.2567V4.16259C112.514 3.99699 112.54 3.88032 112.593 3.81257C112.646 3.74482 112.739 3.69966 112.875 3.68084Z" fill="currentColor"></path><path d="M115.632 14.1513L120.648 3.86903C120.746 3.66203 120.821 3.55664 120.87 3.55664C120.908 3.55664 120.979 3.66579 121.077 3.88032L126.108 14.1626C126.171 14.2943 126.194 14.3809 126.186 14.4298C126.175 14.475 126.119 14.5051 126.017 14.5164L125.078 14.6105C124.924 14.6218 124.811 14.6029 124.74 14.554C124.669 14.5051 124.601 14.4148 124.541 14.2793L123.466 11.9985H118.285L117.207 14.2755C117.143 14.411 117.079 14.5013 117.004 14.5502C116.932 14.5954 116.816 14.6142 116.662 14.6067L115.73 14.5126C115.625 14.5013 115.569 14.475 115.557 14.426C115.546 14.3809 115.572 14.2906 115.636 14.1551L115.632 14.1513ZM122.888 10.7828L120.878 6.52239L118.856 10.7828H122.888Z" fill="currentColor"></path></svg><svg aria-hidden="true" focusable="false" class="t2" width="55" height="12" viewBox="0 0 55 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.0377022 9.7833L1.59318 1.00272C1.63451 0.773139 1.7134 0.600011 1.82612 0.487101C1.93884 0.374192 2.1004 0.298921 2.3108 0.268812C3.34778 0.110739 4.41482 0.0354652 5.50441 0.0354652C6.84572 0.0354652 7.84513 0.291393 8.51015 0.799484C9.17518 1.30758 9.43066 2.02267 9.27286 2.93723C9.06622 4.05127 8.58154 4.89433 7.82259 5.4664C8.64166 6.01966 8.94974 6.87777 8.7431 8.04073C8.57778 9.00799 8.04426 9.76072 7.14629 10.3027C6.24833 10.8446 5.08736 11.1156 3.66338 11.1156C2.54374 11.1156 1.55936 11.0479 0.710236 10.9124C0.405904 10.8823 0.20302 10.7807 0.0978185 10.6075C-0.00738262 10.4344 -0.0261679 10.1634 0.0339471 9.78707L0.0377022 9.7833ZM3.06599 6.62937L2.72409 8.54506C3.11859 8.63163 3.58449 8.67303 4.12552 8.67303C4.86193 8.67303 5.38793 8.59775 5.70729 8.44721C6.0229 8.29666 6.21452 8.02944 6.27463 7.64555C6.3385 7.29177 6.25584 7.03584 6.03417 6.874C5.8125 6.71217 5.4255 6.63313 4.8732 6.63313H3.06599V6.62937ZM3.43044 4.57066H4.78678C5.42926 4.57066 5.88388 4.49162 6.15064 4.33731C6.41365 4.183 6.58272 3.88567 6.65786 3.44909C6.71046 3.11789 6.6015 2.86949 6.33099 2.70765C6.06047 2.54581 5.60961 2.46678 4.97464 2.46678C4.55759 2.46678 4.16309 2.49689 3.79113 2.55711L3.43044 4.57442V4.57066Z" fill="currentColor"></path><path d="M10.3512 10.3591L11.9855 0.998956C12.0269 0.769374 12.1058 0.600011 12.2185 0.490865C12.3312 0.381719 12.4928 0.310211 12.7032 0.280102C13.8679 0.114502 14.9988 0.0317001 16.0997 0.0317001C17.2832 0.0317001 18.1811 0.25752 18.7936 0.709157C19.406 1.16079 19.7141 1.82696 19.7141 2.71142C19.7141 3.59587 19.5074 4.46904 19.0979 5.27446C18.6884 6.07988 18.0421 6.64819 17.1592 6.97939L18.7485 10.3328C18.8612 10.5737 18.895 10.7355 18.8499 10.8258C18.8048 10.9162 18.6508 10.9651 18.3915 10.9726L16.7234 11.0667C16.4115 11.078 16.2049 10.9839 16.0997 10.7844L14.4315 7.35199H13.3569L12.8497 10.1935C12.8009 10.4683 12.7144 10.6715 12.598 10.7957C12.4777 10.9199 12.3012 10.9877 12.0607 10.999L10.896 11.0629C10.648 11.0742 10.4827 11.0253 10.4 10.9237C10.3174 10.8183 10.3023 10.6339 10.3549 10.3629L10.3512 10.3591ZM13.789 4.92444H15.2393C15.8442 4.92444 16.3138 4.78895 16.652 4.51797C16.9901 4.24698 17.1592 3.87062 17.1592 3.38887C17.1592 2.78293 16.667 2.48183 15.6826 2.48183C15.2167 2.48183 14.7245 2.52323 14.206 2.60603L13.7928 4.92444H13.789Z" fill="currentColor"></path><path d="M19.4436 10.3892L26.3117 0.37043C26.4657 0.152138 26.5822 0.0429916 26.6536 0.0429916C26.7362 0.0429916 26.8076 0.152138 26.8715 0.37043L30.2192 10.3554C30.3018 10.5962 30.3168 10.7543 30.2642 10.8371C30.2116 10.9199 30.0651 10.9688 29.8284 10.9764L28.288 11.0705C28.0475 11.0818 27.8784 11.0554 27.7732 10.999C27.668 10.9425 27.5929 10.8258 27.5403 10.6489L27.1308 9.27521H22.9152L21.9496 10.7581C21.8031 10.9764 21.5852 11.0818 21.2959 11.0705L19.5525 10.9764C19.4173 10.9651 19.3271 10.9425 19.2782 10.9049C19.2332 10.8672 19.2219 10.8108 19.2482 10.7317C19.2745 10.6527 19.3384 10.536 19.4436 10.3817V10.3892ZM26.5484 7.31811L25.8157 4.86798L24.1964 7.31811H26.5484Z" fill="currentColor"></path><path d="M30.7564 9.74943L31.4402 8.46979C31.6168 8.1273 31.8611 8.02192 32.1729 8.15741C33.0746 8.4999 34.0665 8.67303 35.1486 8.67303C35.7836 8.67303 36.2757 8.59399 36.6289 8.43968C36.9821 8.28537 37.1587 8.06331 37.1587 7.78481C37.1587 7.60791 37.0234 7.45737 36.7529 7.33317C36.4824 7.20897 36.148 7.11864 35.7497 7.05842C35.3515 7.00197 34.9119 6.90788 34.4422 6.77615C33.9688 6.64442 33.533 6.49764 33.1347 6.33204C32.7365 6.16644 32.3983 5.90298 32.1316 5.54544C31.8611 5.18789 31.7258 4.75131 31.7258 4.24322C31.7258 2.97487 32.1954 1.95492 33.1347 1.18338C34.074 0.41183 35.3177 0.0279388 36.8656 0.0279388C37.7598 0.0279388 38.6578 0.178483 39.5595 0.479575C39.7774 0.551084 39.9089 0.645175 39.9578 0.761848C40.0029 0.874757 39.9766 1.03659 39.8714 1.24736L39.2627 2.44796C39.0974 2.80174 38.8269 2.91465 38.4511 2.79045C37.7673 2.58345 37.0873 2.47807 36.411 2.47807C35.776 2.47807 35.2688 2.56463 34.8856 2.734C34.5023 2.90712 34.3107 3.12542 34.3107 3.3964C34.3107 3.63727 34.4986 3.82922 34.8706 3.97976C35.2463 4.13031 35.6971 4.2658 36.2344 4.38624C36.7679 4.50667 37.3052 4.64969 37.8387 4.81529C38.3722 4.98089 38.8269 5.25187 39.2026 5.62824C39.5783 6.0046 39.7624 6.47129 39.7624 7.03208C39.7624 8.31172 39.3115 9.30908 38.4061 10.0279C37.5043 10.7468 36.2457 11.1043 34.6376 11.1043C33.5255 11.1043 32.2819 10.8635 30.8992 10.3855C30.6287 10.2914 30.5836 10.0806 30.7602 9.74567L30.7564 9.74943Z" fill="currentColor"></path><path d="M43.606 0.0655753L44.7895 0.00159409C45.03 -0.00969684 45.1915 0.0392287 45.2817 0.140847C45.3681 0.246229 45.3869 0.430647 45.3381 0.701629L43.6624 10.186C43.6135 10.4645 43.5271 10.6678 43.4106 10.792C43.2904 10.9162 43.1138 10.9839 42.8734 10.9952L41.7086 11.0592C41.4607 11.0705 41.2953 11.0215 41.2127 10.9199C41.13 10.8145 41.115 10.6301 41.1676 10.3591L42.817 0.934976C42.8997 0.389248 43.1664 0.0994481 43.6098 0.0655753H43.606Z" fill="currentColor"></path><path d="M49.0276 8.51872H53.9495C54.2088 8.51872 54.3816 8.56388 54.4643 8.65797C54.5469 8.75206 54.5469 8.9139 54.4643 9.14348L54.0735 10.2048C53.8857 10.7054 53.5475 10.9538 53.0629 10.9538H47.4684C46.995 10.9538 46.6756 10.8221 46.5178 10.5586C46.3563 10.2952 46.33 9.85857 46.4352 9.25639L47.9005 0.93874C47.9831 0.438176 48.2461 0.170956 48.6895 0.140847L49.8692 0.0768656C50.1059 0.0655747 50.2713 0.114503 50.3577 0.216121C50.4441 0.321503 50.4629 0.505921 50.4103 0.776903L49.0314 8.51495L49.0276 8.51872Z" fill="currentColor"></path></svg></span></a>
+  <div class="tbright">
+    <button type="button" class="tema" id="tema" aria-pressed="false" aria-label="Ativar modo escuro" title="Ativar modo escuro"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g><line x1="12" y1="1.8" x2="12" y2="4.4"/><line x1="12" y1="19.6" x2="12" y2="22.2"/><line x1="1.8" y1="12" x2="4.4" y2="12"/><line x1="19.6" y1="12" x2="22.2" y2="12"/><line x1="4.8" y1="4.8" x2="6.6" y2="6.6"/><line x1="17.4" y1="17.4" x2="19.2" y2="19.2"/><line x1="4.8" y1="19.2" x2="6.6" y2="17.4"/><line x1="17.4" y1="6.6" x2="19.2" y2="4.8"/></g></svg></button>
+  <a class="tbback" href="https://transparencia-brasil.github.io/indicadores-encp/">← Indicadores ENCP</a>
+  </div>
+</div></div>
+
+<nav class="idx" aria-label="Seções">
+  <p class="navt">Nesta página</p>
+  <ul>
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#decreto">Três alíneas</a></li>
+    <li><a href="#calculo">Como se calcula</a></li>
+    <li><a href="#valores">Quanto se compra</a></li>
+    <li><a href="#dim-a" class="na">a. Regeneração, circularidade, tec. limpas</a></li>
+    <li><a href="#dim-b" class="nb">b. Clima</a></li>
+    <li><a href="#dim-c" class="nc">c. Bioeconomia</a></li>
+  </ul>
+</nav>
+
+<header id="inicio" class="wrap">
+  <span class="eyebrow">Indicadores ENCP, eixo ambiental</span>
+  <h1>Eixo ambiental da ENCP</h1>
+  <p class="lede">Este material mostra como o governo federal está medindo o eixo ambiental da Estratégia Nacional de Contratações Públicas para o Desenvolvimento Sustentável (ENCP), o que os números já dizem e o que ainda precisa ser decidido para que a medição seja confiável.</p>
+
+  <div class="intro">
+    <div>
+      <h3>O que é</h3>
+      <p>A ENCP foi instituída pelo <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12771.htm" target="_blank" rel="noopener">Decreto nº 12.771/2025</a> para orientar o uso do poder de compra do Estado rumo ao desenvolvimento sustentável. Para saber se ela funciona, o Ministério da Gestão e da Inovação em Serviços Públicos (MGI) precisa de indicadores: números que acompanham, ano a ano, cada objetivo do decreto.</p>
+      <p><mark class="hl">Os indicadores foram calculados pelo MGI, com a metodologia desenvolvida pela CEPAL, a partir da base de compras públicas federais (BDNCP)</mark>, e estão reunidos no <a href="https://transparencia-brasil.github.io/indicadores-encp/" target="_blank" rel="noopener">repositório do projeto</a>.</p>
+      <p class="destaque">A Transparência Brasil replica esses cálculos e, nesta página, organiza o eixo ambiental: o que os indicadores mostram e o que ainda falta medir, incluindo <b>as propostas da TB para identificar os critérios exigidos nos editais</b>, em contraste com os indicadores já calculados, que medem os itens comprados.</p>
+      <p>Essas propostas partem da <a href="https://docs.google.com/spreadsheets/d/1hKyVpfE4vZs3XLRWBZ5IkyFIbR_XZhUZeAMJkaU8JE0/edit" target="_blank" rel="noopener">planilha de Lacunas</a> (Lacunas: Indicadores CEPAL x Decreto), em que a TB comparou, objetivo por objetivo, os indicadores já aprovados com o que o decreto pede.</p>
+      <p>Em visão macro, a planilha encontrou lacunas nos quatro eixos:</p>
+      <ul class="objetivos">
+        <li><b>Econômico:</b> falta operacionalizar os indicadores de soberania produtiva e tecnológica.</li>
+        <li><b>Social:</b> faltam indicadores de trabalho decente e de economia de impacto.</li>
+        <li><b>Ambiental:</b> os indicadores existem, mas dependem de taxonomias e classificações ainda não consolidadas.</li>
+        <li><b>Gestão:</b> lacunas de governança federativa, inovação, uso de dados, transformação digital e capacitação, temas com pouco ou nenhum indicador aprovado.</li>
+      </ul>
+      <p><mark class="hl">Este relatório trata só do eixo ambiental.</mark> O foco é a <mark class="hl">alínea de regeneração do meio ambiente, economia circular e tecnologias limpas (a)</mark>, a única priorizada, e os três indicadores que a TB propõe para ela, que medem os critérios exigidos nos editais, e não os itens comprados. As alíneas de clima (b) e de bioindústria e bioeconomia (c) também são percorridas, com o que ainda falta definir, classificar ou calcular em cada uma. Esses indicadores estão na aba Sugestão de Indicadores da planilha de Lacunas; depois, a <a href="https://docs.google.com/spreadsheets/d/1zpUMSSZPgCbuFgdnCh-WASBV8x_C9p9Gme4GIew4pO4/edit" target="_blank" rel="noopener">planilha de viabilidade</a> avaliou se eles podiam ser calculados até a entrega de 13/11. As duas são de acesso restrito ao projeto.</p>
+      <p class="destaque">A priorização acordada na <a href="https://docs.google.com/spreadsheets/d/1hKyVpfE4vZs3XLRWBZ5IkyFIbR_XZhUZeAMJkaU8JE0/edit" target="_blank" rel="noopener">planilha de Lacunas</a> levou <b>só a alínea de regeneração do meio ambiente, economia circular e tecnologias limpas (a)</b> para a lista de indicadores de editais. As alíneas de clima (b) e de bioindústria e bioeconomia (c) ficaram para depois, por dependerem de metodologia e classificação que ainda não existem, embora a de clima seja a única cujo texto pede a incorporação de critérios às contratações.</p>
+    </div>
+  </div>
+
+  <div id="decreto" class="tres">
+  <h2>As três alíneas do eixo ambiental</h2>
+  <p>O <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12771.htm" target="_blank" rel="noopener">Decreto nº 12.771/2025</a> dá ao eixo ambiental uma diretriz (art. 4º, III) e três objetivos. <mark class="hl">No decreto, cada objetivo do eixo ambiental é uma alínea do art. 5º, III</mark>: são três, identificadas pelas letras a, b e c, e cada indicador mede uma delas. É essa divisão que organiza o restante da página.</p>
+  <p class="quote">“mitigar o impacto ambiental negativo das contratações públicas e incentivar soluções convergentes com a agenda ambiental”<cite>Diretriz do eixo ambiental, art. 4º, III</cite></p>
+  <p>O governo federal homologou R$ 376,6 bilhões em compras entre 2023 e 2025. Pela medição atual, a parte que foi para os temas ambientais do decreto fica entre 1,3% e 2,1% por ano<sup class="nota" data-def="nota1" tabindex="0" aria-label="Nota 1">1</sup>.</p>
+
+  <div class="dims">
+    <div class="dcard al-a">
+      <span class="lt" aria-hidden="true">a</span>
+      <div>
+        <h4>Regeneração, economia circular e tecnologias limpas</h4>
+        <span class="sl">Definição no decreto</span>
+        <p class="lit">“promover contratações públicas sustentáveis que priorizem a regeneração do meio ambiente, a economia circular e a inovação em tecnologias limpas”</p>
+        <span class="sl">Status</span>
+        <p class="desc">Tem seis indicadores calculados, que medem os itens comprados, e é a que mais depende de definições ainda em aberto. <b>Concentra os três indicadores propostos pela TB, que medem os critérios exigidos nos editais.</b></p>
+        <span class="sl">Lacuna (prioridade)</span>
+        <p class="prio-l">Prioridade alta: classificada como “lacuna de operacionalização” na <a href="https://docs.google.com/spreadsheets/d/1hKyVpfE4vZs3XLRWBZ5IkyFIbR_XZhUZeAMJkaU8JE0/edit" target="_blank" rel="noopener">planilha de Lacunas</a>. Depende de fechar as definições de regeneração e de tecnologias limpas e de uma taxonomia para classificar compras sustentáveis. <b>É a única alínea priorizada para receber indicadores de editais.</b></p>
+        <div class="codes"><span class="sl">Indicadores</span>
+          <p class="clg">Códigos dos indicadores <span class="k k-ok">calculados</span> (medem os itens comprados) e <span class="k k-tb">propostos</span> (medem os critérios exigidos nos editais). Passe o mouse sobre um código para ver os detalhes.</p>
+          <div class="chips"><span class="ci" data-al="a"></span><span class="ci" data-tb="a"></span></div>
+        </div>
+        <div class="foot"><a class="go" href="#dim-a">Ver alínea a</a></div>
+      </div>
+    </div>
+    <div class="dcard al-b">
+      <span class="lt" aria-hidden="true">b</span>
+      <div>
+        <h4>Clima: mitigação, adaptação e resiliência</h4>
+        <span class="sl">Definição no decreto</span>
+        <p class="lit">“incorporar critérios de mitigação, adaptação e resiliência climáticas às contratações públicas, com vistas à sua adequação às políticas de clima e de gestão ambiental e territorial”</p>
+        <span class="sl">Status</span>
+        <p class="desc">Tem quatro indicadores calculados; cinco aprovados, sobre emissões, ainda não têm número.</p>
+        <span class="sl">Lacuna (prioridade)</span>
+        <p class="prio-l">Prioridade média: também classificada como “lacuna de operacionalização”. Depende de metodologia e de fontes oficiais para medir emissões de carbono por produto e por setor (a mesma classificação que falta para calcular os cinco indicadores de emissões). A <a href="https://docs.google.com/spreadsheets/d/1hKyVpfE4vZs3XLRWBZ5IkyFIbR_XZhUZeAMJkaU8JE0/edit" target="_blank" rel="noopener">planilha de Lacunas</a> anota que não há solução de curto prazo.</p>
+        <div class="codes"><span class="sl">Indicadores</span>
+          <p class="clg">Códigos dos indicadores <span class="k k-ok">calculados</span> e <span class="k k-pend">aprovados, sem cálculo</span>. Passe o mouse sobre um código para ver os detalhes.</p>
+          <div class="chips"><span class="ci" data-al="b"></span><span class="ci" data-pend="b"></span></div>
+        </div>
+        <div class="foot"><a class="go" href="#dim-b">Ver alínea b</a></div>
+      </div>
+    </div>
+    <div class="dcard al-c">
+      <span class="lt" aria-hidden="true">c</span>
+      <div>
+        <h4>Bioindústria e bioeconomia</h4>
+        <span class="sl">Definição no decreto</span>
+        <p class="lit">“incentivar a contratação pública de soluções da bioindústria e da bioeconomia, com vistas à promoção do uso sustentável dos recursos da natureza, da rastreabilidade ambiental e da inovação biotecnológica”</p>
+        <span class="sl">Status</span>
+        <p class="desc">Tem dois indicadores calculados, e nenhum mede a rastreabilidade ou a inovação biotecnológica que a alínea cita.</p>
+        <span class="sl">Lacuna (prioridade)</span>
+        <p class="prio-l">Prioridade mais baixa: classificada como “lacuna parcial de cobertura” na <a href="https://docs.google.com/spreadsheets/d/1hKyVpfE4vZs3XLRWBZ5IkyFIbR_XZhUZeAMJkaU8JE0/edit" target="_blank" rel="noopener">planilha de Lacunas</a>. Depende de uma classificação específica de produtos da bioeconomia e da validação do MDIC sobre o que se entende por bioeconomia e bioindústria.</p>
+        <div class="codes"><span class="sl">Indicadores</span>
+          <p class="clg">Códigos dos indicadores <span class="k k-ok">calculados</span>. Passe o mouse sobre um código para ver os detalhes.</p>
+          <div class="chips"><span class="ci" data-al="c"></span></div>
+        </div>
+        <div class="foot"><a class="go" href="#dim-c">Ver alínea c</a></div>
+      </div>
+    </div>
+  </div>
+  <h3 class="intro-h">Indicadores por alínea</h3>
+  <p>O eixo tem 17 indicadores aprovados: 12 calculados pelo MGI e 5 ainda sem cálculo. A TB propõe mais 3, todos na alínea a. A diferença é o que se mede: os calculados medem os itens comprados; os propostos medem os critérios exigidos nos editais.</p>
+  <p class="tcap"><b>Tabela 1.</b> Indicadores do eixo ambiental por alínea e base de cálculo</p>
+  <div class="tbl"><table class="indtab" id="indtab"></table></div>
+  <p class="small">Legenda: etiqueta cheia, calculado pelo MGI (mede itens comprados); contorno pontilhado cinza, aprovado e sem cálculo; etiqueta amarela, proposto pela TB (mede critérios exigidos nos editais). Todos os indicadores do MGI identificam os itens por CATMAT/CATSER; o que muda é o denominador. Uns são uma fatia do valor total comprado. Outros olham para dentro de um subconjunto de itens já identificados como verdes: a cesta de compras verdes (A7, A8, A9) ou os itens de economia circular (A10). Mais detalhes em <a href="#calculo">Como se calcula</a> e no balão de cada código. Os da TB contam contratações em vez de somar valor. Na entrega de 13/11, sem os documentos dos editais, eles são aproximados por itens e pelo texto do objeto da compra.</p>
+  </div>
+
+  <h3 class="intro-h">Limitações</h3>
+  <ul class="limites">
+    <li><b>O número é um piso.</b> O método identifica as compras pelo código de catálogo (CATMAT para materiais, CATSER para serviços), preenchido em cerca de 91% dos materiais, mas em só 6% dos serviços. Tudo o que é contratado como serviço tende a ficar de fora.<span class="ex">Exemplo: usinas solares contratadas como obra ou serviço de engenharia não entram em tecnologias limpas. Só os serviços cujo objeto fala de energia solar somam cerca de R$ 120 milhões em 2025. Reflorestamento contratado como “apoio técnico” também não entra em regeneração, cuja lista tem só 3 códigos.</span></li>
+    <li><b>Mede o que se compra, não o que se exige.</b> O decreto pede critérios ambientais nas contratações, mas a base de compras não traz o texto dos editais. Por isso, os indicadores são uma <b>aproximação empírica da exigência</b>: medem as compras que um critério ambiental tenderia a produzir, não o critério em si. <mark class="hl">É essa lacuna que os indicadores propostos pela TB pretendem cobrir</mark>, medindo os critérios exigidos nos editais. Essa limitação já tinha sido apontada pela equipe do MGI nos comentários aos indicadores ambientais<sup class="nota" data-def="nota2" tabindex="0" aria-label="Nota 2"><a href="#nota-2">2</a></sup>.<span class="ex">Exemplo: um contrato de limpeza que exige logística reversa das embalagens, ou uma obra que exige recuperar a área degradada, não aparece em nenhum indicador.</span></li>
+    <li><b>Parte do eixo ainda não tem número.</b> Cinco indicadores aprovados, sobre energia de alta emissão e intensidade de carbono, dependem de uma classificação por intensidade de carbono que ainda não existe.<span class="ex">Exemplo: hoje não se sabe quanto das compras vai para energia de alta emissão, como combustíveis fósseis. O eixo mede o que ajuda o meio ambiente, mas não o que o prejudica.</span></li>
+    <li><b>Dois conceitos estão em aberto.</b> <mark class="hl">Regeneração do meio ambiente e tecnologias limpas não têm definição oficial, então o que entra nesses indicadores ainda pode mudar.</mark> Pelo decreto, cabe ao MGI elaborar o plano de ação da ENCP, incluindo seus indicadores (art. 6º, § 1º), e por isso a validação dessas definições passa pelo ministério. <mark class="hl">A TB já propôs definições para os dois termos</mark>, registradas no <a href="https://docs.google.com/spreadsheets/d/1zpUMSSZPgCbuFgdnCh-WASBV8x_C9p9Gme4GIew4pO4/edit?gid=229158193#gid=229158193" target="_blank" rel="noopener">Dicionário da planilha de viabilidade</a>.<span class="ex">Exemplo: a lista atual de tecnologias limpas inclui iluminação LED. Se a definição adotada deixar LED de fora, o indicador muda.</span></li>
+  </ul>
+
+  <p class="small"><sup>1</sup> Soma simples dos oito indicadores calculados sobre o total comprado (2,07% em 2023, 1,30% em 2024 e 1,63% em 2025*); pode contar duas vezes um item que esteja em mais de uma lista. Poder Executivo federal, base BDNCP. * 2025 provisório.</p>
+  <div class="small notas" id="nota-2">
+    <p><sup>2</sup> Onde a limitação foi discutida (documentos de acesso restrito ao projeto):</p>
+    <ul>
+      <li><a href="https://docs.google.com/spreadsheets/d/1-N4ncSPu3jzc3XAR5v6adow_C44QAVHH/edit" target="_blank" rel="noopener">v2_Produto2</a>, aba Eixo Ambiental_Preliminar: comentários de Leonardo (S4, S6, S8), Camila (R4), Denize (T4) e Ana Heloísa (O4, O6) sobre monitoramento, regeneração e adaptação, defendendo medir critérios no edital em vez de compras de serviços ambientais; e resposta de Edmundo e Cássio (U4), que apresenta os indicadores como aproximação empírica. Os mesmos comentários estão na <a href="https://docs.google.com/spreadsheets/d/1c6U7pzcQhPIcwE3b850Kk2XPgt_dKIT5/edit" target="_blank" rel="noopener">planilha do workshop (v1)</a>.</li>
+      <li><a href="https://docs.google.com/document/d/1UMFPp7MXWvLi_bRVyQJeLAvgLj0wPW83mIxv5G4zBis/edit" target="_blank" rel="noopener">GPP Indicator Framework Brasil</a>: comentário de Umrbek Allakulov sobre as duas abordagens (critérios aplicados ou itens comprados), com resposta de Karolis Granickas sobre exigências setoriais obrigatórias; e a recomendação de abertura, de só qualificar uma compra como verde quando os critérios cobrem mais de 50% do valor.</li>
+      <li><a href="https://docs.google.com/document/d/1llNvswkDsxl7zKklYvrTnNHRyf5InYEEXwMisK-t1QE/edit" target="_blank" rel="noopener">Definições e questões para operacionalização dos indicadores socioambientais da ENCP</a>, seções Compras sustentáveis/verdes (diferenciar o produto comprado do critério usado na contratação) e Economia circular (a característica deve estar no produto e nos requisitos).</li>
+      <li><a href="https://docs.google.com/spreadsheets/d/1hKyVpfE4vZs3XLRWBZ5IkyFIbR_XZhUZeAMJkaU8JE0/edit?gid=1900788080#gid=1900788080" target="_blank" rel="noopener">Lacunas: Indicadores CEPAL x Decreto</a>, aba Sugestão de Indicadores: os indicadores de editais foram propostos para identificar os critérios nos documentos da licitação.</li>
+      <li>Planilha de viabilidade: aba <a href="https://docs.google.com/spreadsheets/d/1zpUMSSZPgCbuFgdnCh-WASBV8x_C9p9Gme4GIew4pO4/edit?gid=1#gid=1" target="_blank" rel="noopener">Proxies (BDNCP)</a>, coluna “O que a proxy mede e o que não mede” e Resumo; aba <a href="https://docs.google.com/spreadsheets/d/1zpUMSSZPgCbuFgdnCh-WASBV8x_C9p9Gme4GIew4pO4/edit?gid=5#gid=5" target="_blank" rel="noopener">Decisões</a>, decisão 2, que torna a limitação permanente nas fichas.</li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============ ANÁLISE ============ -->
+<div class="wrap parte" id="analise">
+  <span class="eyebrow">Análise</span>
+  <p class="lede">Daqui em diante, a página analisa os indicadores: como são calculados, quanto o governo compra em cada alínea e, depois, o detalhe de cada uma.</p>
+</div>
+
+<!-- ============ CÁLCULO ============ -->
+<section id="calculo" class="wrap">
+  <h2>Como se calcula</h2>
+  <p>As três alíneas usam o mesmo método. Cada item comprado no BDNCP tem, quando preenchido, um código de catálogo: CATMAT para materiais, CATSER para serviços. Uma planilha curada lista quais códigos pertencem a cada tema ambiental, em 11 listas (as “trilhas”). O item que tem código de uma lista entra no numerador daquele tema com o seu valor homologado. O casamento é sempre feito pelo par tipo e código, porque o mesmo número pode existir nos dois catálogos e designar coisas diferentes.</p>
+
+  <h3>O que muda é o denominador</h3>
+  <p>Ler um indicador ambiental é, antes de tudo, saber sobre qual todo ele está calculado. São três, um dentro do outro:</p>
+  <div class="nest">
+    <div class="box">
+      <h4>Total homologado no ano <span class="chips" data-den="total"></span></h4>
+      <p>Tudo o que o Executivo federal comprou: R$ 55,9 bi em 2023, R$ 147,7 bi em 2024 e R$ 172,9 bi em 2025*. Contra esse todo, qualquer tema ambiental vira fração de 1%.</p>
+      <div class="box">
+        <h4>Cesta de compras verdes <span class="chips" data-den="cesta"></span></h4>
+        <p>A união das 11 trilhas, contando cada item uma só vez. Como 638 dos 1.766 códigos aparecem em mais de uma trilha, somar as trilhas inflaria a cesta em cerca de 10,5%.</p>
+        <div class="box">
+          <h4>Itens de economia circular <span class="chips" data-den="ec"></span></h4>
+          <p>A10 olha só para dentro da trilha de economia circular e pergunta quanto dela é produto com conteúdo reciclado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p>Por isso A7 (25%) e A5 (0,27%) não se contradizem: medem coisas diferentes sobre bases diferentes.</p>
+
+  <h3>Por que os números são um piso</h3>
+  <p>As fórmulas aprovadas previam identificar os itens por código e também pela descrição. O cálculo oficial aplicou só o código, que está preenchido em cerca de 91% dos materiais, mas em só 6% dos serviços. Temas comprados como serviço ficam quase invisíveis, e isso afeta as três alíneas de forma diferente, como mostra cada uma a seguir.</p>
+</section>
+
+<!-- ============ VALORES ============ -->
+<section id="valores" class="valores">
+<div class="wide">
+  <div class="scale" aria-labelledby="t-escala">
+    <div class="scale-head">
+      <div><p class="tcap"><b>Tabela 2.</b> Percentual do valor homologado por alínea e indicador, 2023 a 2025</p>
+      <h2 id="t-escala">Quanto do total comprado foi para cada alínea?</h2>
+      <p class="tbase">Base de cálculo: itens comprados (CATMAT/CATSER), sobre o valor total comprado. Os indicadores sobre um subconjunto estão nas seções de cada alínea (ver Tabela 1).</p></div>
+    </div>
+    <div class="tbl" id="rows"></div>
+    <p class="small">Percentual do valor homologado em cada ano, só para os oito indicadores calculados sobre o total comprado. A linha de cada alínea é a soma simples dos seus indicadores: um item que esteja em mais de uma lista conta duas vezes. Em destaque, a alínea com mais valor em cada ano. Os indicadores calculados sobre outra base (A7 a A10) aparecem dentro de suas alíneas. * 2025 provisório: cerca de 11% dos itens ainda estavam em andamento quando a base foi fechada.</p>
+  </div>
+</div>
+<div class="wrap">
+  <p>O ranking das alíneas mudou nos três anos. Em 2023, a bioeconomia (c) era a maior, puxada pela bioindústria. Em 2025, o clima (b) passou à frente, com o salto de monitoramento e gestão ambiental. A alínea a, a de regeneração, circularidade e tecnologias limpas, é a menor nos três anos.</p>
+  <p>A seguir, cada alínea é vista em detalhe, começando pela a, a única priorizada e a que concentra as propostas da TB: a lacuna principal, o que os números dizem, as fichas dos indicadores e o que ainda falta medir.</p>
+</div>
+</section>
+
+<!-- ============ DIMENSÃO A ============ -->
+<section id="dim-a" class="wrap dim al-a">
+  <div class="dimhead">
+    <span class="lt" aria-hidden="true">a</span>
+    <div><p class="kick">Art. 5º, III, alínea a</p><h2>Regeneração, economia circular e tecnologias limpas</h2></div>
+  </div>
+  <p class="quote">“promover contratações públicas sustentáveis que priorizem a regeneração do meio ambiente, a economia circular e a inovação em tecnologias limpas”</p>
+  <p class="prio"><b>Priorização (<a href="https://docs.google.com/spreadsheets/d/1hKyVpfE4vZs3XLRWBZ5IkyFIbR_XZhUZeAMJkaU8JE0/edit" target="_blank" rel="noopener">planilha de Lacunas</a>): alta.</b> Classificada como “lacuna de operacionalização”. Depende de fechar as definições de regeneração e de tecnologias limpas e de uma taxonomia para classificar compras sustentáveis. <b>É a única alínea priorizada para receber indicadores de editais.</b></p>
+
+  <div class="principal">
+    <span class="sl">A lacuna principal</span>
+    <p><mark class="hl">Os seis indicadores calculados medem os itens comprados, não os critérios exigidos nos editais.</mark> É a limitação apontada na introdução (“mede o que se compra, não o que se exige”) e a razão das propostas da TB para esta alínea: <b>TB-1, TB-2 e TB-3 medem os critérios de regeneração, de economia circular e de inovação em tecnologias limpas exigidos nos editais.</b> Na entrega de 13/11, sem os documentos dos editais, eles ainda são aproximados pelos itens e pelo texto do objeto da compra.</p>
+  </div>
+  <aside class="warn" role="note" aria-labelledby="warn-a">
+    <span class="warn-ic" aria-hidden="true">!</span>
+    <div>
+      <h4 id="warn-a">Conceitos em aberto: precisam ser fechados</h4>
+      <p>Nenhum dos três termos da alínea está aprovado no <a href="https://docs.google.com/spreadsheets/d/1zpUMSSZPgCbuFgdnCh-WASBV8x_C9p9Gme4GIew4pO4/edit?gid=229158193#gid=229158193" target="_blank" rel="noopener">Dicionário da planilha de viabilidade</a>. Até que sejam fechados, os indicadores propostos pela TB saem como proxy, com o rótulo “critério proposto pela TB, pendente de validação”. <mark class="hl">A TB já propôs definições para os dois termos em aberto</mark>, registradas no Dicionário.</p>
+      <ul>
+        <li><b><span data-def="reg" tabindex="0">Regeneração do meio ambiente</span>:</b> sem definição oficial. A proposta da TB parte da lista de termos da CEPAL e depende de alinhamento conceitual com o MDIC.</li>
+        <li><b><span data-def="tl" tabindex="0">Tecnologias limpas</span>:</b> sem definição nem classificação de referência; o A1 não foi aprovado. Proposta provisória da TB até a Taxonomia Sustentável Brasileira poder ser aplicada.</li>
+        <li><b><span data-def="ec" tabindex="0">Economia circular</span>:</b> conceito fechado (Decreto nº 12.082/2024), mas a lista de critérios para editais ainda precisa ser validada.</li>
+      </ul>
+      <p class="small">Passe o mouse sobre cada termo para ver a definição adotada na proxy.</p>
+      <p class="warn-quem">A validação passa pelo MGI, que elabora o plano de ação da ENCP e seus indicadores (art. 6º, § 1º).</p>
+    </div>
+  </aside>
+
+  <h3>O que os números dizem</h3>
+  <p class="lead-dim">É a alínea com menos dinheiro medido, entre 0,06% e 0,08% do total somando A1, A2 e A4, e a que mais depende de definição: das três ideias da alínea, só economia circular tem conceito fechado. Também concentra seis dos 12 indicadores calculados e os três propostos pela TB.</p>
+  <p>Dois movimentos se destacam. Entre os itens de economia circular, a fatia de produtos com conteúdo reciclado triplicou, de 6,8% para 18,9% (A10). Na cesta verde, energia renovável oscila entre 0,9% e 4,8% (A8), e a cesta está concentrada regionalmente (A9).</p>
+  <div class="cards-head"><h4>Itens comprados (CATMAT/CATSER), sobre um subconjunto: cesta verde ou economia circular</h4><div class="years yr" role="group" aria-label="Ano"></div></div>
+  <div class="inner" data-cards="A8,A10,A9"></div>
+
+  <h3>Fichas</h3>
+  <div data-fichas="a"></div>
+
+  <h3>Por que é um piso</h3>
+  <p>Os valores desta alínea são um piso: a identificação usa só o código de catálogo, e boa parte do que se compra como serviço fica de fora. Reflorestamento e recuperação de áreas degradadas costumam ser contratados como “serviço de engenharia” ou “apoio técnico”, e a lista de regeneração tem só 3 códigos, todos de serviço. Usinas fotovoltaicas entram como obra, sem o código de painel solar.</p>
+
+  <div class="lac-dim">
+    <h3>Lacunas da alínea a</h3>
+    <div class="gap"><span class="mk" aria-hidden="true">1</span><div>
+      <h4>Mede o que se compra, não o que se exige</h4>
+      <p>A alínea pede contratações que priorizem regeneração, economia circular e tecnologias limpas, mas os indicadores calculados só enxergam os itens comprados. Os indicadores propostos pela TB foram pensados para medir o critério exigido no edital. Com a coleta própria cancelada (decisão 2 da aba Decisões), eles entram em 13/11 como proxy (decisões 3 e 4) e herdam parte das fragilidades: pela decisão 8, economia circular e regeneração ganham busca no texto do objeto, mas tecnologias limpas não, e fica de fora o que se contrata como serviço de engenharia, como as usinas solares (cerca de R$ 120 mi em 2025).</p>
+    </div></div>
+    <div class="gap"><span class="mk" aria-hidden="true">2</span><div>
+      <h4>Duas das três ideias não têm definição</h4>
+      <p>Não há definição oficial de regeneração do meio ambiente; o alinhamento conceitual com o MDIC está pendente. Para tecnologias limpas também não há classificação de referência, e o A1 não foi aprovado por Ana Heloísa, que prefere medir energia limpa sobre o total de energia comprada. Essa alternativa depende da lista de códigos de energia, a mesma que falta para o indicador de compras de energia do eixo econômico. A Taxonomia Sustentável Brasileira, instrumento da ENCP (art. 6º, IV), ainda não pode ser aplicada. A TB já propôs definições para os dois termos; a validação passa pelo MGI.</p>
+      <p class="src">Só economia circular tem definição fechada (art. 2º do Decreto nº 12.082/2024).</p>
+    </div></div>
+    <div class="gap"><span class="mk" aria-hidden="true">3</span><div>
+      <h4>A “inovação” em tecnologias limpas não é observável</h4>
+      <p>Os sistemas não marcam compras de inovação, e identificá-las exigiria ler o Diário Oficial. É o mesmo motivo pelo qual o indicador de intensidade financeira de soluções inovadoras, do eixo de gestão, foi aprovado mas ainda não é calculado.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ DIMENSÃO B ============ -->
+<section id="dim-b" class="wrap dim al-b">
+  <div class="dimhead">
+    <span class="lt" aria-hidden="true">b</span>
+    <div><p class="kick">Art. 5º, III, alínea b</p><h2>Clima: mitigação, adaptação e resiliência</h2></div>
+  </div>
+  <p class="quote">“incorporar critérios de mitigação, adaptação e resiliência climáticas às contratações públicas, com vistas à sua adequação às políticas de clima e de gestão ambiental e territorial”</p>
+  <p class="prio"><b>Priorização (<a href="https://docs.google.com/spreadsheets/d/1hKyVpfE4vZs3XLRWBZ5IkyFIbR_XZhUZeAMJkaU8JE0/edit" target="_blank" rel="noopener">planilha de Lacunas</a>): média.</b> Depende de metodologia e de fontes oficiais para medir emissões de carbono por produto e por setor (a classificação por intensidade de carbono que falta para A13 a A17). A <a href="https://docs.google.com/spreadsheets/d/1hKyVpfE4vZs3XLRWBZ5IkyFIbR_XZhUZeAMJkaU8JE0/edit" target="_blank" rel="noopener">planilha de Lacunas</a> anota que não há solução de curto prazo.</p>
+
+  <h3>O que os números dizem</h3>
+  <p class="lead-dim">É a alínea com mais valor medido em 2025: cerca de 0,96% do total somando A3, A5 e A6. O motor é monitoramento e gestão ambiental e territorial (A3), que saltou de 0,14% em 2024 para 0,66% em 2025.</p>
+  <p>Os outros dois andam em direção oposta. Mitigação (A5) cai nos três anos, de 0,48% para 0,27%. Adaptação e resiliência (A6) teve um pico em 2024 que não se manteve. Dentro da cesta verde, o clima responde por 25% a 35% do valor (A7).</p>
+  <div class="cards-head"><h4>Itens comprados (CATMAT/CATSER), sobre um subconjunto: cesta verde</h4><div class="years yr" role="group" aria-label="Ano"></div></div>
+  <div class="inner" data-cards="A7"></div>
+
+  <h3>Fichas</h3>
+  <div data-fichas="b"></div>
+
+  <h3>Por que é um piso</h3>
+  <p>A3 é o indicador do eixo mais exposto à falta de código em serviços: monitoramento, licenciamento e gestão territorial costumam ser contratados como serviço. Os setores de mitigação seguem o Plano Clima.</p>
+
+  <div class="lac-dim">
+    <h3>Lacunas da alínea b</h3>
+    <div class="gap"><span class="mk" aria-hidden="true">1</span><div>
+      <h4>Cinco indicadores aprovados continuam sem número</h4>
+      <p><span class="cod pend">A13</span> <span class="cod pend">A14</span> <span class="cod pend">A15</span> <span class="cod pend">A16</span> <span class="cod pend">A17</span> tratam de energia de alta emissão (consumo e investimento), concentração carbônica e setores de alta intensidade de carbono. Todos seriam calculáveis no BDNCP, mas falta classificar itens e setores por intensidade de carbono. Sem eles, a alínea mede o que ajuda o clima, mas não o que o prejudica, e a diretriz de mitigar o impacto negativo fica sem contrapartida.</p>
+      <p class="src">A13 a A17 foram agrupados aqui pelo tema (emissões).</p>
+    </div></div>
+    <div class="gap"><span class="mk" aria-hidden="true">2</span><div>
+      <h4>A alínea pede critérios, e nenhum indicador mede critério</h4>
+      <p>O verbo da alínea é “incorporar critérios”. Os indicadores de editais da entrega de 13/11 cobrem só a alínea a, então critérios de mitigação, adaptação e resiliência nos editais não são medidos de nenhuma forma.</p>
+    </div></div>
+    <div class="gap"><span class="mk" aria-hidden="true">3</span><div>
+      <h4>Serviços quase não entram</h4>
+      <p>Com código em só 6% dos serviços, A3 é provavelmente o mais subestimado.</p>
+    </div></div>
+    <div class="gap"><span class="mk" aria-hidden="true">4</span><div>
+      <h4>Listas sem curadoria das áreas de clima</h4>
+      <p>As listas de termos foram calibradas na própria base. A curadoria com as áreas responsáveis por clima ainda não aconteceu.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ DIMENSÃO C ============ -->
+<section id="dim-c" class="wrap dim al-c">
+  <div class="dimhead">
+    <span class="lt" aria-hidden="true">c</span>
+    <div><p class="kick">Art. 5º, III, alínea c</p><h2>Bioindústria e bioeconomia</h2></div>
+  </div>
+  <p class="quote">“incentivar a contratação pública de soluções da bioindústria e da bioeconomia, com vistas à promoção do uso sustentável dos recursos da natureza, da rastreabilidade ambiental e da inovação biotecnológica”</p>
+  <p class="prio"><b>Priorização (<a href="https://docs.google.com/spreadsheets/d/1hKyVpfE4vZs3XLRWBZ5IkyFIbR_XZhUZeAMJkaU8JE0/edit" target="_blank" rel="noopener">planilha de Lacunas</a>): a mais baixa.</b> Depende de uma classificação específica de produtos da bioeconomia e da validação do MDIC sobre o que se entende por bioeconomia e bioindústria.</p>
+
+  <h3>O que os números dizem</h3>
+  <p class="lead-dim">Era a alínea com mais valor medido em 2023, com 1,31% do total, e caiu para menos da metade até 2025 (0,59%). Quase tudo vem da bioindústria (A12). Os produtos da bioeconomia, segundo o PNDBio (A11), ficam abaixo de 0,01% do total nos três anos.</p>
+
+  <h3>Fichas</h3>
+  <div data-fichas="c"></div>
+
+  <h3>Por que é um piso</h3>
+  <p>Produtos da bioindústria e da bioeconomia são, em geral, materiais, onde o código está bem preenchido. Por isso o piso desta alínea tende a estar mais perto do valor real do que nas outras duas.</p>
+
+  <div class="lac-dim">
+    <h3>Lacunas da alínea c</h3>
+    <div class="gap"><span class="mk" aria-hidden="true">1</span><div>
+      <h4>A “inovação biotecnológica” não é observável</h4>
+      <p>Como na alínea a, os sistemas não marcam compras de inovação.</p>
+    </div></div>
+    <div class="gap"><span class="mk" aria-hidden="true">2</span><div>
+      <h4>As finalidades da alínea ficam sem medida</h4>
+      <p>A alínea fala em uso sustentável dos recursos da natureza e em rastreabilidade ambiental. A11 e A12 medem quanto se comprou de produtos do tipo, mas não se a origem é rastreável nem se o uso é sustentável.</p>
+    </div></div>
+    <div class="gap"><span class="mk" aria-hidden="true">3</span><div>
+      <h4>Sem indicador de editais</h4>
+      <p>Como no clima, nenhum indicador da entrega de 13/11 observa critérios de bioeconomia nos editais.</p>
+    </div></div>
+  </div>
+</section>
+
+
+<footer class="tbfoot">
+ <div class="wrap">
+  <div class="links">
+    <a href="https://transparencia-brasil.github.io/indicadores-encp/">Índice dos Indicadores ENCP</a>
+    <a href="https://transparencia-brasil.github.io/indicadores-encp/tasks/indicadores-encp/docs/metodologia_indicadores_BDNCP.html">Metodologia BDNCP</a>
+    <a href="https://github.com/Transparencia-Brasil/indicadores-encp">Repositório no GitHub</a>
+  </div>
+  <p>Fontes: indicadores e Metodologia dos indicadores calculados a partir do BDNCP (MGI/CEPAL, repositório indicadores-encp); planilha “Viabilidade de cálculo dos indicadores ENCP (editais e Block 1)”, abas Dicionário, Proxies (BDNCP) e Decisões; Decreto nº 12.771/2025. Valores oficiais: Base_Final_67_Indicadores_ENCP.xlsx. * 2025 provisório.</p>
+  <p>Indicadores e metodologia: MGI, com a metodologia da CEPAL. Réplica dos cálculos, planilha de viabilidade e organização desta página: Transparência Brasil.</p>
+ </div>
+</footer>
+
+<script>
+
+const TOTAL = {2023:55.9217e9, 2024:147.7047e9, 2025:172.9251e9};
+const IND = [
+  {c:"A1", f:"040.A.001", al:"a", den:"total", n:"Tecnologias limpas", curto:"Tecnologias limpas",
+   p:"Quanto do valor foi para tecnologias limpas, como painéis solares e veículos elétricos?",
+   fx:"valor homologado de itens da lista de tecnologias limpas ÷ valor homologado total × 100",
+   v:[0.0200269,0.0250656,0.0247207], u:"%",
+   l:"Menos de 0,03%. É um piso: conta só itens com código da lista curada."},
+  {c:"A2", f:"041.A.002", al:"a", den:"total", n:"Itens associados à economia circular", curto:"Economia circular",
+   p:"Quanto do valor foi para itens de economia circular, como reciclados e remanufaturados?",
+   fx:"valor homologado de itens da lista de economia circular ÷ valor homologado total × 100",
+   v:[0.0518757,0.0326540,0.0306874], u:"%",
+   l:"Entre 0,03% e 0,05%. Também é um piso."},
+  {c:"A3", f:"042.A.003", al:"b", den:"total", n:"Itens de monitoramento e gestão ambiental e territorial", curto:"Monitoramento e gestão ambiental",
+   p:"Quanto do valor foi para monitoramento e gestão ambiental e territorial?",
+   fx:"valor homologado de itens de monitoramento e gestão ambiental e territorial ÷ valor homologado total × 100",
+   v:[0.1946703,0.1384678,0.6551291], u:"%",
+   l:"Serviços quase nunca têm código de catálogo, então o valor real tende a ser maior."},
+  {c:"A4", f:"043.A.004", al:"a", den:"total", n:"Contratações voltadas à regeneração ambiental", curto:"Regeneração ambiental",
+   p:"Quanto do valor foi para recuperar e regenerar o meio ambiente?",
+   fx:"valor homologado de itens voltados à regeneração ambiental ÷ valor homologado total × 100",
+   v:[0.0002039,0.0028937,0.0287085], u:"%",
+   l:"É o indicador mais afetado pela falta de código em serviços: a lista tem só 3 códigos, todos de serviço. Em 2023, um único item."},
+  {c:"A5", f:"044.A.005", al:"b", den:"total", n:"Itens associados à mitigação climática", curto:"Mitigação climática",
+   p:"Quanto do valor foi para itens que reduzem emissões?",
+   fx:"valor homologado de itens associados à mitigação climática ÷ valor homologado total × 100",
+   v:[0.4829450,0.3018391,0.2745738], u:"%",
+   l:"Entre 0,3% e 0,5% do valor, em queda nos três anos. Os setores seguem o Plano Clima."},
+  {c:"A6", f:"045.A.006", al:"b", den:"total", n:"Itens associados à adaptação e à resiliência climática", curto:"Adaptação e resiliência",
+   p:"Quanto do valor foi para adaptação e resiliência às mudanças do clima?",
+   fx:"valor homologado de itens de adaptação e resiliência ÷ valor homologado total × 100",
+   v:[0.0140793,0.0827325,0.0282117], u:"%",
+   l:"Abaixo de 0,1% do valor. O pico de 2024 não se manteve."},
+  {c:"A7", f:"046.A.007", al:"b", den:"cesta", n:"Mitigação, adaptação e resiliência nas compras ambientais", curto:"Clima na cesta verde",
+   p:"Das compras verdes, quanto tem a ver com o clima?",
+   fx:"valor homologado de mitigação ∪ adaptação ∪ resiliência ÷ valor homologado da cesta verde × 100",
+   v:[24.4103632,35.1291079,25.4890508], u:"%",
+   l:"O denominador é a cesta verde, não o total. Por isso fica entre 25% e 35%."},
+  {c:"A8", f:"047.A.008", al:"a", den:"cesta", n:"Energia renovável nas compras ambientais", curto:"Energia renovável na cesta verde",
+   p:"Das compras verdes, quanto é energia renovável?",
+   fx:"valor homologado de energia renovável ÷ valor homologado da cesta verde × 100",
+   v:[0.8534904,4.8229216,2.5226544], u:"%",
+   l:"Denominador é a cesta verde. Entre 0,9% e 4,8%."},
+  {c:"A9", f:"048.A.009", al:"a", den:"cesta", n:"Concentração geográfica (HHI) das compras ambientais por região do fornecedor", curto:"Concentração regional da cesta verde",
+   p:"As compras verdes estão concentradas em alguma região?",
+   fx:"Σ (valor da cesta verde a fornecedores da região ÷ valor total da cesta verde)², com “sem UF” como sexta categoria",
+   v:[0.4734809,0.2461467,0.5249057], u:"hhi",
+   l:"De 0 a 1: perto de 1, tudo numa região só. Oscila muito porque poucos contratos grandes definem a cesta."},
+  {c:"A10", f:"049.A.010", al:"a", den:"ec", n:"Produtos com conteúdo reciclado entre os itens de economia circular", curto:"Reciclado na economia circular",
+   p:"Entre as compras de economia circular, quanto é de produtos com conteúdo reciclado?",
+   fx:"valor homologado de produtos com conteúdo reciclado ÷ valor homologado dos itens de economia circular × 100",
+   v:[6.7586631,13.6455398,18.8517831], u:"%",
+   l:"Subiu de 6,8% para 18,9%: a tendência mais clara do eixo."},
+  {c:"A11", f:"050.A.011", al:"c", den:"total", n:"Produtos da bioeconomia", curto:"Bioeconomia",
+   p:"Quanto do valor foi para produtos da bioeconomia?",
+   fx:"valor homologado de produtos da bioeconomia (segundo o PNDBio) ÷ valor homologado total × 100",
+   v:[0.0047036,0.0100042,0.0088027], u:"%",
+   l:"Abaixo de 0,01% do valor."},
+  {c:"A12", f:"051.A.012", al:"c", den:"total", n:"Produtos da bioindústria", curto:"Bioindústria",
+   p:"Quanto do valor foi para produtos da bioindústria?",
+   fx:"valor homologado de produtos da bioindústria ÷ valor homologado total × 100",
+   v:[1.3047612,0.7104289,0.5766822], u:"%",
+   l:"Entre 0,6% e 1,3% do valor, em queda desde 2023."}
+];
+const FUNIL = {
+  "Tecnologias limpas (A1)": [[0.0200269,0.0437834,0.0518371],[0.0250656,0.0904212,0.1247242],[0.0247207,0.0737850,0.1459058]],
+  "Economia circular (A2)": [[0.0518757,0.0532115,0.0536819],[0.0326540,0.0358378,0.0374167],[0.0306874,0.0375662,0.0424677]],
+  "Regeneração (A4)":      [[0.0002039,0.0002039,0.0528614],[0.0028937,0.0049361,0.0327843],[0.0287085,0.0307394,0.0359603]]
+};
+const ANOS=[2023,2024,2025];
+const br=(x,d)=>x.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=x=>{const d=x<0.01?4:x<0.1?3:x<10?2:1;return br(x,d)+"%"};
+const fmtV=(r)=>r.u==="hhi"?(i=>br(r.v[i],2)):(i=>pct(r.v[i]));
+const reais=x=>x>=1e9?"R$ "+br(x/1e9,2)+" bi":x>=1e6?"R$ "+br(x/1e6,1)+" mi":"R$ "+br(x/1e3,0)+" mil";
+const esc=s=>s.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const chip=c=>`<a href="#f-${c}" class="cod">${c}</a>`;
+
+const chipC=c=>{ const r=IND.find(o=>o.c===c); return `<a href="#f-${c}" class="cod al-${r.al}">${c}</a>`; };
+const DIM={a:"Regeneração, economia circular e tecnologias limpas",b:"Clima: mitigação, adaptação e resiliência",c:"Bioindústria e bioeconomia"};
+let anoAtual=2;
+
+/* anos: todos os seletores sincronizados */
+document.querySelectorAll(".yr").forEach(g=>{
+  g.innerHTML=ANOS.map(y=>`<button type="button" data-ano="${y}" aria-pressed="${y===2025}">${y}${y===2025?"*":""}</button>`).join("");
+});
+function setAno(ai){
+  anoAtual=ai; tip.hidden=true;
+  document.querySelectorAll("[data-ano]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.ano===ANOS[ai]?"true":"false"));
+  rowsFor(ai); funilFor(ai); cardsFor(ai);
+}
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-ano]"); if(b) setAno(ANOS.indexOf(+b.dataset.ano)); });
+
+function rowsFor(){
+  const somas={};
+  ["a","b","c"].forEach(al=>{ somas[al]=ANOS.map((_,i)=>IND.filter(r=>r.den==="total"&&r.al===al).reduce((s,r)=>s+r.v[i],0)); });
+  const maior=ANOS.map((_,i)=>["a","b","c"].reduce((m,al)=>somas[al][i]>somas[m][i]?al:m,"a"));
+  const th=ANOS.map(y=>`<th class="r" scope="col">${y}${y===2025?"*":""}</th>`).join("");
+  const corpo=["a","b","c"].map(al=>{
+    const lst=IND.filter(r=>r.den==="total"&&r.al===al).sort((p,q)=>q.v[2]-p.v[2]);
+    return `<tbody class="al-${al}"><tr class="gsum"><th scope="rowgroup"><span class="lt">${al}</span>${DIM[al]}</th>`
+      +somas[al].map((v,i)=>`<td class="r num${maior[i]===al?" top":""}">${br(v,3)}%</td>`).join("")+`</tr>`
+      +lst.map(r=>`<tr><td><a href="#f-${r.c}" class="cod al-${al}">${r.c}</a> ${esc(r.curto)}</td>${r.v.map(v=>`<td class="r num">${v<0.001?"&lt;0,001%":br(v,3)+"%"}</td>`).join("")}</tr>`).join("")
+      +`</tbody>`;
+  }).join("");
+  const rod=`<tfoot><tr><td>Total homologado no ano</td>${ANOS.map(y=>`<td class="r num">${reais(TOTAL[y])}</td>`).join("")}</tr></tfoot>`;
+  document.getElementById("rows").innerHTML=`<table class="dimtab"><thead><tr><th scope="col">Alínea e indicador</th>${th}</tr></thead>${corpo}${rod}</table>`;
+}
+const LBL={A7:"da cesta verde é clima (mitigação, adaptação, resiliência)",A8:"da cesta verde é energia renovável",A10:"da economia circular é produto com conteúdo reciclado",A9:"índice de concentração regional da cesta verde (0 a 1; perto de 1 = tudo numa região)"};
+function cardsFor(ai){
+  document.querySelectorAll("[data-cards]").forEach(el=>{
+    el.innerHTML=el.dataset.cards.split(",").map(c=>{ const r=IND.find(o=>o.c===c);
+      return `<div><span class="cod al-${r.al}" tabindex="0">${r.c}</span><b class="num">${fmtV(r)(ai)}</b><p>${LBL[c]}</p></div>`; }).join("");
+  });
+}
+function funilFor(ai){
+  if(!document.getElementById("funil")) return;
+  const max=0.15, nomes=["1, código","2, + descrição","3, + objeto"];
+  document.getElementById("funil").innerHTML=Object.entries(FUNIL).map(([t,arr])=>`
+    <div class="fgroup"><h4>${t}</h4>${arr[ai].map((v,k)=>`
+      <div class="fbar"><span>${nomes[k]}</span><div class="track"><div class="fill l${k+1}" style="width:${Math.max(.6,v/max*100)}%"></div></div><span class="v num">${pct(v)}</span></div>`).join("")}
+    </div>`).join("");
+}
+
+/* balão */
+const tip=document.createElement("div");
+tip.className="tip"; tip.setAttribute("role","tooltip"); tip.hidden=true;
+document.body.appendChild(tip);
+function placeTip(el,ev){
+  const w=tip.offsetWidth, h=tip.offsetHeight, b=el.getBoundingClientRect();
+  let x, y;
+  if(ev){ x=ev.clientX+16; y=ev.clientY+16; if(y+h>innerHeight-8) y=ev.clientY-h-12; }
+  else { x=b.left; y=b.bottom+6; if(y+h>innerHeight-8) y=b.top-h-6; }
+  tip.style.left=Math.max(8,Math.min(x,innerWidth-w-8))+"px";
+  tip.style.top=Math.max(8,y)+"px";
+}
+function show(k,html,el,ev){ if(tip.dataset.k!==k){ tip.innerHTML=html(); tip.dataset.k=k; } tip.hidden=false; placeTip(el,ev); }
+
+function rowHtml(c){
+  const r=IND.find(o=>o.c===c), ai=anoAtual, y=ANOS[ai], x=r.v[ai];
+  let ant="";
+  if(ai>0){ const a=r.v[ai-1], d=a>0?(x/a-1)*100:null;
+    ant=`<div class="q">Em ${ANOS[ai-1]}: ${pct(a)} do total${d===null?"":d>=0?`, alta de ${br(d,0)}%`:`, queda de ${br(-d,0)}%`}</div>`; }
+  return `<b>${r.c}, ${esc(r.n)}</b><div class="q">Alínea ${r.al}: ${DIM[r.al]}</div>`
+    +`<div class="big">${pct(x)} do total comprado em ${y}${y===2025?"*":""}</div>`
+    +`<div>${reais(x/100*TOTAL[y])} no ano, de ${reais(TOTAL[y])}</div>`
+    +ant+`<div class="q">${esc(r.p)}</div>`;
+}
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") tip.hidden=true; });
+addEventListener("scroll",()=>{ tip.hidden=true; },{passive:true});
+
+const PEND={
+  A13:"Participação de compras em energia de alta emissão (consumo)",
+  A14:"Participação de compras em energia de alta emissão (investimento)",
+  A15:"Índice de concentração carbônica (HHI)",
+  A16:"Índice de concentração carbônica (HHI) do investimento",
+  A17:"Participação das compras em setores de alta intensidade carbônica"
+};
+const BASE={total:"valor homologado total",cesta:"cesta de compras verdes",ec:"itens de economia circular"};
+function codHtml(c,link){
+  const r=IND.find(o=>o.c===c);
+  if(!r){ const t=(typeof TBP!=="undefined")&&TBP.find(o=>o.c===c); if(t) return tbHtml(t); }
+  if(!r) return PEND[c]?`<b class="hd">${c}: ${PEND[c]}</b><div class="st">Aprovado, ainda sem cálculo</div><div class="row2"><em>Por quê:</em> falta classificar itens e setores por intensidade de carbono, o que exige metodologia e fontes oficiais de emissões.</div>`:"";
+  const ai=anoAtual, y=ANOS[ai];
+  const ond={total:"do valor total comprado",cesta:"da cesta de compras verdes",ec:"dos itens de economia circular"};
+  const val=r.u==="hhi"?`índice ${fmtV(r)(ai)} (de 0 a 1; perto de 1, tudo numa região)`:`${fmtV(r)(ai)} ${ond[r.den]}`;
+  return `<b class="hd">${r.c}: ${esc(r.n)}</b><div class="st">Calculado pelo MGI, alínea ${r.al}</div>`
+    +`<div class="row2"><em>Mede:</em> os itens comprados (CATMAT/CATSER). ${esc(r.p)}</div>`
+    +`<div class="row2"><em>Em ${y}${y===2025?"*":""}:</em> ${val}</div>`
+    +(link?`<div class="q">Clique para abrir a ficha completa.</div>`:"");
+}
+const codAlvo=t=>{ const el=t&&t.closest?t.closest(".cod"):null; return el||null; };
+function showCod(el){ const c=el.textContent.trim(), link=el.tagName==="A"; const h=codHtml(c,link); if(h) show("cod"+c+anoAtual+link,()=>h,el); }
+let hoverT=null;
+const hoverIn=(fn)=>{ clearTimeout(hoverT); hoverT=setTimeout(fn,320); };
+const hoverOut=()=>{ clearTimeout(hoverT); hoverT=setTimeout(()=>{ tip.hidden=true; },120); };
+document.addEventListener("mouseover",e=>{ const el=codAlvo(e.target); if(el) hoverIn(()=>showCod(el)); });
+document.addEventListener("mouseout",e=>{ const el=codAlvo(e.target); if(el&&!el.contains(e.relatedTarget)) hoverOut(); });
+document.addEventListener("focusin",e=>{ const el=codAlvo(e.target); if(el) showCod(el); });
+document.addEventListener("focusout",e=>{ if(codAlvo(e.target)) tip.hidden=true; });
+document.querySelectorAll(".cod.pend").forEach(s=>s.tabIndex=0);
+
+const FONTE_DIC=`<div class="q">Fonte: planilha de viabilidade, abas Dicionário e Decisões.</div>`;
+const DEF={
+  nota2:`<b>Nota 2</b><div>A limitação foi apontada pela equipe do MGI nos comentários aos indicadores ambientais (v2_Produto2), discutida no GPP Indicator Framework Brasil e no documento de Definições, e motivou a proposta dos indicadores de editais (planilha de Lacunas).</div><div class="q">Clique para ver as fontes com links, no fim da introdução.</div>`,
+  nota1:`<b>Nota 1</b><div>Soma simples dos oito indicadores calculados sobre o total comprado: 2,07% em 2023, 1,30% em 2024 e 1,63% em 2025*.</div><div class="q">Pode contar duas vezes um item que esteja em mais de uma lista. Os quatro indicadores calculados sobre outras bases não entram na soma. Poder Executivo federal, base BDNCP. * 2025 provisório.</div>`,
+  reg:`<b>Regeneração do meio ambiente</b><div>Definição proposta pela TB: recuperação de ecossistemas degradados e de suas funções ambientais, para restabelecer a capacidade de regeneração dos sistemas naturais. Inclui restauração ecológica, recuperação de áreas degradadas, reflorestamento e recomposição de vegetação nativa.</div><div class="q">Na proxy: itens CATMAT/CATSER e objeto da compra com os termos da lista do indicador de regeneração da CEPAL (decisões 3 e 8). Não capta exigências de recuperação dentro de outras contratações, como obras.</div>${FONTE_DIC}`,
+  tl:`<b>Tecnologias limpas</b><div>Definição provisória da TB, a partir do recorte da CEPAL: tecnologias de geração, armazenamento e uso eficiente de energia de baixo carbono, como energia solar e fotovoltaica, eólica, baterias, eficiência energética, iluminação LED e automação energética.</div><div class="q">Na proxy: itens CATMAT/CATSER da lista do A1, sem busca em texto (decisões 4 e 8). O componente de inovação não é observável.</div>${FONTE_DIC}`,
+  ec:`<b>Economia circular</b><div>Sistema que mantém os recursos em fluxo circular, pela adição, retenção ou recuperação de seu valor, com base na não geração de resíduos, na circulação de produtos e materiais e na regeneração (art. 2º do Decreto nº 12.082/2024). Nas compras: reutilização, reciclagem, conteúdo reciclado, reparo, remanufatura, compostagem, logística reversa e coleta seletiva.</div><div class="q">Na proxy: lista de itens do A2, mais os termos logística reversa, reciclado, remanufaturado e refil no objeto (decisão 8).</div>${FONTE_DIC}`,
+};
+const defAlvo=t=>t&&t.closest?t.closest("[data-def]"):null;
+function showDef(el){ const k=el.dataset.def; if(DEF[k]) show("def"+k,()=>DEF[k],el); }
+document.addEventListener("mouseover",e=>{ const el=defAlvo(e.target); if(el) hoverIn(()=>showDef(el)); });
+document.addEventListener("mouseout",e=>{ const el=defAlvo(e.target); if(el&&!el.contains(e.relatedTarget)) hoverOut(); });
+document.addEventListener("focusin",e=>{ const el=defAlvo(e.target); if(el) showDef(el); });
+document.addEventListener("focusout",e=>{ if(defAlvo(e.target)) tip.hidden=true; });
+
+/* gráfico do início */
+const TRES=[["A4","Regeneração"],["A2","Economia circular"],["A1","Tecnologias limpas"]];
+function totHtml(y){
+  const ai=ANOS.indexOf(y), T=TOTAL[y];
+  const partes=TRES.map(([c,n])=>({c,n,v:IND.find(o=>o.c===c).v[ai]/100*T}));
+  const soma=partes.reduce((a,p)=>a+p.v,0), max=Math.max(...partes.map(p=>p.v));
+  let varia="";
+  if(ai>0){ const Tp=TOTAL[ANOS[ai-1]], sp=TRES.reduce((a,[c])=>a+IND.find(o=>o.c===c).v[ai-1]/100*Tp,0), d=(soma/sp-1)*100;
+    varia=`<div class="q">Em relação a ${ANOS[ai-1]}: ${d>=0?"alta":"queda"} de ${br(Math.abs(d),0)}% nos três temas e ${(T/Tp-1)>=0?"alta":"queda"} de ${br(Math.abs(T/Tp-1)*100,0)}% no total comprado.</div>`; }
+  return `<b>${y}${y===2025?" (provisório)":""}</b><div>Total homologado: ${reais(T)}</div>`
+    +`<div class="big">Três temas: ${reais(soma)} (${pct(soma/T*100)})</div>`
+    +`<div>R$ ${br(soma/T*1e4,2)} a cada R$ 10 mil comprados</div><div class="sep"></div>`
+    +partes.map(p=>`<div class="tb"><span>${p.c}</span><span><span style="display:block;font-size:.8rem">${p.n}</span><span class="bar"><i style="width:${p.v/max*100}%"></i></span></span><span class="r">${reais(p.v)}</span></div>`).join("")
+    +varia;
+}
+document.querySelectorAll(".trow").forEach(row=>{
+  const y=+row.dataset.y;
+  row.addEventListener("mousemove",e=>show("tot"+y,()=>totHtml(y),row,e));
+  row.addEventListener("mouseleave",()=>{ if(document.activeElement!==row) tip.hidden=true; });
+  row.addEventListener("focus",()=>show("tot"+y,()=>totHtml(y),row));
+  row.addEventListener("blur",()=>{ tip.hidden=true; });
+});
+
+/* etiquetas e fichas */
+document.querySelectorAll("[data-al]").forEach(el=>{ el.innerHTML=IND.filter(r=>r.al===el.dataset.al).map(r=>chipC(r.c)).join(""); });
+document.querySelectorAll("[data-den]").forEach(el=>{ el.innerHTML=IND.filter(r=>r.den===el.dataset.den).sort((p,q)=>p.al.localeCompare(q.al)||(+p.c.slice(1))-(+q.c.slice(1))).map(r=>chipC(r.c)).join(""); });
+document.querySelectorAll("[data-fichas]").forEach(el=>{
+  const al=el.dataset.fichas, lst=IND.filter(r=>r.al===al), n=lst.length;
+  const card=(r,i)=>{
+    const max=Math.max(...r.v)*1.15||1, X=[55,160,265], Y=v=>124-v/max*90;
+    const P=r.v.map((v,k)=>[X[k],Y(v)]);
+    const serie=`<svg viewBox="0 0 320 152" aria-hidden="true">`
+      +`<line class="base" x1="20" x2="300" y1="124" y2="124"/>`
+      +`<polyline class="ln" points="${P[0]} ${P[1]}"/><polyline class="ln prov" points="${P[1]} ${P[2]}"/>`
+      +P.map(([x,y],k)=>`<circle class="pt${k===2?" prov":""}" cx="${x}" cy="${y}" r="5"/><text class="vl" x="${x}" y="${y-11}">${fmtV(r)(k)}</text><text class="yl" x="${x}" y="145">${ANOS[k]}${ANOS[k]===2025?"*":""}</text>`).join("")
+      +`</svg>`;
+    return `<article class="fcard" id="f-${r.c}" aria-roledescription="ficha" aria-label="${r.c}, ${i+1} de ${n}">
+      <div class="fh"><span class="cod al-${al}">${r.c}</span><h4>${esc(r.n)}<small>${r.f} · base: ${BASE[r.den]}</small></h4></div>
+      <p class="perg">${esc(r.p)}</p>
+      <div class="fserie" role="img" aria-label="Série: ${ANOS.map((y,k)=>`${y} ${fmtV(r)(k)}`).join(", ")}">${serie}</div>
+      <dl><dt>Fórmula</dt><dd>${esc(r.fx)}</dd></dl>
+      <p class="ler"><b>Como ler.</b> ${esc(r.l)}</p>
+    </article>`;
+  };
+  el.innerHTML=`<div class="carr">
+    <div class="carr-top"><span class="carr-pos" aria-live="polite">1 de ${n}</span><div class="carr-nav"><button type="button" class="prev" aria-label="Ficha anterior">←</button><button type="button" class="next" aria-label="Próxima ficha">→</button></div></div>
+    <div class="carr-track" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Fichas da alínea ${al}">${lst.map(card).join("")}</div>
+    <div class="carr-dots">${lst.map((r,i)=>`<button type="button" aria-label="Ir para ${r.c}"${i===0?' aria-current="true"':""}></button>`).join("")}</div>
+  </div>`;
+  const track=el.querySelector(".carr-track"), cards=[...el.querySelectorAll(".fcard")], dots=[...el.querySelectorAll(".carr-dots button")];
+  const pos=el.querySelector(".carr-pos"), prev=el.querySelector(".prev"), next=el.querySelector(".next");
+  const atual=()=>{ let best=0,d=Infinity; cards.forEach((c,i)=>{ const x=Math.abs(c.offsetLeft-track.offsetLeft-track.scrollLeft); if(x<d){d=x;best=i;} }); return best; };
+  const ir=i=>{ i=Math.max(0,Math.min(n-1,i)); track.scrollTo({left:cards[i].offsetLeft-track.offsetLeft,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); };
+  const marcar=()=>{ const i=atual(); pos.textContent=`${i+1} de ${n}`; dots.forEach((d,k)=>d.toggleAttribute("aria-current",k===i)); prev.disabled=i===0; next.disabled=i===n-1; };
+  prev.addEventListener("click",()=>ir(atual()-1));
+  next.addEventListener("click",()=>ir(atual()+1));
+  dots.forEach((d,k)=>d.addEventListener("click",()=>ir(k)));
+  track.addEventListener("keydown",e=>{ if(e.key==="ArrowRight"){e.preventDefault();ir(atual()+1);} if(e.key==="ArrowLeft"){e.preventDefault();ir(atual()-1);} });
+  let t; track.addEventListener("scroll",()=>{ clearTimeout(t); t=setTimeout(marcar,60); },{passive:true});
+  el._ir=c=>{ const i=cards.findIndex(x=>x.id==="f-"+c); if(i>=0){ ir(i); cards[i].classList.add("flash"); setTimeout(()=>cards[i].classList.remove("flash"),1400); } };
+  marcar();
+});
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a.cod[href^="#f-"]'); if(!a) return;
+  const c=a.getAttribute("href").slice(3), r=IND.find(o=>o.c===c); if(!r) return;
+  const box=document.querySelector(`[data-fichas="${r.al}"]`); if(!box||!box._ir) return;
+  e.preventDefault();
+  box.scrollIntoView({block:"start"});
+  box._ir(c);
+});
+const TBP=[
+  {c:"TB-1",al:"a",n:"Percentual de editais com critérios de regeneração do meio ambiente",px:"contratações com item ou menção da lista de termos de regeneração (código, descrição e objeto)",obs:"Sem definição oficial de regeneração; alinhamento com o MDIC pendente."},
+  {c:"TB-2",al:"a",n:"Percentual de editais com critérios de economia circular",px:"contratações com item da lista de economia circular ou com logística reversa, reciclado, remanufaturado ou refil no objeto",obs:"Não capta exigências circulares escritas só no termo de referência."},
+  {c:"TB-3",al:"a",n:"Percentual de editais com critérios de inovação em tecnologias limpas",px:"contratações com item da lista de tecnologias limpas, sem busca em texto",obs:"Sem definição oficial; o componente de inovação não é observável."}
+];
+function tbHtml(t){
+  return `<b class="hd">${t.c}: ${t.n}</b><div class="st">Proposto pela TB, alínea ${t.al}, pendente de validação</div>`
+    +`<div class="row2"><em>Mede:</em> os critérios exigidos nos editais, e não os itens comprados.</div>`
+    +`<div class="row2"><em>Na entrega de 13/11:</em> sem os documentos dos editais, é aproximado pelo percentual de contratações com ${t.px.replace(/^contratações com /,"")}.</div>`
+    +`<div class="row2"><em>Ressalva:</em> ${t.obs}</div>`;
+}
+const PENDAL={A13:"b",A14:"b",A15:"b",A16:"b",A17:"b"};
+document.querySelectorAll("[data-tb]").forEach(el=>{ el.innerHTML=TBP.filter(t=>t.al===el.dataset.tb).map(t=>`<span class="cod tbx" tabindex="0">${t.c}</span>`).join(""); });
+document.querySelectorAll("[data-pend]").forEach(el=>{ el.innerHTML=Object.keys(PEND).filter(c=>PENDAL[c]===el.dataset.pend).map(c=>`<span class="cod pend" tabindex="0">${c}</span>`).join(""); });
+(function(){
+  const tab=document.getElementById("indtab"); if(!tab) return;
+  const NOME={a:"Regeneração, economia circular e tecnologias limpas",b:"Clima: mitigação, adaptação e resiliência",c:"Bioindústria e bioeconomia"};
+  const BASEL={total:"Itens comprados (CATMAT/CATSER), sobre o valor total comprado",sub:"Itens comprados (CATMAT/CATSER), sobre um subconjunto: cesta verde ou economia circular",pend:"A definir",tb:"Critérios exigidos nos editais, contados por contratação"};
+  const ORD=["total","sub","pend","tb"];
+  const num=c=>+c.replace(/\D/g,"");
+  let h=`<thead><tr><th scope="col">Base de cálculo</th><th scope="col">Código</th><th scope="col">Indicador</th><th scope="col">Situação</th></tr></thead>`;
+  ["a","b","c"].forEach(al=>{
+    const L=[];
+    IND.filter(r=>r.al===al).forEach(r=>L.push({b:r.den==="total"?"total":"sub",k:num(r.c),cod:`<a href="#f-${r.c}" class="cod al-${al}">${r.c}</a>`,n:esc(r.n),st:`<span class="sit ok">Calculado (MGI)</span>`}));
+    Object.keys(PEND).filter(c=>PENDAL[c]===al).forEach(c=>L.push({b:"pend",k:num(c),cod:`<span class="cod pend" tabindex="0">${c}</span>`,n:PEND[c],st:`<span class="sit pend">Aprovado, sem cálculo</span>`}));
+    TBP.filter(t=>t.al===al).forEach(t=>L.push({b:"tb",k:num(t.c),cod:`<span class="cod tbx" tabindex="0">${t.c}</span>`,n:t.n,st:`<span class="sit tbx">Proposto pela TB</span>`}));
+    L.sort((p,q)=>ORD.indexOf(p.b)-ORD.indexOf(q.b)||p.k-q.k);
+    h+=`<tbody class="al-${al}"><tr class="grp"><th colspan="4" scope="rowgroup"><span class="lt">${al}</span>${NOME[al]}</th></tr>`;
+    L.forEach((l,i)=>{
+      const first=i===0||L[i-1].b!==l.b;
+      const span=L.filter(x=>x.b===l.b).length;
+      h+=`<tr>${first?`<td class="bs" rowspan="${span}">${BASEL[l.b]}</td>`:""}<td>${l.cod}</td><td>${l.n}</td><td>${l.st}</td></tr>`;
+    });
+    h+=`</tbody>`;
+  });
+  tab.innerHTML=h;
+})();
+(function(){
+  const btn=document.getElementById("tema"), root=document.documentElement;
+  const sync=()=>{ const d=root.getAttribute("data-theme")==="dark"; btn.setAttribute("aria-pressed",d?"true":"false"); const t=d?"Ativar modo claro":"Ativar modo escuro"; btn.setAttribute("aria-label",t); btn.title=t; };
+  sync();
+  btn.addEventListener("click",()=>{
+    const novo=root.getAttribute("data-theme")==="dark"?"light":"dark";
+    root.setAttribute("data-theme",novo); sync();
+    try{ localStorage.setItem("encp-tema",novo); }catch(e){}
+  });
+})();
+(function(){
+  const links=[...document.querySelectorAll('nav.idx a[href^="#"]')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const spy=()=>{
+    const lim=innerHeight*0.3; let cur=secs[0];
+    secs.forEach(s=>{ if(s.getBoundingClientRect().top<=lim) cur=s; });
+    links.forEach(a=>a.setAttribute("aria-current", a.getAttribute("href")==="#"+cur.id?"true":"false"));
+  };
+  addEventListener("scroll",spy,{passive:true}); spy();
+})();
+setAno(2);
+</script>
+</body>
+</html>
