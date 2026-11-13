@@ -499,6 +499,27 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
 .tema[aria-pressed="true"] .lua{display:none}
 .tema[aria-pressed="true"] .sol{display:block}
 @media (prefers-reduced-motion:reduce){.tema:hover{transform:none}}
+
+/* ---------- indicadores da TB (editais) ---------- */
+.tbres{--d:var(--ochre);--d-fill:var(--orange);--d-soft:var(--ochre-soft);margin-top:2.6rem;padding:1.5rem 1.3rem 1.1rem;background:var(--bg);border:1px solid var(--ochre-rule);border-top:6px solid var(--orange);border-radius:0 0 14px 14px;scroll-margin-top:4rem}
+.tbres .eyebrow{margin-top:0}
+.tbres h3.tbres-t{font-size:clamp(1.35rem,3.4vw,1.7rem);line-height:1.2;margin:.7rem 0 .6rem}
+.tbres h3.tbres-t::before{display:none}
+.tbres .selos{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .8rem}
+.tbres .years button[aria-pressed="true"]{background:var(--orange);color:#1D1D1B}
+.tbres .fbar{grid-template-columns:9.5rem 1fr 8.2rem}
+.tbres .fgroup h4{display:flex;align-items:center;gap:.5rem}
+.tbres .fcard dl{grid-template-columns:6.2rem 1fr}
+.tbres .fcard .marc{font-size:.9rem;color:var(--muted);margin:-.3rem 0 0}
+.tbres .limites .ex{margin-top:.25rem}
+.tbtab td .n{display:block;font-size:.82rem;font-weight:400;color:var(--muted)}
+.dimtab.tbtab tbody tr td:first-child{padding-left:.6rem}
+.dimtab.tbtab td.gr{font-size:.86rem;color:var(--muted)}
+.dimtab.tbtab tr.sep td{border-top:2px solid var(--ochre-rule)}
+a.cod{text-decoration:none}
+nav.idx a.ntb{color:var(--ochre)}
+@media (min-width:1200px){nav.idx a.ntb{padding-left:1.5rem;font-size:.86rem}}
+@media (max-width:560px){.tbres{padding:1.2rem .9rem .9rem}.tbres .fbar{grid-template-columns:6.4rem 1fr 6.9rem;font-size:.84rem}.tbres .fcard dl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -520,6 +541,7 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
     <li><a href="#calculo">Como se calcula</a></li>
     <li><a href="#valores">Quanto se compra</a></li>
     <li><a href="#dim-a" class="na">a. Regeneração, circularidade, tec. limpas</a></li>
+    <li><a href="#tb-editais" class="ntb">Indicadores da TB (editais)</a></li>
     <li><a href="#dim-b" class="nb">b. Clima</a></li>
     <li><a href="#dim-c" class="nc">c. Bioeconomia</a></li>
   </ul>
@@ -535,7 +557,11 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
       <h3>Introdução</h3>
       <p>A ENCP foi instituída pelo <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12771.htm" target="_blank" rel="noopener">Decreto nº 12.771/2025</a> para orientar o uso do poder de compra do Estado rumo ao desenvolvimento sustentável. Para saber se ela funciona, o Ministério da Gestão e da Inovação em Serviços Públicos (MGI) precisa de indicadores: números que acompanham, ano a ano, cada objetivo do decreto.</p>
       <p><mark class="hl">Os indicadores foram calculados pelo MGI, com a metodologia desenvolvida pela CEPAL, a partir da base de compras públicas federais (BDNCP)</mark>, e estão reunidos no <a href="https://transparencia-brasil.github.io/indicadores-encp/" target="_blank" rel="noopener">repositório do projeto</a>.</p>
-      <p class="destaque">A Transparência Brasil replica esses cálculos e, nesta página, organiza o eixo ambiental: o que os indicadores mostram e o que ainda falta medir, incluindo <b>as propostas da TB para identificar os critérios exigidos nos editais</b>, em contraste com os indicadores já calculados, que medem os itens comprados.</p>
+      <p class="destaque">A Transparência Brasil replica esses cálculos e, nesta página, organiza o eixo ambiental: o que os
+        indicadores mostram e o que ainda falta medir, incluindo <b>as propostas da TB para identificar os critérios exigidos
+          nos editais</b>, em contraste com os indicadores já calculados, que medem os itens comprados. Essas propostas já têm
+        um primeiro cálculo, feito pela TB por aproximação e apresentado à parte, em <a href="#tb-editais">Indicadores da
+          TB</a>.</p>
       <p>Essas propostas partem da <a href="https://docs.google.com/spreadsheets/d/1hKyVpfE4vZs3XLRWBZ5IkyFIbR_XZhUZeAMJkaU8JE0/edit" target="_blank" rel="noopener">planilha de Lacunas</a> (Lacunas: Indicadores CEPAL x Decreto), em que a TB comparou, objetivo por objetivo, os indicadores já aprovados com o que o decreto pede.</p>
       <p>Em visão macro, a planilha encontrou lacunas nos quatro eixos:</p>
       <ul class="objetivos">
@@ -544,7 +570,15 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
         <li><b>Ambiental:</b> os indicadores existem, mas dependem de taxonomias e classificações ainda não consolidadas.</li>
         <li><b>Gestão:</b> lacunas de governança federativa, inovação, uso de dados, transformação digital e capacitação, temas com pouco ou nenhum indicador aprovado.</li>
       </ul>
-      <p><mark class="hl">Este relatório trata só do eixo ambiental.</mark> O foco é a <mark class="hl">alínea de regeneração do meio ambiente, economia circular e tecnologias limpas (a)</mark>, a única priorizada, e os três indicadores que a TB propõe para ela, que medem os critérios exigidos nos editais, e não os itens comprados. As alíneas de clima (b) e de bioindústria e bioeconomia (c) também são percorridas, com o que ainda falta definir, classificar ou calcular em cada uma. Esses indicadores estão na aba Sugestão de Indicadores da planilha de Lacunas; depois, a <a href="https://docs.google.com/spreadsheets/d/1zpUMSSZPgCbuFgdnCh-WASBV8x_C9p9Gme4GIew4pO4/edit" target="_blank" rel="noopener">planilha de viabilidade</a> avaliou se eles podiam ser calculados até a entrega de 13/11. As duas são de acesso restrito ao projeto.</p>
+      <p><mark class="hl">Este relatório trata só do eixo ambiental.</mark> O foco é a <mark class="hl">alínea de regeneração
+          do meio ambiente, economia circular e tecnologias limpas (a)</mark>, a única priorizada, e os três indicadores que a
+        TB propõe para ela e <a href="#tb-editais">calcula aqui por aproximação</a>, voltados aos critérios exigidos nos
+        editais, e não aos itens comprados. As alíneas de clima (b) e de bioindústria e bioeconomia (c) também são
+        percorridas, com o que ainda falta definir, classificar ou calcular em cada uma. Esses indicadores estão na aba
+        Sugestão de Indicadores da planilha de Lacunas; depois, a <a
+          href="https://docs.google.com/spreadsheets/d/1zpUMSSZPgCbuFgdnCh-WASBV8x_C9p9Gme4GIew4pO4/edit" target="_blank"
+          rel="noopener">planilha de viabilidade</a> avaliou se eles podiam ser calculados até a entrega de 13/11. As duas são
+        de acesso restrito ao projeto.</p>
       <p class="destaque">A priorização acordada na <a href="https://docs.google.com/spreadsheets/d/1hKyVpfE4vZs3XLRWBZ5IkyFIbR_XZhUZeAMJkaU8JE0/edit" target="_blank" rel="noopener">planilha de Lacunas</a> levou <b>só a alínea de regeneração do meio ambiente, economia circular e tecnologias limpas (a)</b> para a lista de indicadores de editais. As alíneas de clima (b) e de bioindústria e bioeconomia (c) ficaram para depois, por dependerem de metodologia e classificação que ainda não existem, embora a de clima seja a única cujo texto pede a incorporação de critérios às contratações.</p>
     </div>
   </div>
@@ -563,11 +597,15 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
         <span class="sl">Definição no decreto</span>
         <p class="lit">“promover contratações públicas sustentáveis que priorizem a regeneração do meio ambiente, a economia circular e a inovação em tecnologias limpas”</p>
         <span class="sl">Status</span>
-        <p class="desc">Tem seis indicadores calculados, que medem os itens comprados, e é a que mais depende de definições ainda em aberto. <b>Concentra os três indicadores propostos pela TB, que medem os critérios exigidos nos editais.</b></p>
+        <p class="desc">Tem seis indicadores calculados, que medem os itens comprados, e é a que mais depende de definições
+          ainda em aberto. <b>Concentra os três indicadores propostos pela TB, voltados aos critérios exigidos nos editais.</b>
+          Eles têm um primeiro cálculo, por aproximação: <a href="#tb-editais">ver os resultados</a>.</p>
         <span class="sl">Lacuna (prioridade)</span>
         <p class="prio-l">Prioridade alta: classificada como “lacuna de operacionalização” na <a href="https://docs.google.com/spreadsheets/d/1hKyVpfE4vZs3XLRWBZ5IkyFIbR_XZhUZeAMJkaU8JE0/edit" target="_blank" rel="noopener">planilha de Lacunas</a>. Depende de fechar as definições de regeneração e de tecnologias limpas e de uma taxonomia para classificar compras sustentáveis. <b>É a única alínea priorizada para receber indicadores de editais.</b></p>
         <div class="codes"><span class="sl">Indicadores</span>
-          <p class="clg">Códigos dos indicadores <span class="k k-ok">calculados</span> (medem os itens comprados) e <span class="k k-tb">propostos</span> (medem os critérios exigidos nos editais). Passe o mouse sobre um código para ver os detalhes.</p>
+          <p class="clg">Códigos dos indicadores <span class="k k-ok">calculados</span> (medem os itens comprados) e <span
+              class="k k-tb">propostos pela TB</span> (voltados aos critérios exigidos nos editais; calculados por aproximação).
+            Passe o mouse sobre um código para ver os detalhes.</p>
           <div class="chips"><span class="ci" data-al="a"></span><span class="ci" data-tb="a"></span></div>
         </div>
         <div class="foot"><a class="go" href="#dim-a">Ver alínea a</a></div>
@@ -609,16 +647,33 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
     </div>
   </div>
   <h3 class="intro-h">Indicadores por alínea</h3>
-  <p>O eixo tem 17 indicadores aprovados: 12 calculados pelo MGI e 5 ainda sem cálculo. A TB propõe mais 3, todos na alínea a. A diferença é o que se mede: os calculados medem os itens comprados; os propostos medem os critérios exigidos nos editais.</p>
+  <p>O eixo tem 17 indicadores aprovados: 12 calculados pelo MGI e 5 ainda sem cálculo. A TB propõe mais 3, todos na
+    alínea a, e os calcula por aproximação em <a href="#tb-editais">Indicadores da TB</a>. A diferença é o que se mede: os
+    calculados pelo MGI medem os itens comprados; os propostos pela TB buscam os critérios exigidos nos editais.</p>
   <p class="tcap"><b>Tabela 1.</b> Indicadores do eixo ambiental por alínea e base de cálculo</p>
   <div class="tbl"><table class="indtab" id="indtab"></table></div>
-  <p class="small">Legenda: etiqueta cheia, calculado pelo MGI (mede itens comprados); contorno pontilhado cinza, aprovado e sem cálculo; etiqueta amarela, proposto pela TB (mede critérios exigidos nos editais). Todos os indicadores do MGI identificam os itens por CATMAT/CATSER; o que muda é o denominador. Uns são uma fatia do valor total comprado. Outros olham para dentro de um subconjunto de itens já identificados como verdes: a cesta de compras verdes (A7, A8, A9) ou os itens de economia circular (A10). Mais detalhes em <a href="#calculo">Como se calcula</a> e no balão de cada código. Os da TB contam contratações em vez de somar valor. Na entrega de 13/11, sem os documentos dos editais, eles são aproximados por itens e pelo texto do objeto da compra.</p>
+  <p class="small">Legenda: etiqueta cheia, calculado pelo MGI (mede itens comprados); contorno pontilhado cinza, aprovado
+    e sem cálculo; etiqueta amarela, proposto pela TB e calculado por aproximação (busca os critérios exigidos nos
+    editais). Todos os indicadores do MGI identificam os itens por CATMAT/CATSER; o que muda é o denominador. Uns são uma
+    fatia do valor total comprado. Outros olham para dentro de um subconjunto de itens já identificados como verdes: a
+    cesta de compras verdes (A7, A8, A9) ou os itens de economia circular (A10). Mais detalhes em <a href="#calculo">Como
+      se calcula</a> e no balão de cada código. Os da TB contam contratações em vez de somar valor. Na entrega de 13/11,
+    sem os documentos dos editais, eles são aproximados por itens e pelo texto do objeto da compra. Os resultados e o
+    método estão em <a href="#tb-editais">Indicadores da TB</a>.</p>
   </div>
 
   <h3 class="intro-h">Limitações</h3>
   <ul class="limites">
     <li><b>O número é um piso.</b> O método identifica as compras pelo código de catálogo (CATMAT para materiais, CATSER para serviços), preenchido em cerca de 91% dos materiais, mas em só 6% dos serviços. Tudo o que é contratado como serviço tende a ficar de fora.<span class="ex">Exemplo: usinas solares contratadas como obra ou serviço de engenharia não entram em tecnologias limpas. Só os serviços cujo objeto fala de energia solar somam cerca de R$ 120 milhões em 2025. Reflorestamento contratado como “apoio técnico” também não entra em regeneração, cuja lista tem só 3 códigos.</span></li>
-    <li><b>Mede o que se compra, não o que se exige.</b> O decreto pede critérios ambientais nas contratações, mas a base de compras não traz o texto dos editais. Por isso, os indicadores são uma <b>aproximação empírica da exigência</b>: medem as compras que um critério ambiental tenderia a produzir, não o critério em si. <mark class="hl">É essa lacuna que os indicadores propostos pela TB pretendem cobrir</mark>, medindo os critérios exigidos nos editais. Essa limitação já tinha sido apontada pela equipe do MGI nos comentários aos indicadores ambientais<sup class="nota" data-def="nota2" tabindex="0" aria-label="Nota 2"><a href="#nota-2">2</a></sup>.<span class="ex">Exemplo: um contrato de limpeza que exige logística reversa das embalagens, ou uma obra que exige recuperar a área degradada, não aparece em nenhum indicador.</span></li>
+    <li><b>Mede o que se compra, não o que se exige.</b> O decreto pede critérios ambientais nas contratações, mas a base de
+      compras não traz o texto dos editais. Por isso, os indicadores são uma <b>aproximação empírica da exigência</b>: medem
+      as compras que um critério ambiental tenderia a produzir, não o critério em si. <mark class="hl">É essa lacuna que os
+        indicadores propostos pela TB pretendem cobrir</mark>, medindo os critérios exigidos nos editais. Um primeiro
+      cálculo, ainda por aproximação, está em <a href="#tb-editais">Indicadores da TB</a>. Essa limitação já tinha sido
+      apontada pela equipe do MGI nos comentários aos indicadores ambientais<sup class="nota" data-def="nota2" tabindex="0"
+        aria-label="Nota 2"><a href="#nota-2">2</a></sup>.<span class="ex">Exemplo: um contrato de limpeza que exige
+        logística reversa das embalagens, ou uma obra que exige recuperar a área degradada, não aparece em nenhum
+        indicador.</span></li>
     <li><b>Parte do eixo ainda não tem número.</b> Cinco indicadores aprovados, sobre energia de alta emissão e intensidade de carbono, dependem de uma classificação por intensidade de carbono que ainda não existe.<span class="ex">Exemplo: hoje não se sabe quanto das compras vai para energia de alta emissão, como combustíveis fósseis. O eixo mede o que ajuda o meio ambiente, mas não o que o prejudica.</span></li>
     <li><b>Dois conceitos estão em aberto.</b> <mark class="hl">Regeneração do meio ambiente e tecnologias limpas não têm definição oficial, então o que entra nesses indicadores ainda pode mudar.</mark> Pelo decreto, cabe ao MGI elaborar o plano de ação da ENCP, incluindo seus indicadores (art. 6º, § 1º), e por isso a validação dessas definições passa pelo ministério. <mark class="hl">A TB já propôs definições para os dois termos</mark>, registradas no <a href="https://docs.google.com/spreadsheets/d/1zpUMSSZPgCbuFgdnCh-WASBV8x_C9p9Gme4GIew4pO4/edit?gid=229158193#gid=229158193" target="_blank" rel="noopener">Dicionário da planilha de viabilidade</a>.<span class="ex">Exemplo: a lista atual de tecnologias limpas inclui iluminação LED. Se a definição adotada deixar LED de fora, o indicador muda.</span></li>
   </ul>
@@ -667,6 +722,12 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
 
   <h3>Por que os números são um piso</h3>
   <p>As fórmulas aprovadas previam identificar os itens por código e também pela descrição. O cálculo oficial aplicou só o código, que está preenchido em cerca de 91% dos materiais, mas em só 6% dos serviços. Temas comprados como serviço ficam quase invisíveis, e isso afeta as três alíneas de forma diferente, como mostra cada uma a seguir.</p>
+<h3>Os indicadores da TB contam contratações</h3>
+<p>TB-1, TB-2 e TB-3 não entram nessa conta de valor. Eles mudam a unidade: em vez de somar o valor homologado dos
+  itens, contam as contratações em que o tema aparece, seja por um item com código das mesmas listas, seja por um termo
+  no texto. O denominador também é outro: o total de contratações homologadas no ano, e não o valor total comprado. Por
+  isso ficam fora da Tabela 2 e têm seção própria, com o passo a passo do cálculo, em <a href="#tb-editais">Indicadores
+    da TB</a>.</p>
 </section>
 
 <!-- ============ VALORES ============ -->
@@ -684,7 +745,9 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
 </div>
 <div class="wrap">
   <p>O ranking das alíneas mudou nos três anos. Em 2023, a bioeconomia (c) era a maior, puxada pela bioindústria. Em 2025, o clima (b) passou à frente, com o salto de monitoramento e gestão ambiental. A alínea a, a de regeneração, circularidade e tecnologias limpas, é a menor nos três anos.</p>
-  <p>A seguir, cada alínea é vista em detalhe, começando pela a, a única priorizada e a que concentra as propostas da TB: a lacuna principal, o que os números dizem, as fichas dos indicadores e o que ainda falta medir.</p>
+  <p>A seguir, cada alínea é vista em detalhe, começando pela a, a única priorizada e a que concentra as propostas da TB:
+    a lacuna principal, o que os números dizem, as fichas dos indicadores e o que ainda falta medir. Ao final da alínea a
+    vêm, separados, os <a href="#tb-editais">indicadores calculados pela TB</a>.</p>
 </div>
 </section>
 
@@ -699,7 +762,12 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
 
   <div class="principal">
     <span class="sl">A lacuna principal</span>
-    <p><mark class="hl">Os seis indicadores calculados medem os itens comprados, não os critérios exigidos nos editais.</mark> É a limitação apontada na introdução (“mede o que se compra, não o que se exige”) e a razão das propostas da TB para esta alínea: <b>TB-1, TB-2 e TB-3 medem os critérios de regeneração, de economia circular e de inovação em tecnologias limpas exigidos nos editais.</b> Na entrega de 13/11, sem os documentos dos editais, eles ainda são aproximados pelos itens e pelo texto do objeto da compra.</p>
+    <p><mark class="hl">Os seis indicadores calculados medem os itens comprados, não os critérios exigidos nos
+        editais.</mark> É a limitação apontada na introdução (“mede o que se compra, não o que se exige”) e a razão das
+      propostas da TB para esta alínea: <b>TB-1, TB-2 e TB-3 medem os critérios de regeneração, de economia circular e de
+        inovação em tecnologias limpas exigidos nos editais.</b> Na entrega de 13/11, sem os documentos dos editais, eles
+      ainda são aproximados pelos itens e pelo texto do objeto da compra. Os resultados estão em <a
+        href="#tb-editais">Indicadores da TB</a>, ao final desta alínea, separados dos indicadores do MGI.</p>
   </div>
   <aside class="warn" role="note" aria-labelledby="warn-a">
     <span class="warn-ic" aria-hidden="true">!</span>
@@ -717,7 +785,10 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
   </aside>
 
   <h3>O que os números dizem</h3>
-  <p class="lead-dim">É a alínea com menos dinheiro medido, entre 0,06% e 0,08% do total somando A1, A2 e A4, e a que mais depende de definição: das três ideias da alínea, só economia circular tem conceito fechado. Também concentra seis dos 12 indicadores calculados e os três propostos pela TB.</p>
+  <p class="lead-dim">É a alínea com menos dinheiro medido, entre 0,06% e 0,08% do total somando A1, A2 e A4, e a que mais
+    depende de definição: das três ideias da alínea, só economia circular tem conceito fechado. Também concentra seis dos
+    12 indicadores calculados pelo MGI e os três propostos pela TB, que aparecem à parte, <a href="#tb-editais">ao final
+      da alínea</a>.</p>
   <p>Dois movimentos se destacam. Entre os itens de economia circular, a fatia de produtos com conteúdo reciclado triplicou, de 6,8% para 18,9% (A10). Na cesta verde, energia renovável oscila entre 0,9% e 4,8% (A8), e a cesta está concentrada regionalmente (A9).</p>
   <div class="cards-head"><h4>Itens comprados (CATMAT/CATSER), sobre um subconjunto: cesta verde ou economia circular</h4><div class="years yr" role="group" aria-label="Ano"></div></div>
   <div class="inner" data-cards="A8,A10,A9"></div>
@@ -732,7 +803,13 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
     <h3>Lacunas da alínea a</h3>
     <div class="gap"><span class="mk" aria-hidden="true">1</span><div>
       <h4>Mede o que se compra, não o que se exige</h4>
-      <p>A alínea pede contratações que priorizem regeneração, economia circular e tecnologias limpas, mas os indicadores calculados só enxergam os itens comprados. Os indicadores propostos pela TB foram pensados para medir o critério exigido no edital. Com a coleta própria cancelada (decisão 2 da aba Decisões), eles entram em 13/11 como proxy (decisões 3 e 4) e herdam parte das fragilidades: pela decisão 8, economia circular e regeneração ganham busca no texto do objeto, mas tecnologias limpas não, e fica de fora o que se contrata como serviço de engenharia, como as usinas solares (cerca de R$ 120 mi em 2025).</p>
+      <p>A alínea pede contratações que priorizem regeneração, economia circular e tecnologias limpas, mas os indicadores
+        calculados só enxergam os itens comprados. Os indicadores propostos pela TB foram pensados para medir o critério
+        exigido no edital. Com a coleta própria cancelada (decisão 2 da aba Decisões), eles entram em 13/11 como proxy
+        (decisões 3 e 4) e herdam parte das fragilidades: pela decisão 8, economia circular e regeneração ganham busca no
+        texto do objeto, mas tecnologias limpas não, e fica de fora o que se contrata como serviço de engenharia, como as
+        usinas solares (cerca de R$ 120 mi em 2025). O primeiro cálculo desses indicadores vem logo abaixo, em <a
+          href="#tb-editais">Indicadores da TB</a>.</p>
     </div></div>
     <div class="gap"><span class="mk" aria-hidden="true">2</span><div>
       <h4>Duas das três ideias não têm definição</h4>
@@ -744,6 +821,118 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
       <p>Os sistemas não marcam compras de inovação, e identificá-las exigiria ler o Diário Oficial. É o mesmo motivo pelo qual o indicador de intensidade financeira de soluções inovadoras, do eixo de gestão, foi aprovado mas ainda não é calculado.</p>
     </div></div>
   </div>
+<!-- ============ INDICADORES DA TB (EDITAIS) ============ -->
+<div class="tbres" id="tb-editais">
+  <span class="eyebrow">Resposta da TB à lacuna 1</span>
+  <h3 class="tbres-t">Indicadores da TB: em quantas contratações os temas da alínea a aparecem</h3>
+  <p class="selos"><span class="sit tbx">Critério proposto pela TB, pendente de validação</span><span
+      class="sit tbx">Cálculo da TB, não oficial</span></p>
+  <p>A lacuna 1 diz que os indicadores calculados pelo MGI medem o que se compra, não o que se exige. <mark
+      class="hl">TB-1, TB-2 e TB-3 são o trabalho da TB para começar a fechá-la.</mark> Eles mudam a pergunta: em vez de
+    “quanto do valor foi para o tema?”, perguntam “em quantas contratações o tema aparece?”.</p>
+  <p>Eles não fazem parte dos 12 indicadores calculados pelo MGI e não entram na Tabela 2 nem nas fichas acima. O
+    cálculo é da TB, sobre a mesma base (BDNCP, Poder Executivo federal, 2023 a 2025), e segue as regras registradas na
+    <a href="https://docs.google.com/spreadsheets/d/1zpUMSSZPgCbuFgdnCh-WASBV8x_C9p9Gme4GIew4pO4/edit?gid=1#gid=1"
+      target="_blank" rel="noopener">planilha de viabilidade</a>, abas Proxies (BDNCP) e <a
+      href="https://docs.google.com/spreadsheets/d/1zpUMSSZPgCbuFgdnCh-WASBV8x_C9p9Gme4GIew4pO4/edit?gid=5#gid=5"
+      target="_blank" rel="noopener">Decisões</a>.</p>
+  <div class="principal">
+    <span class="sl">Ainda é uma aproximação</span>
+    <p><mark class="hl">Sem os documentos dos editais, o cálculo marca a contratação que compra um item do tema ou que
+        cita o tema no objeto da compra</mark>. Ele não lê o edital nem o termo de referência. O resultado mostra onde o
+      tema aparece nas contratações, e não a medida do critério exigido: a lacuna fica menor, mas não fechada.</p>
+  </div>
+  <h3>O que os números dizem</h3>
+  <p class="tcap"><b>Tabela 3.</b> Indicadores da TB: percentual e número de contratações marcadas, 2023 a 2025</p>
+  <div class="tbl" id="tbtab"></div>
+  <p class="small">Percentual das contratações homologadas no ano em que o tema aparece; abaixo de cada percentual, o
+    número de contratações marcadas. Base: contratações do Poder Executivo federal no BDNCP, incluindo dispensas e
+    inexigibilidades. Cálculo da TB, não oficial. * 2025 provisório.</p>
+  <p class="lead-dim">Economia circular (TB-2) e tecnologias limpas (TB-3) aparecem em pouco mais de 1 a cada 100
+    contratações: 1,39% e 1,14% em 2025*. Regeneração (TB-1) é rara: 17, 38 e 29 contratações por ano, menos de 0,04% do
+    total.</p>
+  <p>O percentual de economia circular cai nos três anos, de 1,63% para 1,39%, embora o número de contratações marcadas
+    suba de 963 para 1.548: o total de contratações na base quase dobrou no período. Tecnologias limpas oscila entre
+    1,1% e 1,2%. O resultado de regeneração responde a uma dúvida levantada na revisão dos indicadores, a de saber se o
+    governo chega a contratar esse tipo de serviço: contrata, mas pouco.</p>
+  <h3>Fichas dos indicadores da TB</h3>
+  <div data-fichas="tb"></div>
+  <h3>Como a TB calcula</h3>
+  <p>O cálculo parte das mesmas listas de códigos usadas pelo MGI em A4, A2 e A1 e acrescenta, onde foi decidido, a
+    busca de termos no texto. São cinco passos:</p>
+  <ol class="steps">
+    <li><span><b>A unidade é a contratação.</b> Cada contratação (uma licitação ou uma compra direta) conta uma vez por
+        ano, qualquer que seja o seu valor ou o número de itens.<span class="ex">Os indicadores do MGI somam o valor de
+          cada item; aqui, uma compra de R$ 500 e uma de R$ 50 milhões pesam o mesmo.</span></span><span
+        class="tag">decisão 5</span></li>
+    <li><span><b>Marcação por código.</b> A contratação é marcada quando tem ao menos um item com código CATMAT/CATSER
+        da lista do tema: regeneração (a de A4), economia circular (a de A2) ou tecnologias limpas (a de
+        A1).</span><span class="tag">TB-1, TB-2, TB-3</span></li>
+    <li><span><b>Marcação por texto.</b> Em TB-1, também é marcada a contratação com termo de regeneração na descrição
+        de um item ou no objeto da compra. Em TB-2, a que traz logística reversa, reciclado, remanufaturado ou refil no
+        objeto. TB-3 não tem busca em texto.<span class="ex">Exemplo: a compra de “calendários personalizados, com
+          critérios recicláveis e de logística reversa” é marcada em TB-2 mesmo sem item da lista de economia
+          circular.</span></span><span class="tag">decisões 4 e 8</span></li>
+    <li><span><b>Denominador.</b> Total de contratações com resultado homologado no ano, incluindo dispensas e
+        inexigibilidades: 59.029 em 2023, 107.869 em 2024 e 111.602 em 2025*.</span><span class="tag">decisão 6</span>
+    </li>
+    <li><span><b>Conferência.</b> Somando o valor dos itens marcados por código, o cálculo reproduz exatamente A4, A2 e
+        A1. É o teste de que a base e as listas são as mesmas do MGI.</span><span class="tag">controle</span></li>
+  </ol>
+  <div class="funil">
+    <div class="funil-head">
+      <div>
+        <p class="tcap"><b>Gráfico 1.</b> De onde vem a marcação: contratações marcadas por fonte, acumuladas</p>
+      </div>
+      <div class="years yr" role="group" aria-label="Ano"></div>
+    </div>
+    <p class="small">Cada barra soma a fonte anterior. Em cada indicador, a barra cheia é o total de contratações
+      marcadas no ano; entre parênteses, o percentual do total de contratações.</p>
+    <div id="camadas"></div>
+  </div>
+  <p>Em regeneração, o texto faz quase todo o trabalho: em 2025*, só 5 das 29 contratações têm item com código da lista;
+    4 foram achadas pela descrição de um item e 20, pelo objeto da compra. Em economia circular, o objeto acrescenta
+    entre 11% e 19% às contratações já marcadas pelo código.</p>
+  <h3>Valor e contratações não se somam</h3>
+  <p class="tcap"><b>Tabela 4.</b> O mesmo tema em valor (MGI) e em contratações (TB), 2023 a 2025</p>
+  <div class="tbl" id="tbcomp"></div>
+  <p class="small">Os dois indicadores de cada tema partem da mesma lista de códigos, mas têm unidade e denominador
+    diferentes. Não devem ser somados nem comparados em escala. * 2025 provisório.</p>
+  <p>Lidos lado a lado, os dois mostram o perfil das compras. Tecnologias limpas e economia circular estão em mais de 1%
+    das contratações, mas em cerca de 0,03% do valor em 2025*: são compras frequentes e de baixo valor. Regeneração tem
+    peso parecido nas duas medidas, perto de 0,03% em 2025*: são poucas contratações, e de valor médio mais alto.</p>
+  <h3>O que este cálculo ainda não resolve</h3>
+  <ul class="limites">
+    <li><b>Continua olhando a compra, não a exigência.</b> A contratação é marcada porque compra um item do tema ou o
+      cita no objeto. Uma obra que exige recuperar a área degradada só no termo de referência segue invisível. Medir o
+      critério exige ler os documentos do edital; a coleta própria que faria isso foi cancelada por custo e prazo
+      (decisão 2).</li>
+    <li><b>“Refil” pesa demais em economia circular.</b> Entre as contratações marcadas só pelo objeto em TB-2, mais de
+      90% casam pelo termo refil (142 de 149 em 2025*).<span class="ex">Quase sempre é refil de filtro de purificador de
+        água, de tinta de impressora ou de marcador de quadro branco: reposição de consumível, e não exigência de
+        circularidade. Sem o termo, TB-2 seria 1,39% em 2023, 1,33% em 2024 e 1,26% em 2025*. Ele foi mantido porque
+        está na decisão 8, e é um ponto a rever na validação. Os outros três termos são raros (menos de dez contratações
+        por ano), mas trazem o que o indicador procura, como “logística reversa das embalagens vazias de
+        agrotóxicos”.</span></li>
+    <li><b>Tecnologias limpas não tem busca em texto.</b> TB-3 usa só o código de catálogo (decisão 4). Usinas solares
+      contratadas como obra ou serviço de engenharia ficam de fora, e o componente de inovação não é observável.</li>
+    <li><b>Os dicionários não passaram por curadoria.</b> Uma primeira revisão de amostras (30 contratações ao acaso e
+      as 20 de maior valor, entre as marcadas só pelo texto) levou a retirar homônimos e negações.<span
+        class="ex">Exemplos retirados: a sigla PRAD usada para pró-reitoria de administração, o REFIS de renegociação de
+        débitos, a “logística reversa” de serviço postal e objetos que proíbem produto remanufaturado ou reciclado.
+        Restam casos de fronteira em regeneração, como a compra de ferramentas ou a gestão financeira de projetos de
+        recuperação ambiental. Não houve curadoria temática, e as definições de regeneração e de tecnologias limpas
+        seguem em aberto.</span></li>
+    <li><b>O denominador inclui compras diretas.</b> Só 22% das contratações de 2025* são pregões ou concorrências.
+      Nesse recorte, os percentuais sobem: TB-2 vai a 2,80%, TB-3 a 2,30% e TB-1 a 0,04%.<span class="ex">A decisão 6
+        mantém todas as contratações no denominador, para preservar o universo dos indicadores já entregues, e deixa
+        esse recorte como análise de sensibilidade.</span></li>
+  </ul>
+  <p class="small">A validação das definições e das listas passa pelo MGI (art. 6º, § 1º). O script do cálculo e a
+    planilha com resultados, camadas, contagem por termo, análises de sensibilidade e amostras estão no <a
+      href="https://github.com/Transparencia-Brasil/indicadores-encp" target="_blank" rel="noopener">repositório</a>, em
+    tasks/novos-indicadores/ (script 11_indicadores_editais_TB.R e planilha indicadores_editais_TB.xlsx).</p>
+</div>
 </section>
 
 <!-- ============ DIMENSÃO B ============ -->
@@ -776,7 +965,9 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
     </div></div>
     <div class="gap"><span class="mk" aria-hidden="true">2</span><div>
       <h4>A alínea pede critérios, e nenhum indicador mede critério</h4>
-      <p>O verbo da alínea é “incorporar critérios”. Os indicadores de editais da entrega de 13/11 cobrem só a alínea a, então critérios de mitigação, adaptação e resiliência nos editais não são medidos de nenhuma forma.</p>
+      <p>O verbo da alínea é “incorporar critérios”. Os indicadores de editais da entrega de 13/11 (<a
+          href="#tb-editais">TB-1, TB-2 e TB-3</a>) cobrem só a alínea a, então critérios de mitigação, adaptação e
+        resiliência nos editais não são medidos de nenhuma forma.</p>
     </div></div>
     <div class="gap"><span class="mk" aria-hidden="true">3</span><div>
       <h4>Serviços quase não entram</h4>
@@ -819,7 +1010,8 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
     </div></div>
     <div class="gap"><span class="mk" aria-hidden="true">3</span><div>
       <h4>Sem indicador de editais</h4>
-      <p>Como no clima, nenhum indicador da entrega de 13/11 observa critérios de bioeconomia nos editais.</p>
+      <p>Como no clima, nenhum indicador da entrega de 13/11 observa critérios de bioeconomia nos editais. Os <a
+          href="#tb-editais">indicadores da TB</a> cobrem só a alínea a.</p>
     </div></div>
   </div>
 </section>
@@ -834,6 +1026,9 @@ sup.nota{font-size:.68em;line-height:0;color:var(--moss);font-weight:700}
   </div>
   <p>Fontes: indicadores e Metodologia dos indicadores calculados a partir do BDNCP (MGI/CEPAL, repositório indicadores-encp); planilha “Viabilidade de cálculo dos indicadores ENCP (editais e Block 1)”, abas Dicionário, Proxies (BDNCP) e Decisões; Decreto nº 12.771/2025. Valores oficiais: Base_Final_67_Indicadores_ENCP.xlsx. * 2025 provisório.</p>
   <p>Indicadores e metodologia: MGI, com a metodologia da CEPAL. Réplica dos cálculos, planilha de viabilidade e organização desta página: Transparência Brasil.</p>
+  <p>TB-1, TB-2 e TB-3: cálculo da Transparência Brasil, não oficial e pendente de validação, feito sobre o BDNCP pelo
+    script tasks/novos-indicadores/src/11_indicadores_editais_TB.R; resultados, camadas, termos e amostras em
+    tasks/novos-indicadores/outputs/indicadores_editais_TB.xlsx.</p>
  </div>
 </footer>
 
@@ -902,11 +1097,53 @@ const IND = [
    v:[1.3047612,0.7104289,0.5766822], u:"%",
    l:"Entre 0,6% e 1,3% do valor, em queda desde 2023."}
 ];
-const FUNIL = {
-  "Tecnologias limpas (A1)": [[0.0200269,0.0437834,0.0518371],[0.0250656,0.0904212,0.1247242],[0.0247207,0.0737850,0.1459058]],
-  "Economia circular (A2)": [[0.0518757,0.0532115,0.0536819],[0.0326540,0.0358378,0.0374167],[0.0306874,0.0375662,0.0424677]],
-  "Regeneração (A4)":      [[0.0002039,0.0002039,0.0528614],[0.0028937,0.0049361,0.0327843],[0.0287085,0.0307394,0.0359603]]
-};
+  /* Indicadores da TB (editais). Fonte: tasks/novos-indicadores/outputs/indicadores_editais_TB.xlsx
+     (script 11_indicadores_editais_TB.R). v = % das contratações; nm = contratações marcadas;
+     cam = contratações marcadas por fonte, acumuladas. Não entram em IND nem na Tabela 2. */
+  const TOTAL_CONTR = { 2023: 59029, 2024: 107869, 2025: 111602 };
+  const TBP = [
+    {
+      c: "TB-1", al: "a", den: "contr", of: "A4", tema: "Regeneração", u: "%",
+      n: "Percentual de editais com critérios de regeneração do meio ambiente",
+      p: "Em quantas contratações aparece a regeneração do meio ambiente?",
+      fx: "contratações com item da lista de regeneração, ou com termo de regeneração na descrição de um item ou no objeto da compra ÷ total de contratações homologadas no ano × 100",
+      v: [0.0287994, 0.0352279, 0.0259852], nm: [17, 38, 29],
+      cam: [["código", [1, 6, 5]], ["+ descrição do item", [1, 12, 9]], ["+ objeto da compra", [17, 38, 29]]],
+      l: "Menos de 4 a cada 10 mil contratações. O governo contrata regeneração, mas pouco, e quase sempre sem o código da lista.",
+      mede: "contratações que compram bens e serviços de regeneração ou citam o tema no objeto.",
+      nmede: "critérios de regeneração exigidos dentro de outras compras, como obras.",
+      px: "contratações com item ou menção da lista de termos de regeneração (código, descrição e objeto)",
+      obs: "Sem definição oficial de regeneração; alinhamento com o MDIC pendente."
+    },
+    {
+      c: "TB-2", al: "a", den: "contr", of: "A2", tema: "Economia circular", u: "%",
+      n: "Percentual de editais com critérios de economia circular",
+      p: "Em quantas contratações aparece a economia circular?",
+      fx: "contratações com item da lista de economia circular, ou com logística reversa, reciclado, remanufaturado ou refil no objeto da compra ÷ total de contratações homologadas no ano × 100",
+      v: [1.6314015, 1.4749372, 1.3870719], nm: [963, 1591, 1548],
+      cam: [["código", [812, 1424, 1399]], ["+ objeto da compra", [963, 1591, 1548]]],
+      l: "Cerca de 1,4 a cada 100 contratações. O percentual cai nos três anos, mas o número de contratações marcadas sobe de 963 para 1.548.",
+      mede: "contratações que compram itens circulares ou citam o tema no objeto.",
+      nmede: "critério circular exigido em compras comuns, como logística reversa escrita só no termo de referência. Tende a subestimar.",
+      px: "contratações com item da lista de economia circular ou com logística reversa, reciclado, remanufaturado ou refil no objeto",
+      obs: "Não capta exigências circulares escritas só no termo de referência; o termo refil pesa demais na busca por texto."
+    },
+    {
+      c: "TB-3", al: "a", den: "contr", of: "A1", tema: "Tecnologias limpas", u: "%",
+      n: "Percentual de editais com critérios de inovação em tecnologias limpas",
+      p: "Em quantas contratações aparecem as tecnologias limpas?",
+      fx: "contratações com item da lista de tecnologias limpas ÷ total de contratações homologadas no ano × 100",
+      v: [1.2027986, 1.0800137, 1.1442447], nm: [710, 1165, 1277],
+      cam: [["código", [710, 1165, 1277]]],
+      l: "Pouco mais de 1 a cada 100 contratações, estável nos três anos. Conta só contratações com item da lista, sem busca em texto.",
+      mede: "contratações que compram itens associados a tecnologias limpas.",
+      nmede: "critérios exigidos nem o componente de inovação; usinas solares contratadas como obra ficam de fora.",
+      px: "contratações com item da lista de tecnologias limpas, sem busca em texto",
+      obs: "Sem definição oficial; o componente de inovação não é observável."
+    }
+  ];
+  const TBF = "Proposto pela TB, pendente de validação";
+  const int = n => n.toLocaleString("pt-BR");
 const ANOS=[2023,2024,2025];
 const br=(x,d)=>x.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=x=>{const d=x<0.01?4:x<0.1?3:x<10?2:1;return br(x,d)+"%"};
@@ -953,11 +1190,11 @@ function cardsFor(ai){
   });
 }
 function funilFor(ai){
-  if(!document.getElementById("funil")) return;
-  const max=0.15, nomes=["1, código","2, + descrição","3, + objeto"];
-  document.getElementById("funil").innerHTML=Object.entries(FUNIL).map(([t,arr])=>`
-    <div class="fgroup"><h4>${t}</h4>${arr[ai].map((v,k)=>`
-      <div class="fbar"><span>${nomes[k]}</span><div class="track"><div class="fill l${k+1}" style="width:${Math.max(.6,v/max*100)}%"></div></div><span class="v num">${pct(v)}</span></div>`).join("")}
+  const el = document.getElementById("camadas"); if (!el) return;
+  const T = TOTAL_CONTR[ANOS[ai]];
+  el.innerHTML = TBP.map(t => `
+    <div class="fgroup"><h4><a href="#f-${t.c}" class="cod tbx">${t.c}</a> ${t.tema}</h4>${t.cam.map(([nome, arr], k) => `
+      <div class="fbar"><span>${nome}</span><div class="track"><div class="fill l${k + 1}" style="width:${Math.max(.6, arr[ai] / t.nm[ai] * 100)}%"></div></div><span class="v num">${int(arr[ai])} (${pct(arr[ai] / T * 100)})</span></div>`).join("")}
     </div>`).join("");
 }
 
@@ -995,10 +1232,10 @@ const PEND={
   A16:"Índice de concentração carbônica (HHI) do investimento",
   A17:"Participação das compras em setores de alta intensidade carbônica"
 };
-const BASE={total:"valor homologado total",cesta:"cesta de compras verdes",ec:"itens de economia circular"};
+  const BASE = { total: "valor homologado total", cesta: "cesta de compras verdes", ec: "itens de economia circular", contr: "total de contratações homologadas no ano" };
 function codHtml(c,link){
   const r=IND.find(o=>o.c===c);
-  if(!r){ const t=(typeof TBP!=="undefined")&&TBP.find(o=>o.c===c); if(t) return tbHtml(t); }
+  if (!r) { const t = TBP.find(o => o.c === c); if (t) return tbHtml(t, link); }
   if(!r) return PEND[c]?`<b class="hd">${c}: ${PEND[c]}</b><div class="st">Aprovado, ainda sem cálculo</div><div class="row2"><em>Por quê:</em> falta classificar itens e setores por intensidade de carbono, o que exige metodologia e fontes oficiais de emissões.</div>`:"";
   const ai=anoAtual, y=ANOS[ai];
   const ond={total:"do valor total comprado",cesta:"da cesta de compras verdes",ec:"dos itens de economia circular"};
@@ -1061,8 +1298,9 @@ document.querySelectorAll(".trow").forEach(row=>{
 document.querySelectorAll("[data-al]").forEach(el=>{ el.innerHTML=IND.filter(r=>r.al===el.dataset.al).map(r=>chipC(r.c)).join(""); });
 document.querySelectorAll("[data-den]").forEach(el=>{ el.innerHTML=IND.filter(r=>r.den===el.dataset.den).sort((p,q)=>p.al.localeCompare(q.al)||(+p.c.slice(1))-(+q.c.slice(1))).map(r=>chipC(r.c)).join(""); });
 document.querySelectorAll("[data-fichas]").forEach(el=>{
-  const al=el.dataset.fichas, lst=IND.filter(r=>r.al===al), n=lst.length;
+  const al = el.dataset.fichas, tb = al === "tb", lst = tb ? TBP : IND.filter(r => r.al === al), n = lst.length;
   const card=(r,i)=>{
+    const cls = tb ? "tbx" : "al-" + al;
     const max=Math.max(...r.v)*1.15||1, X=[55,160,265], Y=v=>124-v/max*90;
     const P=r.v.map((v,k)=>[X[k],Y(v)]);
     const serie=`<svg viewBox="0 0 320 152" aria-hidden="true">`
@@ -1071,16 +1309,17 @@ document.querySelectorAll("[data-fichas]").forEach(el=>{
       +P.map(([x,y],k)=>`<circle class="pt${k===2?" prov":""}" cx="${x}" cy="${y}" r="5"/><text class="vl" x="${x}" y="${y-11}">${fmtV(r)(k)}</text><text class="yl" x="${x}" y="145">${ANOS[k]}${ANOS[k]===2025?"*":""}</text>`).join("")
       +`</svg>`;
     return `<article class="fcard" id="f-${r.c}" aria-roledescription="ficha" aria-label="${r.c}, ${i+1} de ${n}">
-      <div class="fh"><span class="cod al-${al}">${r.c}</span><h4>${esc(r.n)}<small>${r.f} · base: ${BASE[r.den]}</small></h4></div>
+      <div class="fh"><span class="cod ${cls}">${r.c}</span><h4>${esc(r.n)}<small>${tb ? TBF : r.f} · base: ${BASE[r.den]}</small></h4></div>
       <p class="perg">${esc(r.p)}</p>
       <div class="fserie" role="img" aria-label="Série: ${ANOS.map((y,k)=>`${y} ${fmtV(r)(k)}`).join(", ")}">${serie}</div>
-      <dl><dt>Fórmula</dt><dd>${esc(r.fx)}</dd></dl>
+      ${tb ? `<p class="marc">Contratações marcadas: ${ANOS.map((y, k) => `${int(r.nm[k])} em ${y}${y === 2025 ? "*" : ""}`).join(", ")}.</p>` : ""}
+      <dl><dt>Fórmula</dt><dd>${esc(r.fx)}</dd>${tb ? `<dt>Mede</dt><dd>${esc(r.mede)}</dd><dt>Não mede</dt><dd>${esc(r.nmede)}</dd><dt>Ressalva</dt><dd>${esc(r.obs)}</dd>` : ""}</dl>
       <p class="ler"><b>Como ler.</b> ${esc(r.l)}</p>
     </article>`;
   };
   el.innerHTML=`<div class="carr">
     <div class="carr-top"><span class="carr-pos" aria-live="polite">1 de ${n}</span><div class="carr-nav"><button type="button" class="prev" aria-label="Ficha anterior">←</button><button type="button" class="next" aria-label="Próxima ficha">→</button></div></div>
-    <div class="carr-track" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Fichas da alínea ${al}">${lst.map(card).join("")}</div>
+    <div class="carr-track" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="${tb ? "Fichas dos indicadores da TB" : "Fichas da alínea " + al}">${lst.map(card).join("")}</div>
     <div class="carr-dots">${lst.map((r,i)=>`<button type="button" aria-label="Ir para ${r.c}"${i===0?' aria-current="true"':""}></button>`).join("")}</div>
   </div>`;
   const track=el.querySelector(".carr-track"), cards=[...el.querySelectorAll(".fcard")], dots=[...el.querySelectorAll(".carr-dots button")];
@@ -1098,25 +1337,39 @@ document.querySelectorAll("[data-fichas]").forEach(el=>{
 });
 document.addEventListener("click",e=>{
   const a=e.target.closest('a.cod[href^="#f-"]'); if(!a) return;
-  const c=a.getAttribute("href").slice(3), r=IND.find(o=>o.c===c); if(!r) return;
-  const box=document.querySelector(`[data-fichas="${r.al}"]`); if(!box||!box._ir) return;
+  const c = a.getAttribute("href").slice(3), r = IND.find(o => o.c === c), t = TBP.find(o => o.c === c); if (!r && !t) return;
+  const box = document.querySelector(`[data-fichas="${r ? r.al : "tb"}"]`); if (!box || !box._ir) return;
   e.preventDefault();
   box.scrollIntoView({block:"start"});
   box._ir(c);
 });
-const TBP=[
-  {c:"TB-1",al:"a",n:"Percentual de editais com critérios de regeneração do meio ambiente",px:"contratações com item ou menção da lista de termos de regeneração (código, descrição e objeto)",obs:"Sem definição oficial de regeneração; alinhamento com o MDIC pendente."},
-  {c:"TB-2",al:"a",n:"Percentual de editais com critérios de economia circular",px:"contratações com item da lista de economia circular ou com logística reversa, reciclado, remanufaturado ou refil no objeto",obs:"Não capta exigências circulares escritas só no termo de referência."},
-  {c:"TB-3",al:"a",n:"Percentual de editais com critérios de inovação em tecnologias limpas",px:"contratações com item da lista de tecnologias limpas, sem busca em texto",obs:"Sem definição oficial; o componente de inovação não é observável."}
-];
-function tbHtml(t){
-  return `<b class="hd">${t.c}: ${t.n}</b><div class="st">Proposto pela TB, alínea ${t.al}, pendente de validação</div>`
-    +`<div class="row2"><em>Mede:</em> os critérios exigidos nos editais, e não os itens comprados.</div>`
+  function tbHtml(t, link) {
+    const ai = anoAtual, y = ANOS[ai];
+    return `<b class="hd">${t.c}: ${t.n}</b><div class="st">Proposto e calculado pela TB, alínea ${t.al}, pendente de validação</div>`
+      + `<div class="row2"><em>Busca medir:</em> os critérios exigidos nos editais, e não os itens comprados.</div>`
     +`<div class="row2"><em>Na entrega de 13/11:</em> sem os documentos dos editais, é aproximado pelo percentual de contratações com ${t.px.replace(/^contratações com /,"")}.</div>`
-    +`<div class="row2"><em>Ressalva:</em> ${t.obs}</div>`;
+    + `<div class="row2"><em>Em ${y}${y === 2025 ? "*" : ""}:</em> ${pct(t.v[ai])} das contratações (${int(t.nm[ai])} de ${int(TOTAL_CONTR[y])})</div>`
+    + `<div class="row2"><em>Ressalva:</em> ${t.obs}</div>`
+    + (link ? `<div class="q">Clique para abrir a ficha, em Indicadores da TB.</div>` : "");
 }
+  const tbChip = t => `<a href="#f-${t.c}" class="cod tbx">${t.c}</a>`;
+  (function () {
+    const th = ANOS.map(y => `<th class="r" scope="col">${y}${y === 2025 ? "*" : ""}</th>`).join("");
+    const t3 = document.getElementById("tbtab");
+    if (t3) t3.innerHTML = `<table class="dimtab tbtab"><thead><tr><th scope="col">Indicador</th>${th}</tr></thead><tbody>`
+      + TBP.map(t => `<tr><td>${tbChip(t)} ${t.tema}</td>${t.v.map((v, i) => `<td class="r num">${pct(v)}<span class="n">${int(t.nm[i])} contratações</span></td>`).join("")}</tr>`).join("")
+      + `</tbody><tfoot><tr><td>Total de contratações homologadas no ano</td>${ANOS.map(y => `<td class="r num">${int(TOTAL_CONTR[y])}</td>`).join("")}</tr></tfoot></table>`;
+    const t4 = document.getElementById("tbcomp");
+    if (t4) t4.innerHTML = `<table class="dimtab tbtab"><thead><tr><th scope="col">Tema e indicador</th><th scope="col">O que mede</th>${th}</tr></thead><tbody>`
+      + TBP.map((t, k) => {
+        const r = IND.find(o => o.c === t.of);
+        return `<tr${k ? ' class="sep"' : ""}><td>${chipC(r.c)} ${t.tema}</td><td class="gr">MGI: % do valor homologado</td>${r.v.map(v => `<td class="r num">${pct(v)}</td>`).join("")}</tr>`
+          + `<tr><td>${tbChip(t)} ${t.tema}</td><td class="gr">TB: % das contratações</td>${t.v.map(v => `<td class="r num">${pct(v)}</td>`).join("")}</tr>`;
+      }).join("")
+      + `</tbody></table>`;
+  })();
 const PENDAL={A13:"b",A14:"b",A15:"b",A16:"b",A17:"b"};
-document.querySelectorAll("[data-tb]").forEach(el=>{ el.innerHTML=TBP.filter(t=>t.al===el.dataset.tb).map(t=>`<span class="cod tbx" tabindex="0">${t.c}</span>`).join(""); });
+  document.querySelectorAll("[data-tb]").forEach(el => { el.innerHTML = TBP.filter(t => t.al === el.dataset.tb).map(tbChip).join(""); });
 document.querySelectorAll("[data-pend]").forEach(el=>{ el.innerHTML=Object.keys(PEND).filter(c=>PENDAL[c]===el.dataset.pend).map(c=>`<span class="cod pend" tabindex="0">${c}</span>`).join(""); });
 (function(){
   const tab=document.getElementById("indtab"); if(!tab) return;
@@ -1129,7 +1382,7 @@ document.querySelectorAll("[data-pend]").forEach(el=>{ el.innerHTML=Object.keys(
     const L=[];
     IND.filter(r=>r.al===al).forEach(r=>L.push({b:r.den==="total"?"total":"sub",k:num(r.c),cod:`<a href="#f-${r.c}" class="cod al-${al}">${r.c}</a>`,n:esc(r.n),st:`<span class="sit ok">Calculado (MGI)</span>`}));
     Object.keys(PEND).filter(c=>PENDAL[c]===al).forEach(c=>L.push({b:"pend",k:num(c),cod:`<span class="cod pend" tabindex="0">${c}</span>`,n:PEND[c],st:`<span class="sit pend">Aprovado, sem cálculo</span>`}));
-    TBP.filter(t=>t.al===al).forEach(t=>L.push({b:"tb",k:num(t.c),cod:`<span class="cod tbx" tabindex="0">${t.c}</span>`,n:t.n,st:`<span class="sit tbx">Proposto pela TB</span>`}));
+    TBP.filter(t => t.al === al).forEach(t => L.push({ b: "tb", k: num(t.c), cod: tbChip(t), n: t.n, st: `<span class="sit tbx">Proposto pela TB, calculado por aproximação</span>` }));
     L.sort((p,q)=>ORD.indexOf(p.b)-ORD.indexOf(q.b)||p.k-q.k);
     h+=`<tbody class="al-${al}"><tr class="grp"><th colspan="4" scope="rowgroup"><span class="lt">${al}</span>${NOME[al]}</th></tr>`;
     L.forEach((l,i)=>{
