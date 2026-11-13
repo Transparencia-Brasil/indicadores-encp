@@ -53,6 +53,13 @@ path_json <- "docs/file-structure.json"
 paths <- path_rel(dir_ls("docs", recurse = TRUE, regexp = "[.]html$"), "docs")
 paths <- paths[path_dir(paths) != "."]
 
+# HTMLs excluídos do site em docs/_config.yml são de acesso restrito: continuam
+# no repositório, mas não entram no índice (nem em "Sem classificação").
+excluidos <- yaml::read_yaml("docs/_config.yml")$exclude
+publicado <- \(p) !any(startsWith(p, excluidos[endsWith(excluidos, "/")]),
+                        vapply(utils::glob2rx(excluidos), grepl, TRUE, x = p))
+paths <- Filter(publicado, paths)
+
 estrutura <- if (file_exists(path_json)) {
   fromJSON(path_json, simplifyVector = FALSE)
 } else {

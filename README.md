@@ -43,7 +43,7 @@ A documentação para leitura está publicada em
 | rodar ou auditar o código | [`src/ETL/`](src/ETL/) e [`tasks/`](tasks/), na ordem numérica |
 
 Os `.md` são a fonte — é neles que se edita. A versão `.html` de cada um fica em
-`docs/`, no mesmo caminho relativo, e é a que o site publica (veja
+`docs/`, no mesmo caminho relativo; hoje o site só publica o eixo ambiental (veja
 [Publicação](#publicação)). A exceção é o `guia_didatico_indicadores_ENCP.html`,
 escrito direto em HTML e sem `.md` correspondente: é o material didático para
 gestores, com os 67 indicadores em linguagem simples e uma seção exploratória de
@@ -122,6 +122,17 @@ O site é servido pelo GitHub Pages a partir de `docs/` no branch `main`.
 repositório privado. Só entra em `docs/` o que pode ser lido por qualquer pessoa;
 dados com CPF ou nomes de pessoas físicas (como a amostra em
 `tasks/tabulacoes-preliminares/outputs/`) nunca vão para lá.
+
+**Só o `eixo_ambiental_ENCP.html` é público.** Os demais HTMLs continuam em
+`docs/`, mas são de acesso restrito: o `docs/_config.yml` os exclui do site (como
+faz com `docs/referencias/`), e o índice os lista na seção "Documentos do projeto
+(acesso restrito)", com links para o `.md` no repositório privado. O
+`_render-docs.R` lê essa lista de exclusão e não recoloca no índice o que estiver
+excluído. Para publicar outro documento, tire-o do `exclude` e adicione-o à seção
+pública do `docs/file-structure.json`.
+
+O índice informa que este repositório é apenas uma replicação, feita pela
+Transparência Brasil, dos resultados do repositório original desenvolvido pelo MGI.
 
 Para publicar um documento editado:
 

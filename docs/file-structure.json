@@ -1,61 +1,44 @@
 {
   "secoes": [
     {
-      "titulo": "Para começar",
+      "titulo": "Eixo ambiental",
       "status": "atual",
-      "descricao": "Leitura de entrada: os 67 indicadores em linguagem simples, a leitura do eixo ambiental e o painel com os resultados de 2023 a 2025.",
+      "descricao": "Leitura do eixo ambiental dos indicadores de monitoramento da ENCP.",
       "relatorios": [
-        {
-          "path": "tasks/indicadores-encp/docs/guia_didatico_indicadores_ENCP.html",
-          "titulo": "Guia dos indicadores ENCP",
-          "descricao": "Material didático para gestores: o que cada indicador mede e como lê-lo, com uma seção exploratória de novos indicadores (trabalho decente, regeneração, economia circular e tecnologias limpas)."
-        },
         {
           "path": "tasks/indicadores-encp/docs/eixo_ambiental_ENCP.html",
           "titulo": "Eixo ambiental: indicadores e lacunas",
           "descricao": "Leitura do eixo ambiental pelas três dimensões do decreto (regeneração, economia circular e tecnologias limpas; clima; bioeconomia): quanto se compra em cada uma, as fichas, por que os números são um piso e as lacunas de medição, incluindo as decisões para os indicadores de editais."
-        },
-        {
-          "path": "tasks/indicadores-encp/docs/09_dashboard.html",
-          "titulo": "Painel dos indicadores BDNCP",
-          "descricao": "Dashboard interativo com os indicadores calculados por eixo e ano. Valores de 2025 são provisórios."
         }
       ]
     },
     {
-      "titulo": "Metodologia dos indicadores",
+      "titulo": "Documentos do projeto (acesso restrito)",
       "status": "atual",
-      "descricao": "Definição, fórmula e decisões metodológicas de cada indicador, e a SQL usada no cálculo.",
+      "descricao": "Documentos que não são publicados neste site. Os links abrem o arquivo no repositório privado e exigem login na organização Transparencia-Brasil no GitHub.",
       "relatorios": [
         {
-          "path": "tasks/indicadores-encp/docs/metodologia_indicadores_BDNCP.html",
+          "path": "https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/tasks/indicadores-encp/docs/metodologia_indicadores_BDNCP.md",
           "titulo": "Metodologia dos indicadores calculados a partir do BDNCP",
           "descricao": "Universo, escala, regras de filtragem e ficha de cada indicador econômico, social, ambiental e de gestão calculado sobre o BDNCP."
         },
         {
-          "path": "tasks/indicadores-encp/docs/metodologia_indicadores_sociais_RAIS_CNPJ_COMP.html",
+          "path": "https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/tasks/indicadores-encp/docs/metodologia_indicadores_sociais_RAIS_CNPJ_COMP.md",
           "titulo": "Metodologia dos indicadores sociais (RAIS identificada)",
           "descricao": "Indicadores sociais que cruzam fornecedores do BDNCP com a RAIS identificada, agregados por CNPJ completo."
         },
         {
-          "path": "tasks/indicadores-encp/docs/nota_sql_indicadores.html",
+          "path": "https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/tasks/indicadores-encp/docs/nota_sql_indicadores.md",
           "titulo": "Nota técnica: SQL dos indicadores",
           "descricao": "A consulta SQL de cada indicador nos scripts 08, com a errata e o histórico de revisões."
-        }
-      ]
-    },
-    {
-      "titulo": "Construção da base BDNCP",
-      "status": "atual",
-      "descricao": "Como os dados abertos do ComprasGov viram a base analítica do Poder Executivo Federal.",
-      "relatorios": [
+        },
         {
-          "path": "src/ETL/construcao-bdncp/docs/GUIA_PIPELINE_BDNCP.html",
+          "path": "https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/src/ETL/construcao-bdncp/docs/GUIA_PIPELINE_BDNCP.md",
           "titulo": "Guia do pipeline BDNCP",
           "descricao": "Passo a passo dos scripts 01 a 07: download, conversão para parquet, fornecedores via API, normalização, junção, tratamento de duplicatas e recorte federal."
         },
         {
-          "path": "src/ETL/construcao-bdncp/docs/Memória_Base_BDNCP.html",
+          "path": "https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/src/ETL/construcao-bdncp/docs/Mem%C3%B3ria_Base_BDNCP.md",
           "titulo": "Memória da construção da base",
           "descricao": "Registro das decisões tomadas na construção do BDNCP e dos critérios de marcação de linhas problemáticas (OutMGI)."
         }
@@ -64,7 +47,7 @@
     {
       "titulo": "Referências (acesso restrito)",
       "status": "atual",
-      "descricao": "Documentos do projeto que não são publicados neste site. Os links abrem o arquivo no repositório privado e exigem login na organização Transparencia-Brasil no GitHub.",
+      "descricao": "Documentos de referência que não são publicados neste site. Os links abrem o arquivo no repositório privado e exigem login na organização Transparencia-Brasil no GitHub.",
       "relatorios": [
         {
           "path": "https://github.com/Transparencia-Brasil/indicadores-encp/blob/main/docs/referencias/Produto_3_JO_267665_final_assinado.pdf",
