@@ -85,6 +85,7 @@ Cada task segue o padrão `src/` (código), `inputs/` (o que ela lê além da ba
 | `08_*` | cálculo dos indicadores — cinco scripts | `tasks/indicadores-encp/src/` |
 | `09_*` | consolidação, planilha de entrega e dashboard | `tasks/indicadores-encp/src/` e `docs/` |
 | `10` | exploração de novos indicadores (não oficiais) | `tasks/novos-indicadores/src/` |
+| `11` | indicadores de editais da TB, TB-1 a TB-3 (não oficiais; alimentam o `eixo_ambiental_ENCP.html`) | `tasks/novos-indicadores/src/` |
 
 O dashboard é a saída renderizada de `tasks/indicadores-encp/docs/09_dashboard.Rmd`,
 publicada em `docs/tasks/indicadores-encp/docs/09_dashboard.html`.
