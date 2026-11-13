@@ -29,7 +29,7 @@ src/ETL/construcao-bdncp/   01–06c  (src/R/, docs/, outputs/diagnosticos/)
 tasks/tabulacoes-preliminares/  07
 tasks/indicadores-encp/     08–09  (src/, inputs/ = curadoria e base dos 67, outputs/, docs/)
 tasks/novos-indicadores/    10
-docs/                       GitHub Pages (PÚBLICO): HTMLs espelhando o caminho do .md, index.html, file-structure.json
+docs/                       GitHub Pages (PÚBLICO): HTMLs espelhando o caminho do .md, index.html, file-structure.json — só eixo_ambiental_ENCP.html é publicado; os demais HTMLs são excluídos por docs/_config.yml (acesso restrito)
 docs/referencias/           PDFs de acesso restrito, excluídos do site por docs/_config.yml
 dados/                      parquets, fora do Git
 ```
@@ -76,4 +76,4 @@ Nenhum parquet está no repositório. Com `dados/bdncp_executivo_federal.parquet
 
 ## Documentação
 
-Os `.md` (em `docs/` de cada etapa/task) são a fonte; os `.html` ficam no caminho espelhado sob `docs/` — ao editar um `.md`, regenere o `.html` com `Rscript _render-docs.R <arquivo.md>`, que também reescreve links (`_links.lua`) e atualiza `docs/file-structure.json`. O site é público: nada com CPF ou nome de pessoa física entra em `docs/`. Mudanças em indicadores devem refletir em `metodologia_indicadores_BDNCP.md` e `nota_sql_indicadores.md` (que traz a SQL de cada indicador e uma seção **Errata**, ex.: E-01, G6 retificado para grain de item em ago/2026). `GUIA_PIPELINE_BDNCP.md` e `Memória_Base_BDNCP.md` documentam as etapas 01–06c.
+Os `.md` (em `docs/` de cada etapa/task) são a fonte; os `.html` ficam no caminho espelhado sob `docs/` — ao editar um `.md`, regenere o `.html` com `Rscript _render-docs.R <arquivo.md>`, que também reescreve links (`_links.lua`) e atualiza `docs/file-structure.json`. O site é público: nada com CPF ou nome de pessoa física entra em `docs/`. Só o eixo ambiental é publicado; os outros HTMLs ficam no `exclude` de `docs/_config.yml`, que o `_render-docs.R` lê para não recolocá-los no índice (no índice, eles aparecem como links restritos para o `.md` no GitHub). O índice e o eixo ambiental devem deixar claro que este repositório é uma replicação dos resultados do repositório original do MGI. Mudanças em indicadores devem refletir em `metodologia_indicadores_BDNCP.md` e `nota_sql_indicadores.md` (que traz a SQL de cada indicador e uma seção **Errata**, ex.: E-01, G6 retificado para grain de item em ago/2026). `GUIA_PIPELINE_BDNCP.md` e `Memória_Base_BDNCP.md` documentam as etapas 01–06c.

@@ -1,7 +1,17 @@
 # O GitHub Pages deste repositório é PÚBLICO (plano Team), mesmo com o repo privado.
-# referencias/ guarda PDFs de acesso restrito (contrato, capítulo de livro):
-# ficam no repositório, mas não são publicados no site.
+# Só o eixo ambiental é publicado. Tudo o mais fica no repositório, mas não vai
+# para o site (acesso restrito, com login na organização no GitHub):
+#   - referencias/: PDFs de acesso restrito (contrato, capítulo de livro);
+#   - os demais HTMLs de documentação, listados abaixo um a um.
+# _render-docs.R lê esta lista e não coloca no índice o que estiver excluído.
 exclude:
   - referencias/
   - '*.Rmd'
   - '*.md'
+  - tasks/indicadores-encp/docs/09_dashboard.html
+  - tasks/indicadores-encp/docs/guia_didatico_indicadores_ENCP.html
+  - tasks/indicadores-encp/docs/metodologia_indicadores_BDNCP.html
+  - tasks/indicadores-encp/docs/metodologia_indicadores_sociais_RAIS_CNPJ_COMP.html
+  - tasks/indicadores-encp/docs/nota_sql_indicadores.html
+  - src/ETL/construcao-bdncp/docs/GUIA_PIPELINE_BDNCP.html
+  - src/ETL/construcao-bdncp/docs/Memória_Base_BDNCP.html
