@@ -3,12 +3,17 @@
     {
       "titulo": "Para começar",
       "status": "atual",
-      "descricao": "Leitura de entrada: os 67 indicadores em linguagem simples e o painel com os resultados de 2023 a 2025.",
+      "descricao": "Leitura de entrada: os 67 indicadores em linguagem simples, a leitura do eixo ambiental e o painel com os resultados de 2023 a 2025.",
       "relatorios": [
         {
           "path": "tasks/indicadores-encp/docs/guia_didatico_indicadores_ENCP.html",
           "titulo": "Guia dos indicadores ENCP",
           "descricao": "Material didático para gestores: o que cada indicador mede e como lê-lo, com uma seção exploratória de novos indicadores (trabalho decente, regeneração, economia circular e tecnologias limpas)."
+        },
+        {
+          "path": "tasks/indicadores-encp/docs/eixo_ambiental_ENCP.html",
+          "titulo": "Eixo ambiental: indicadores e lacunas",
+          "descricao": "Leitura do eixo ambiental pelas três dimensões do decreto (regeneração, economia circular e tecnologias limpas; clima; bioeconomia): quanto se compra em cada uma, as fichas, por que os números são um piso e as lacunas de medição, incluindo as decisões para os indicadores de editais."
         },
         {
           "path": "tasks/indicadores-encp/docs/09_dashboard.html",

@@ -4,6 +4,11 @@ Sistema de monitoramento e avaliação da **ENCP** (Estratégia Nacional de Comp
 Públicas). O repositório reúne a construção da base **BDNCP**, o cálculo dos
 indicadores e a entrega final.
 
+> **Origem do repositório.** Este repositório é um *fork* do repositório
+> original do projeto, cedido pelo MGI (Ministério da Gestão e da Inovação em
+> Serviços Públicos) à Transparência Brasil. A versão aqui mantida foi
+> reorganizada (pastas `src/ETL`, `tasks` e `docs`) e pode divergir da original.
+
 **Universo analítico:** Poder Executivo Federal, 2023–2025.
 **Resultado:** 67 indicadores nas fichas técnicas (73 códigos calculados,
 contando variantes e especificações alternativas).
@@ -80,6 +85,7 @@ Cada task segue o padrão `src/` (código), `inputs/` (o que ela lê além da ba
 | `08_*` | cálculo dos indicadores — cinco scripts | `tasks/indicadores-encp/src/` |
 | `09_*` | consolidação, planilha de entrega e dashboard | `tasks/indicadores-encp/src/` e `docs/` |
 | `10` | exploração de novos indicadores (não oficiais) | `tasks/novos-indicadores/src/` |
+| `11` | indicadores de editais da TB, TB-1 a TB-3 (não oficiais; alimentam o `eixo_ambiental_ENCP.html`) | `tasks/novos-indicadores/src/` |
 
 O dashboard é a saída renderizada de `tasks/indicadores-encp/docs/09_dashboard.Rmd`,
 publicada em `docs/tasks/indicadores-encp/docs/09_dashboard.html`.
